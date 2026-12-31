@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>중3 과학 복습 게임: 운동과 에너지</title>
+<meta name="claude:search" content="중학교 3학년 과학 4단원 '운동과 에너지' 복습 게임. 1인용 개념 탐험, 2인용 과학 배틀, 4인용 협동 방탈출과 모둠 점수판을 한 페이지에서 고른다. 공, 로켓 캐릭터가 나오는 놀이공원 배경에서 그래프 고르기와 속력·일·에너지 계산을 한다. 만화풍 화면이며 배경 음악과 상장이 나온다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap">
+<style>
+:root{--sun:#ffc38a;--ink:#231c35;--paper:#fff;--hot:#f0452a;--cold:#1f63e0;--soft:#fff3c4;--ok:#12805c;--line:3px solid var(--ink)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color-scheme:light;color:var(--ink);font:17px/1.6 "Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,h3,button,.big{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400;line-height:1.2;margin:0}
+p{margin:0}sub{font-size:.68em;line-height:0}
+button{font-size:19px;color:var(--ink);background:var(--paper);border:var(--line);border-radius:14px;padding:11px 18px;min-height:48px;cursor:pointer;box-shadow:0 4px 0 var(--ink);touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible,input:focus-visible{outline:4px solid var(--cold);outline-offset:3px}
+.hot{background:var(--hot);color:#fff}.cold{background:var(--cold);color:#fff}.dark{background:var(--ink);color:#fff}
+header{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:8px 16px;position:sticky;top:0;z-index:5}
+header button{font-size:16px;min-height:44px;padding:6px 14px;box-shadow:none;border-color:#fff;background:transparent;color:#fff}
+header b{font:20px Jua,sans-serif;flex:1}#clock{font:24px Jua,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 150px;position:relative}
+.card{background:var(--paper);border:var(--line);border-radius:20px;padding:20px;margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.mid{justify-content:center;text-align:center}
+.q{font-size:21px;font-weight:700;line-height:1.5}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.opts button{font:700 18px/1.4 "Noto Sans KR",sans-serif;text-align:left;min-height:64px}
+.right,.opts .right:disabled{background:#bff0d9;opacity:1}.wrong,.opts .wrong:disabled{background:#ffc9bf;opacity:1}
+.ex{background:var(--soft);border-radius:14px;padding:12px 16px;margin-top:16px}
+.tag{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:2px 12px;font-size:14px;font-weight:700}
+.bar{height:20px;border:var(--line);border-radius:99px;background:#fff;overflow:hidden}.bar i{display:block;height:100%;background:var(--hot);transition:width .4s}
+.small{font-size:15px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:10px 22px;font-weight:700;z-index:9;max-width:92vw;text-align:center}#toast:empty{display:none}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.08)}}@keyframes shake{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}@keyframes bob{50%{transform:translateY(-8px)}}
+.pop{animation:pop .35s}.shake{animation:shake .15s 3}.bob{animation:bob 2.4s ease-in-out infinite}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.card{padding:16px}header b{display:none}header{justify-content:space-between}header button{padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* 배경 화면과 TIP */
+html{background:#ffc38a}#bg{position:fixed;inset:0;z-index:-1;overflow:hidden}#bg svg{display:block}.tile{position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff47 0 3px,transparent 3px 90px),repeating-linear-gradient(90deg,#ffffff47 0 3px,transparent 3px 90px)}
+.bench{position:absolute;inset:auto 0 0}.bench .top{height:26px;border-top:4px solid var(--ink)}.its{display:flex;justify-content:space-around;align-items:flex-end;max-width:1500px;margin:0 auto}.its svg{height:104px;margin-bottom:-3px;flex:0 0 auto}
+.side{display:none;position:absolute;top:90px;width:calc((100vw - 1040px)/2);padding:0 14px}.side.l{left:0}.side.r{right:0}.side div{border-bottom:14px solid var(--b);margin-bottom:44px;border-radius:4px}.side svg{height:150px;width:100%;margin-bottom:-2px}@media(min-width:1280px) and (min-height:640px){.side{display:block}}
+.fl{position:absolute;opacity:.3;animation:bob 6s ease-in-out infinite}.fl svg{width:170px}.f0{left:13%;bottom:150px}.f1{right:13%;bottom:190px;animation-delay:-2s}.f2{left:44%;bottom:170px;animation-delay:-4s}
+.flk{animation:flk .7s ease-in-out infinite alternate;transform-origin:50% 60%}@keyframes flk{to{transform:scale(.9,1.07)}}.bub{animation:bub 2.6s linear infinite}@keyframes bub{from{transform:translateY(6px);opacity:1}to{transform:translateY(-22px);opacity:0}}
+@media(max-width:600px){.its svg{height:74px}.its svg:nth-child(even){display:none}main{padding-bottom:120px}}
+header [aria-pressed=false]{text-decoration:line-through;opacity:.65}
+.tip{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;background:#dff3ff;border:var(--line);border-radius:16px;padding:12px 16px;margin-top:16px;text-align:left}.tip b.t{display:block;font:22px/1.2 Jua,sans-serif;color:#1747a8}
+/* 그림 문제 */
+.fig{position:relative;max-width:640px;margin:14px auto 0;border:var(--line);border-radius:16px;overflow:hidden;background:#fff}.fig>svg{display:block;width:100%;height:auto}
+.fig button{position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;min-height:0;padding:0;border-radius:50%;font-size:22px;box-shadow:0 3px 0 var(--ink)}.fig button:active{transform:translate(-50%,-44%)}.fig .sel,.pics .sel{background:var(--sun);outline:4px solid var(--hot)}
+@media(max-width:600px){.two>button{font-size:19px!important;padding:8px 6px}.fig button{width:36px;height:36px;font-size:18px}}
+.seq{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.seq button{font:700 17px/1.35 "Noto Sans KR",sans-serif;padding:9px 14px}.seqa{counter-reset:n;min-height:64px;border:3px dashed var(--ink);border-radius:14px;padding:10px;background:var(--soft)}.seqa button::before{counter-increment:n;content:counter(n) ". "}.seqa:empty::before{content:"아래 카드를 차례대로 누르세요";font-weight:700}
+.pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}.pics button{padding:8px}.pics svg{display:block;width:100%}@media(max-width:700px){.pics{grid-template-columns:1fr 1fr}}
+.pun{display:grid;grid-template-columns:64px repeat(2,minmax(0,130px));gap:8px;justify-content:center;margin-top:14px;text-align:center;font:26px Jua,sans-serif;align-items:center}.pun button{min-height:70px;font-size:26px}
+/* 첫 화면 */
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:center;padding:8px 0 22px}.hero h1{font-size:clamp(34px,6vw,52px);line-height:1.08}.hero svg{width:100%;height:auto}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.modes button{text-align:left;padding:18px;border-radius:20px;display:flex;flex-direction:column;gap:8px}
+.modes .big{font-size:27px}.modes p{font:16px/1.5 "Noto Sans KR",sans-serif}.modes svg{height:74px;width:100%}
+@media(max-width:760px){.hero,.modes{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:210px}}
+/* 1인용 */
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px}.map span{border:var(--line);border-radius:99px;text-align:center;background:#fff;font-size:14px;font-weight:700;padding:3px 2px;white-space:nowrap;overflow:hidden}.map .now{background:var(--hot);color:#fff}.map .done{background:var(--ink);color:#fff}
+@media(max-width:600px){.map span{font-size:13px}}
+.sortcard{min-height:170px;display:grid;place-items:center;text-align:center;font:clamp(23px,4vw,32px)/1.35 Jua,sans-serif}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two>button{min-height:84px;font-size:24px}
+.eq{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;font:28px Jua,sans-serif}
+.term{display:grid;justify-items:center;gap:6px}.step{display:flex;align-items:center;gap:8px}.step button{width:46px;padding:0;font-size:26px}
+.mols{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:170px;min-height:52px}.mols svg{width:50px;height:46px}
+table{border-collapse:collapse;margin:14px auto 0;text-align:center}td,th{padding:4px 16px;border-bottom:2px solid #ddd}
+.dial{display:grid;grid-template-columns:52px 1fr 52px;gap:12px;align-items:center;margin:14px 0}.dial button{padding:0;font-size:28px}input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
+.boss{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;margin-bottom:14px}.boss svg{width:120px}
+.rep{display:grid;grid-template-columns:8.5em 1fr 3.5em;gap:8px 12px;align-items:center}
+.hist{display:flex;align-items:flex-end;gap:8px;height:120px}.hist div{flex:1;max-width:60px;background:var(--cold);border-radius:8px 8px 0 0;color:#fff;text-align:center;font-size:13px;font-weight:700}
+/* 2인용 */
+.arena{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-bottom:14px}.fighter{background:#fff;border:var(--line);border-radius:18px;padding:12px;text-align:center}.fighter.on{background:var(--soft);outline:5px solid var(--hot)}.fighter svg{height:84px}.p1 .bar i{background:var(--cold)}
+.hand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.hand button{min-height:130px;display:grid;place-content:center;gap:6px}.hand .big{font-size:36px}
+@media(max-width:600px){.fighter{padding:8px}.fighter svg{height:56px}.hand button{padding:6px;font-size:16px}}
+/* 참가자 등록·상장·점수판 */
+.err{color:#b3200a;font-weight:700;margin-top:10px}.err:empty{display:none}
+.person{display:grid;grid-template-columns:5.6em 1fr 1fr;gap:10px;align-items:center;margin-top:10px}.person input,.field input{font:18px "Noto Sans KR",sans-serif;width:100%;border:var(--line);border-radius:12px;padding:10px 12px;min-height:48px;background:#fff;color:var(--ink)}.field{display:block;margin-top:12px;font-weight:700}
+@media(max-width:600px){.person{grid-template-columns:1fr 1fr}.person b{grid-column:1/-1}}
+.cert{position:relative;background:#fffdf3;border:var(--line);border-radius:10px;outline:10px solid var(--hot);outline-offset:-22px;padding:52px 48px 44px;text-align:center;margin-bottom:20px;overflow:hidden}.cert h2{font-size:clamp(48px,9vw,76px);letter-spacing:.3em;margin-right:-.3em}.cert .who{font:clamp(24px,4vw,34px)/1.35 Jua,sans-serif;margin:16px 0}.cert .body{max-width:32em;margin:0 auto;font-size:18px}.cert dl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;margin:22px 0}.cert dt{font-size:14px}.cert dd{margin:0;font:30px Jua,sans-serif}.cert .cn{position:absolute;width:62px;top:30px}.cert .cn:nth-of-type(1){left:32px}.cert .cn:nth-of-type(2){right:32px}
+@media(max-width:600px){.cert{padding:46px 32px 36px}.cert .cn{width:40px}}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8}.conf i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall 3.4s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}@media(prefers-reduced-motion:reduce){.conf{display:none}}
+.lanes{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}.lanes li{display:grid;grid-template-columns:44px 1fr auto 3.6em;gap:14px;align-items:center;background:#fff;border:var(--line);border-radius:16px;padding:10px 16px}.lanes .top{background:var(--hot);color:#fff}.lanes .me{outline:5px solid var(--cold)}.rk,.pt{font:32px Jua,sans-serif}.pt{font-size:36px;font-variant-numeric:tabular-nums}.ln b{font:22px Jua,sans-serif}.track{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:8px 20px 6px 0}.track i{height:12px;border:2px solid var(--ink);background:#fff}.track .on{background:var(--ink)}.run{position:absolute;top:-10px;width:34px;margin-left:-17px;line-height:0}.st{text-align:right;font-weight:700}
+.news{background:var(--ink);color:#fff;border-radius:14px;padding:12px 18px;margin-bottom:14px;font:24px/1.3 Jua,sans-serif;text-align:center}
+@media(max-width:600px){.lanes li{grid-template-columns:24px 1fr auto;gap:10px;padding:8px 10px}.lanes .st{display:none}.rk,.pt{font-size:24px}}
+.live{display:flex;flex-wrap:wrap;gap:4px 16px;background:var(--ink);color:#fff;border-radius:12px;padding:8px 14px;margin-bottom:12px;font-weight:700}
+/* 4인용 */
+.locks{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:14px}.locks i{height:14px;border:var(--line);border-radius:99px;background:#fff}.locks .done{background:var(--ok)}.locks .now{background:var(--hot)}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.roles button{padding:10px 4px}.roles [aria-pressed=true]{background:var(--ink);color:#fff}
+@media(max-width:600px){.roles{grid-template-columns:1fr 1fr}}
+.clue{background:var(--soft);border:3px dashed var(--ink);border-radius:16px;padding:16px;margin-top:12px;font-size:19px}.clue ul{margin:8px 0 0;padding-left:1.2em}
+.code{font:34px Jua,sans-serif;width:100%;max-width:300px;text-align:center;letter-spacing:.18em;border:var(--line);border-radius:14px;padding:8px;color:var(--ink);background:#fff}
+.arrows{font:32px Jua,sans-serif;letter-spacing:.12em;min-height:48px}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<header id="top" hidden><button id="exit">나가기</button><b id="ttl"></b><span id="clock"></span><button id="bgm" aria-pressed="true">음악</button><button id="mute" aria-pressed="true">효과음</button></header>
+<main id="app"></main><div id="toast" role="status"></div>
+<script>
+{
+/* ================= 2. 공통 도구 ================= */
+const $=s=>document.querySelector(s),app=$('#app');
+const f=s=>String(s).replace(/\{([^}]+)\}/g,(_,x)=>x.replace(/([A-Za-z])(\d+)/g,'$1<sub>$2</sub>'));
+let rnd=Math.random;
+const ri=(a,b)=>a+Math.floor(rnd()*(b-a+1)),pick=a=>a[ri(0,a.length-1)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+// 받침에 맞는 조사
+const josa=(w,a,b)=>w+((w.charCodeAt(w.length-1)-44032)%28?a:b);
+let epoch=0,iv=[],keyFn=null,muted=load('sg-mute',false),ac;
+const stop=()=>{epoch++;iv.forEach(clearInterval);iv=[];keyFn=null};
+const later=(fn,ms)=>{const e=epoch;setTimeout(()=>{if(e===epoch)fn()},ms)};
+const every=(fn,ms)=>{const t=setInterval(fn,ms);iv.push(t);return t};
+const beep=(...ns)=>{if(muted)return;try{ac??=new(window.AudioContext||window.webkitAudioContext)();ns.forEach(([hz,at,d=.12,ty='triangle'])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=ty;o.frequency.value=hz;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)})}catch{}};
+const good=()=>beep([660,0],[880,.1]),bad=()=>beep([190,0,.25,'sawtooth']),fan=()=>beep([523,0],[659,.12],[784,.24],[1047,.36,.4]);
+let tt;const toast=s=>{$('#toast').innerHTML=s;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',2200)};
+const html=s=>{app.innerHTML=s;scrollTo(0,0)};
+const on=(s,fn)=>app.querySelectorAll(s).forEach((b,i)=>b.onclick=()=>fn(b,i));
+document.addEventListener('keydown',e=>{if(keyFn&&!e.repeat&&e.target.tagName!=='INPUT')keyFn(e)});
+
+/* 캐릭터 그리기: 몸 모양 위에 눈과 입 */
+const K='stroke="#231c35" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+const eyes=(x,y,r=30,c='#231c35')=>`<g fill="${c}"><circle cx="${x-r*.33}" cy="${y-r*.1}" r="${r*.13}"/><circle cx="${x+r*.33}" cy="${y-r*.1}" r="${r*.13}"/></g><path d="M${x-r*.28} ${y+r*.24}q${r*.28} ${r*.34} ${r*.56} 0" fill="none" stroke="${c}" stroke-width="${r*.11}" stroke-linecap="round"/>`;
+const face=(s,cls='')=>`<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true">${FACE(s)}</svg>`;
+const BOSS=`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 104C2 76 18 66 16 46 14 22 42 26 50 12c14 14 24 2 36 16 12 12 6 24 18 38 10 14 4 30 0 38-10-10-16 8-26 0-10 10-18-4-28 2-12 6-20-10-36-2z" fill="#5a4a86" stroke="#231c35" stroke-width="4"/><circle cx="42" cy="54" r="12" fill="#fff"/><circle cx="76" cy="54" r="12" fill="#fff"/><circle cx="46" cy="57" r="5" fill="#231c35"/><circle cx="72" cy="57" r="5" fill="#231c35"/><path d="M28 38l24 6M92 38l-24 6" stroke="#231c35" stroke-width="5" stroke-linecap="round"/><path d="M40 82l8-8 8 8 8-8 8 8 8-8" fill="none" stroke="#ffd645" stroke-width="5" stroke-linejoin="round"/></svg>`;
+
+/* 객관식 화면 조각: 선택지를 섞고, 고르면 done(맞음?)을 부릅니다 */
+const ask=(box,q,done,{cut=0,ban=[]}={})=>{
+  let os=q.os||(q.os=shuf(q[3].map((t,i)=>[t,i]))),dead=new Set(ban);
+  if(cut)shuf(os.filter(o=>o[1])).slice(0,2).forEach(o=>dead.add(o[1]));
+  box.innerHTML=`<p><span class="tag">${C[q[0]]}</span></p><p class="q">${f(q[2])}</p><div class="opts">${os.map(([t,i],n)=>`<button data-i="${i}" ${dead.has(i)?'disabled':''}>${n+1}. ${f(t)}</button>`).join('')}</div>`;
+  const bs=[...box.querySelectorAll('.opts button')];let end=0;
+  const go=b=>{if(end||b?.disabled)return;end=1;keyFn=null;const i=b?+b.dataset.i:-1,ok=i===0;bs.forEach(x=>x.disabled=true);if(b)b.classList.add(ok?'right':'wrong');ok?good():bad();done(ok,i,()=>bs.find(x=>x.dataset.i==='0').classList.add('right'))};
+  bs.forEach(b=>b.onclick=()=>go(b));keyFn=e=>{const b=bs[+e.key-1];if(b)go(b)};
+  return()=>go(null);
+};
+const expl=q=>`<div class="ex"><b>해설</b> ${f(q[4])} <span class="small">(교과서 ${q[5]}쪽)</span></div>`;
+const nextBtn=(box,fn,t='다음')=>{const b=document.createElement('button');b.className='dark';b.textContent=t;b.style.marginTop='16px';b.onclick=fn;box.append(b);b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'})};
+
+/* 참가자 등록: 학번과 이름은 이 화면에만 쓰고 저장하거나 전송하지 않습니다 */
+const esc=t=>String(t).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),CLS=/^[0-9A-Za-z가-힣-]{1,10}$/;
+let ME;const forget=()=>ME={cls:'',team:'',id:Math.random().toString(36).slice(2,10)};forget();
+const rows=(labels,vals=[])=>labels.map((l,i)=>`<div class="person"><b>${l}</b><input class="pi" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="학번" aria-label="${l} 학번" value="${esc(vals[i]?.id||'')}"><input class="pn" maxlength="12" autocomplete="off" placeholder="이름" aria-label="${l} 이름" value="${esc(vals[i]?.name||'')}"></div>`).join('');
+const readRows=min=>{const a=[...app.querySelectorAll('.pi')].map((e,i)=>({id:e.value.trim(),name:app.querySelectorAll('.pn')[i].value.trim()}));if(a.some(p=>(p.id||p.name)&&!(/^\d{3,6}$/.test(p.id)&&p.name)))return '학번(숫자 3~6자리)과 이름을 모두 입력하세요.';if(a.filter(p=>p.name).length<min)return min>1?`${min}명 이상의 학번과 이름을 입력하세요.`:'학번과 이름을 입력하세요.';const ids=a.filter(p=>p.id).map(p=>p.id);if(new Set(ids).size<ids.length)return '학번이 서로 같아요. 다시 확인하세요.';return a};
+const idForm=({t,labels,min,key},go)=>{html(`<div class="card"><h2>${t}</h2>${rows(labels,ME[key])}<p id="er" class="err" role="alert"></p><p class="small" style="margin-top:10px">학번과 이름은 상장에만 쓰고 저장하지 않아요.</p><button class="hot" id="go" style="margin-top:14px">다음</button></div>`);const ok=()=>{const v=readRows(min);if(!Array.isArray(v))return $('#er').textContent=v;ME[key]=v;go(v)};$('#go').onclick=ok;app.querySelectorAll('input').forEach(e=>e.onkeydown=x=>{if(x.key==='Enter')ok()})};
+const cert=({kind,people,head,body,stats,more=''})=>{const d=new Date;stop();music(null);fan();html(`<div class="conf" aria-hidden="true">${Array.from({length:50},(_,i)=>`<i style="left:${Math.random()*100}%;animation-delay:${Math.random()*1.6}s;background:${['#f0452a','#1f63e0','#fff','#12805c','#231c35'][i%5]}"></i>`).join('')}</div><section class="cert"><span class="cn">${face(CHARS[0][1])}</span><span class="cn">${face(CHARS[1][1])}</span><h2>상장</h2><p><b>${META.no}단원 ${META.title} · ${kind}</b></p><p class="who">${head?`<span style="color:var(--hot)">${head}</span><br>`:''}${people.filter(p=>p.name).map(p=>`${esc(p.id)} ${esc(p.name)}`).join('<br>')}</p><p class="body">${body}</p><dl>${stats.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p>${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일</p><p class="big" style="font-size:22px">중3 과학 복습 게임</p></section><div class="row mid" style="margin-bottom:20px"><button class="hot" id="re">다시 시작</button><button id="hm">처음으로</button></div>${more}`);$('#re').onclick=route;$('#hm').onclick=()=>location.hash=''};
+
+/* 틀렸을 때: 민화쌤의 TIP! 과 함께 한 번 더, 두 번째도 틀리면 정답을 확인하고 직접 눌러야 통과 */
+const tip=t=>`<div class="tip" role="status"><svg viewBox="0 0 44 48" aria-hidden="true"><path d="M22 4a15 15 0 0 0-8 27q2 2 2 6h12q0-4 2-6a15 15 0 0 0-8-27z" fill="#ffd645" stroke="#231c35" stroke-width="3"/><path d="M16 42h12" stroke="#231c35" stroke-width="4" stroke-linecap="round"/></svg><div><b class="t">민화쌤의 TIP!</b>${t}</div></div>`;
+const mustPick=(box,fb,m,q,go)=>{fb.innerHTML=`<p class="big" style="font-size:24px;margin-top:14px">${m}</p>${expl(q)}<p style="margin-top:10px"><b>해설을 읽고 정답을 눌러야 다음으로 갈 수 있어요.</b></p>`;const bs=[...box.querySelectorAll('.opts button')];bs.forEach(b=>{b.disabled=false;b.classList.remove('wrong');b.onclick=()=>{if(b.dataset.i==='0'){good();bs.forEach(x=>x.disabled=true);b.classList.add('right');go()}else{bad();b.classList.add('wrong');b.disabled=true}}});fb.scrollIntoView({block:'nearest'})};
+
+/* ================= 배경 음악: 이 게임을 위해 새로 만든 곡 (음원 파일 없이 브라우저가 연주) ================= */
+// [빠르기, 음색, 마디별 화음, 가락(한 칸 = 8분음표, . 은 쉼)]
+const SONG={
+solo:[116,'triangle','C G Am F C G F G','E5 . G5 . C6 . G5 . D5 . G5 . B5 . G5 . C5 . E5 . A5 . E5 . F5 . A5 . G5 F5 E5 D5 E5 . G5 . C6 . E6 . D6 . B5 . G5 . . . A5 . G5 . F5 . A5 . G5 . . . . . . .'],
+boss:[148,'square','Am Am F G Am Am F E','A4 . A4 C5 . A4 E5 . D5 . C5 . B4 . . . A4 . A4 C5 . A4 F5 . E5 . D5 . B4 . . . A4 . A4 C5 . A4 E5 . G5 . E5 . C5 . . . A5 . F5 . C5 . F5 . E5 . G#5 . B5 . . .'],
+duo:[136,'square','Em Em C D Em Em C B','E5 E5 . E5 G5 . E5 . B4 . D5 . E5 . . . C5 C5 . C5 E5 . G5 . F#5 . E5 . D5 . . . E5 E5 . E5 B5 . G5 . A5 . G5 . E5 . . . G5 . E5 . C5 . E5 . D#5 . F#5 . B5 . . .'],
+quad:[88,'sine','Dm Bb Gm A Dm Bb Gm A','D5 . . F5 . . A5 . Bb5 . A5 . F5 . . . G5 . . Bb5 . . D6 . C#6 . . . A5 . . . F5 . . E5 . . D5 . D5 . F5 . Bb5 . . . Bb5 . A5 . G5 . . . A5 . . . . . . .'],
+board:[126,'triangle','G D Em C G D C D','D5 . G5 . B5 . D6 . A5 . F#5 . D5 . . . E5 . G5 . B5 . E6 . C6 . G5 . E5 . . . B5 . B5 . D6 . B5 . A5 . D6 . F#5 . A5 . G5 . E5 . C5 . E5 . D5 . F#5 . A5 . . .']};
+const midi=n=>{const [,l,a,o]=n.match(/^([A-G])([#b]?)(\d)$/);return {C:0,D:2,E:4,F:5,G:7,A:9,B:11}[l]+(a==='#'?1:a==='b'?-1:0)+12*(+o+1)},hz=m=>440*2**((m-69)/12);
+let song=null,quiet=load('sg-bgm',false),bg,bt,bn=0,bs=0,noise;
+const voice=(c,out,m,t,d,ty,v)=>{const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.value=hz(m);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.02)};
+const drum=(c,out,t,kick)=>{const g=c.createGain();g.connect(out);if(kick){const o=c.createOscillator();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g);o.start(t);o.stop(t+.15)}else{if(!noise||noise.sampleRate!==c.sampleRate){noise=c.createBuffer(1,c.sampleRate*.05,c.sampleRate);const a=noise.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const n=c.createBufferSource(),h=c.createBiquadFilter();h.type='highpass';h.frequency.value=6000;n.buffer=noise;g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+.04);n.connect(h).connect(g);n.start(t)}};
+const beat=(c,out,name,s,t)=>{const [bpm,ty,chs,mel]=SONG[name],e=30/bpm,i=s%64,ch=chs.split(' ')[i>>3],mi=ch.endsWith('m'),root=midi(ch.replace('m','')+'3')+(META.key||0),tri=[0,mi?3:4,7,12],KEY=META.key||0,k=i%8,n=mel.split(' ')[i];
+  if(n!=='.')voice(c,out,midi(n)+KEY,t,e*1.9,ty,ty==='square'?.035:.075);
+  if(k%4===0||(name!=='quad'&&k===6))voice(c,out,root-12,t,e*2.4,'triangle',.12);
+  voice(c,out,root+tri[[0,2,1,2,3,2,1,2][k]],t,e*1.4,'sine',name==='quad'?.05:.035);
+  if(name!=='quad'){if(k%4===0)drum(c,out,t,1);if(k%2)drum(c,out,t,0)}else if(k===0)drum(c,out,t,1)};
+const music=name=>{if(name!==undefined){if(name!==song){bs=0;bn=0}song=name}clearInterval(bt);if(bg){const g=bg;g.gain.setTargetAtTime(0,ac.currentTime,.05);setTimeout(()=>g.disconnect(),400);bg=null}
+  if(!song||quiet||document.hidden)return;try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume().catch(()=>{});bg=ac.createGain();bg.gain.value=1.2;bg.connect(ac.destination);bn=0;
+    const out=bg;bt=setInterval(()=>{if(ac.state!=='running')return;const e=30/SONG[song][0];if(bn<ac.currentTime)bn=ac.currentTime+.06;while(bn<ac.currentTime+.3){beat(ac,out,song,bs++,bn);bn+=e}},80)}catch{}};
+document.addEventListener('visibilitychange',()=>music());addEventListener('pointerdown',()=>{if(song&&!quiet&&ac?.state==='suspended')ac.resume().catch(()=>{})});
+
+/* ================= 단원 배경 화면: 과학실 ================= */
+const OBJ={
+flask:c=>`<path d="M40 14h20M44 14v34L18 104q-4 12 8 12h48q12 0 8-12L56 48V14" fill="#ffffffb0" ${K}/><path d="M31 78h38l13 26q4 10-8 10H26q-12 0-8-10z" fill="${c}"/><g fill="#fff" class="bub"><circle cx="40" cy="98" r="4"/><circle cx="56" cy="90" r="3"/><circle cx="50" cy="104" r="5"/></g>`,
+beaker:c=>`<path d="M20 30h62v80q0 6-6 6H26q-6 0-6-6z" fill="#ffffffb0" ${K}/><path d="M22 66h58v44q0 4-4 4H26q-4 0-4-4z" fill="${c}"/><path d="M62 50h16M66 66h12M62 82h16" ${K} fill="none"/>`,
+tubes:c=>`<path d="M8 62h84M8 116h84M12 62v54M88 62v54" ${K} fill="none"/>${[c,'#ffd645','#fff'].map((x,i)=>`<path d="M${20+i*24} 34v62q0 10 8 10t8-10V34z" fill="${x}" ${K}/>`).join('')}`,
+candle:()=>`<path d="M36 56h28v60H36z" fill="#fff" ${K}/><path d="M36 70q8 10 12 0t16 0V56H36z" fill="#f0452a"/><path d="M50 56V44" ${K}/><path class="flk" d="M50 10q18 22 0 36-18-14 0-36z" fill="#ff9d1f" ${K}/>`,
+ice:()=>`<path d="M20 66l30-16 32 14v36l-32 16-30-14z" fill="#cdeeff" ${K}/><path d="M20 66l30 14 32-16M50 80v36" fill="none" ${K}/><path d="M12 116h78" stroke="#6cb8ea" stroke-width="7" stroke-linecap="round"/>`,
+apple:()=>`<path d="M50 44q-34-14-36 22 2 46 28 50 8-4 16 0 26-4 28-50-2-36-36-22z" fill="#e8472f" ${K}/><ellipse cx="50" cy="82" rx="18" ry="22" fill="#c99a5b"/><path d="M50 44q0-16 12-22" fill="none" ${K}/>`,
+nail:()=>`<path d="M24 24h52v12H24zM42 36h16v58l-8 22-8-22z" fill="#c06a35" ${K}/><g fill="#7d3b18"><circle cx="48" cy="52" r="4"/><circle cx="54" cy="70" r="3"/><circle cx="47" cy="84" r="3"/></g>`,
+burner:()=>`<path d="M22 116h56M50 116V70M40 70h20v40H40z" fill="#8d8aa3" ${K}/><path class="flk" d="M50 10q26 30 0 58-26-28 0-58z" fill="#f0452a" ${K}/><path class="flk" d="M50 36q12 16 0 30-12-14 0-30z" fill="#ffd645"/>`,
+scale:()=>`<path d="M50 24v86M26 116h48M12 40h76" fill="none" ${K}/><path d="M12 40L2 74h24zM88 40L74 74h24z" fill="none" ${K}/><path d="M0 74h28q-4 16-14 16T0 74zM72 74h28q-4 16-14 16t-14-16z" fill="#ffd645" ${K}/><circle cx="50" cy="22" r="7" fill="#f0452a" ${K}/>`,
+thermo:c=>`<path d="M42 84V22q0-10 9-10t9 10v62a19 19 0 1 1-18 0z" fill="#fff" ${K}/><circle cx="51" cy="98" r="12" fill="${c}"/><path d="M51 98V${c==='#1f63e0'?76:32}" stroke="${c}" stroke-width="8" stroke-linecap="round"/>`,
+fire:()=>`<path d="M32 48q0-14 18-14t18 14v62q0 6-6 6H38q-6 0-6-6z" fill="#e8472f" ${K}/><path d="M42 34V20h22M50 20q-28 0-30 40" fill="none" ${K}/><path d="M38 66h24v22H38z" fill="#fff" ${K}/>`,
+pack:()=>`<rect x="14" y="62" width="72" height="52" rx="12" fill="#ff8a5c" ${K}/><path class="flk" d="M32 50q-8-10 0-18t0-18M52 50q-8-10 0-18t0-18M72 50q-8-10 0-18t0-18" fill="none" stroke="#f0452a" stroke-width="5" stroke-linecap="round"/>`,
+lock:()=>`<path d="M30 62V42q0-22 20-22t20 22v20" fill="none" ${K} style="stroke-width:9"/><rect x="18" y="60" width="64" height="56" rx="10" fill="#ffd645" ${K}/><circle cx="50" cy="82" r="8" fill="#231c35"/><path d="M50 84v18" ${K}/>`,
+door:()=>`<path d="M14 116V12h72v104z" fill="#9a6235" ${K}/><path d="M26 24h48v34H26zM26 70h48v36H26z" fill="#b87a45" ${K}/><circle cx="76" cy="64" r="5" fill="#ffd645" ${K}/>`,
+cup:()=>`<path d="M26 20h48v22q0 30-24 34-24-4-24-34z" fill="#ff9d1f" ${K}/><path d="M26 28H10q0 24 20 26M74 28h16q0 24-20 26M50 76v24M32 116h36l-6-16H38z" fill="none" ${K}/>`,
+};
+const R_='#f0452a',B_='#3d7bf2',G_='#3fbf83',P_='#8a5fd0';
+const obj=([k,a])=>`<svg viewBox="0 0 100 120">${OBJ[k](a)}</svg>`;
+const scene=n=>{const [w,b,it,fl]=SCN[n]||SCN.home,el=$('#bg');if(el.dataset.n===n)return;el.dataset.n=n;el.style.background=w;
+  const side=(a,c)=>`<div class="side ${c}">${a.map(x=>`<div>${obj(x)}</div>`).join('')}</div>`;
+  el.innerHTML=`<div class="tile"></div>${fl.map((m,i)=>`<div class="fl f${i}">${Array.isArray(m)?obj(m):mol(m)}</div>`).join('')}${side([it[2],it[0]],'l')}${side([it[4],it[6]],'r')}<div class="bench"><div class="its">${it.map(obj).join('')}</div><div class="top" style="background:${b}"></div></div>`;el.style.setProperty('--b',b)};
+
+
+/* ================= 방탈출 문제 틀 ================= */
+const ulist=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,digs=n=>shuf([1,2,3,4,5,6,7,8,9]).slice(0,n);
+// 각자 카드 3장에서 해당하는 카드 수를 세기
+const cntRoom=o=>{const cs=shuf(o.deck),mine=[0,1,2,3].map(i=>cs.slice(i*3,i*3+3)),is=x=>x[1]===o.side;return {t:o.t,c:o.c,g:`각자 자기 카드에서 <b>${o.nm}</b>의 개수를 세세요. 1번부터 4번 탐구원 순서로 네 자리 숫자를 입력해요. 헷갈리는 카드는 친구에게 읽어 주고 함께 정하세요.`,cl:mine.map(m=>'내 카드 3장'+ulist(m.map(x=>x[0]))),a:mine.map(m=>m.filter(is).length).join(''),h:o.h,e:`${o.nm}: `+(mine.flat().filter(is).map(x=>x[0]).join(', ')||'없음'),p:o.p}};
+// 1·2번은 설명, 3·4번은 이름과 숫자. 설명 순서대로 숫자를 잇기
+const pairRoom=o=>{const ps=shuf(o.pairs).slice(0,4),d=digs(6),ex=(o.extra||[]).slice(0,2),nm=shuf([...ps.map((p,i)=>[p[1],d[i]]),...ex.map((x,i)=>[x,d[4+i]])]),h=Math.ceil(nm.length/2);return {t:o.t,c:o.c,g:`1번·2번 탐구원은 <b>설명</b>을, 3번·4번 탐구원은 <b>이름과 숫자</b>를 가지고 있어요. 첫째 설명부터 넷째 설명까지 알맞은 이름을 찾아 그 숫자를 차례로 이어 쓰세요.${ex.length?' 쓰지 않는 이름도 섞여 있어요.':''}`,cl:[ulist(ps.slice(0,2).map((p,i)=>`<b>${['첫째','둘째'][i]}</b> ${p[0]}`)),ulist(ps.slice(2).map((p,i)=>`<b>${['셋째','넷째'][i]}</b> ${p[0]}`)),ulist(nm.slice(0,h).map(x=>`${x[0]} = <b>${x[1]}</b>`)),ulist(nm.slice(h).map(x=>`${x[0]} = <b>${x[1]}</b>`))],a:d.slice(0,4).join(''),h:o.h,e:ps.map((p,i)=>`${p[1]}(${d[i]})`).join(' → '),p:o.p}};
+// 흩어진 단계를 차례대로 늘어놓기
+const ordRoom=o=>{const n=o.it.length,d=digs(n),mix=shuf(o.it.map((x,i)=>[x,d[i]])),own=[[],[],[],[]];mix.forEach((x,i)=>own[i%4].push(x));return {t:o.t,c:o.c,g:o.g+' 순서대로 카드의 숫자를 이어 쓰세요.',cl:own.map(a=>a.length?ulist(a.map(x=>`${x[0]} = <b>${x[1]}</b>`)):'카드가 없어요. 친구들의 순서를 정리해 주세요.'),a:d.join(''),h:o.h,e:o.it.map((x,i)=>`${x}(${d[i]})`).join(' → '),p:o.p}};
+// 카드 8장을 두 갈래로 판단해 화살표로 입력
+const dirRoom=o=>{const hs=shuf([...shuf(o.deck.filter(x=>!x[1])).slice(0,4),...shuf(o.deck.filter(x=>x[1])).slice(0,4)]),pos=shuf([0,1,2,3,4,5,6,7]);return {t:o.t,c:o.c,dir:o.dir,g:`각자 카드의 번호와 내용을 말하세요. 1번부터 8번까지 <b>${o.dir[0]}</b>이면 ↑, <b>${o.dir[1]}</b>이면 ↓를 차례로 눌러요.`.replace(/(<\/b>)이면/g,'$1 쪽이면'),cl:[0,1,2,3].map(i=>'내 카드 2장'+ulist(pos.slice(i*2,i*2+2).sort((a,b)=>a-b).map(j=>`<b>${j+1}번째</b> ${hs[j][0]}`))),a:hs.map(x=>x[1]?'↓':'↑').join(''),h:o.h,e:hs.map((x,i)=>`${i+1} ${x[0]}(${o.dir[x[1]]})`).join(', '),p:o.p}};
+const numRoom=o=>({...o,a:String(o.a)});
+/* ================= 1. 단원 자료: 4단원 운동과 에너지 ================= */
+const UNIT='u4',META={no:4,title:'운동과 에너지',key:4},C=['등속 운동','속력 변화','자유 낙하','과학에서의 일','위치·운동 에너지','역학적 에너지'],PG=['148~151','152~155','156~159','164~167','168~171','172~177'];
+// [개념, 난이도, 질문, [정답, 오답, 오답, 오답], 해설, 교과서 쪽, 민화쌤의 TIP]
+const Q=[
+[0,1,'물체가 운동할 때 속력이 일정한 운동을 무엇이라고 할까?',['등속 운동','자유 낙하 운동','단진자 운동','속력이 빨라지는 운동'],'무빙워크, 케이블카, 컨베이어 벨트가 등속 운동의 예예요.','148','"같을 등, 빠를 속"이에요.'],
+[0,1,'속력을 구하는 식은?',['이동 거리 ÷ 걸린 시간','걸린 시간 ÷ 이동 거리','이동 거리 × 걸린 시간','이동 거리 + 걸린 시간'],'속력은 이동한 거리를 걸린 시간으로 나누어 나타내요.','148','속력의 단위 m/s를 보세요. m를 s로 나눈 모양이에요.'],
+[0,1,'등속 운동을 하는 물체의 예는?',['움직이는 에스컬레이터','경사면을 내려가는 공','위로 던진 공','떨어지는 사과'],'에스컬레이터는 일정한 속력으로 움직여요.','151','빨라지거나 느려지지 않는 것을 찾아보세요.'],
+[0,2,'등속 운동을 나타낸 시간-이동 거리 그래프에서 기울기가 나타내는 것은?',['속력','이동 거리','걸린 시간','무게'],'기울기 = 이동 거리 ÷ 시간 = 속력이에요.','150','기울기는 세로 변화량을 가로 변화량으로 나눈 값이에요.'],
+[0,2,'등속 운동의 시간-속력 그래프 모양은?',['시간 축과 나란한 직선','오른쪽 위로 기울어진 직선','오른쪽 아래로 기울어진 직선','위로 볼록한 곡선'],'시간이 지나도 속력이 변하지 않으므로 시간 축과 나란해요.','150','시간이 지나도 속력 값이 그대로라면 점을 어떻게 찍게 될까요?'],
+[0,2,'4 m/s로 등속 운동 하는 케이블카가 10초 동안 이동한 거리는?',['40 m','2.5 m','14 m','400 m'],'이동 거리 = 속력 × 시간 = 4 × 10 = 40 m예요.','150','1초에 4 m씩 10초 동안 가요.'],
+[0,3,'같은 곳에서 같은 방향으로 동시에 출발한 두 물체가 각각 3 m/s, 1 m/s로 등속 운동을 한다. 10초 뒤 두 물체 사이의 거리는?',['20 m','2 m','30 m','40 m'],'10초 동안 30 m와 10 m를 이동하므로 20 m 떨어져요.','150~151','각 물체가 10초 동안 간 거리를 먼저 구하세요.'],
+[0,3,'시간-이동 거리 그래프에서 A의 기울기가 B보다 크다. 옳은 설명은?',['A의 속력이 B보다 빠르다','B의 속력이 A보다 빠르다','A는 점점 빨라진다','두 물체의 속력이 같다'],'기울기가 클수록 속력이 빨라요. 직선이면 속력은 일정해요.','150','기울기가 무엇을 나타내는지 떠올려 보세요.'],
+[1,1,'경사면을 내려가는 물체의 속력은?',['일정하게 빨라진다','일정하게 느려진다','변하지 않는다','곧바로 0이 된다'],'알짜힘이 운동 방향과 같은 방향으로 작용해요.','154','자전거로 내리막길을 내려갈 때를 떠올려 보세요.'],
+[1,1,'경사면을 올라가는 물체의 구간 이동 거리는?',['일정하게 감소한다','일정하게 증가한다','변하지 않는다','늘었다 줄었다 한다'],'속력이 일정하게 느려져 같은 시간 동안 가는 거리가 줄어요.','155','점점 느려지면 1초 동안 가는 거리는 어떻게 될까요?'],
+[1,1,'속력이 일정하게 증가하는 운동의 시간-속력 그래프는?',['오른쪽 위로 기울어진 직선','시간 축과 나란한 직선','오른쪽 아래로 기울어진 직선','속력 축과 나란한 직선'],'속력이 시간에 따라 일정하게 늘어나는 직선이에요.','154','시간이 갈수록 속력 값이 점점 커져요.'],
+[1,2,'경사면을 올라가는 물체의 속력이 느려지는 까닭은?',['알짜힘이 운동 방향과 반대로 작용해서','알짜힘이 운동 방향과 같게 작용해서','물체에 아무 힘도 작용하지 않아서','물체의 질량이 점점 늘어나서'],'운동 방향과 알짜힘의 방향이 반대이면 속력이 줄어요.','155','움직이는 방향의 반대쪽으로 당기면 물체는 어떻게 될까요?'],
+[1,2,'경사면을 내려가는 공이 1초마다 2.5 m, 7.5 m, 12.5 m를 이동했다. 다음 1초 동안 이동할 거리는?',['17.5 m','15 m','12.5 m','20 m'],'구간 이동 거리가 5 m씩 일정하게 늘어나요.','152~153','앞뒤 구간의 거리 차이를 구해 보세요.'],
+[1,2,'같은 시간 간격으로 찍은 연속 사진에서 물체 사이의 간격이 점점 넓어졌다. 이 물체는?',['점점 빨라지고 있다','점점 느려지고 있다','등속 운동을 하고 있다','정지해 있다'],'같은 시간 동안 이동한 거리가 늘어나므로 빨라지는 운동이에요.','154~155','같은 시간에 더 멀리 간다는 것은 무슨 뜻일까요?'],
+[1,3,'어떤 물체의 속력이 1초에 2 m/s씩 일정하게 증가한다. 정지 상태에서 출발해 5초 뒤의 속력은?',['10 m/s','2.5 m/s','7 m/s','25 m/s'],'2 × 5 = 10 m/s예요.','153~154','1초에 2씩, 5번 늘어나요.'],
+[1,3,'A는 10 m/s로 등속 운동을 하고, B는 정지 상태에서 1초에 2 m/s씩 빨라진다. 두 물체의 속력이 같아지는 때는 출발한 지 몇 초 뒤일까?',['5초','2초','10초','20초'],'2 × 5 = 10 m/s로 A와 같아져요. 이때 이동 거리까지 같은 것은 아니에요.','161','B의 속력이 10 m/s가 되는 때를 찾으세요.'],
+[2,1,'자유 낙하 운동을 하는 물체에 작용하는 힘은?',['중력','공기 저항력','마찰력','탄성력'],'공기 저항 없이 중력만 받아 아래로 떨어지는 운동이에요.','156','지구가 물체를 당기는 힘이에요.'],
+[2,1,'지구에서 자유 낙하 하는 물체의 속력은 1초에 얼마씩 빨라질까?',['9.8 m/s','1 m/s','98 m/s','0.98 m/s'],'물체의 종류나 질량에 관계없이 1초에 9.8 m/s씩 빨라져요.','158','무게를 구할 때 질량에 곱하는 수와 같아요.'],
+[2,1,'물체에 작용하는 중력의 크기를 무엇이라고 할까?',['무게','질량','속력','일'],'무게의 단위는 힘의 단위와 같은 N(뉴턴)이에요.','158','단위가 kg이 아니라 N인 것을 고르세요.'],
+[2,2,'진공에서 쇠공과 깃털을 같은 높이에서 동시에 놓으면?',['동시에 바닥에 닿는다','쇠공이 먼저 닿는다','깃털이 먼저 닿는다','깃털은 떨어지지 않는다'],'공기 저항이 없으면 질량에 관계없이 속력 변화가 같아요.','156~158','달에서 망치와 깃털을 떨어뜨린 실험을 떠올려 보세요.'],
+[2,2,'질량이 2 kg인 물체의 무게는?',['19.6 N','2 N','9.8 N','4.9 N'],'무게 = 9.8 × 질량 = 9.8 × 2 = 19.6 N이에요.','158','질량에 9.8을 곱하세요.'],
+[2,2,'자유 낙하 하는 물체의 속력이 일정하게 빨라지는 까닭은?',['일정한 중력이 계속 작용해서','떨어지는 동안 질량이 계속 늘어나서','공기가 위에서 계속 밀어 주어서','처음에 손으로 세게 밀어 주어서'],'크기가 일정한 중력이 운동 방향으로 계속 작용해요.','158','떨어지는 동안 물체를 계속 당기는 힘은 무엇일까요?'],
+[2,3,'자유 낙하 한 물체의 3초 뒤 속력은? (처음에는 정지해 있었다.)',['29.4 m/s','9.8 m/s','19.6 m/s','44.1 m/s'],'9.8 × 3 = 29.4 m/s예요. 44.1은 3초 동안 떨어진 거리(m)예요.','157~158','1초마다 9.8 m/s씩 3번 빨라져요.'],
+[2,3,'공기 중에서 펼친 종이보다 구긴 종이가 먼저 떨어지는 까닭은?',['공기 저항을 덜 받아서','질량이 더 커져서','중력이 더 커져서','종이의 종류가 달라져서'],'구겨도 질량과 중력은 그대로이고 공기 저항만 줄어요.','157','종이를 구겨도 질량은 그대로예요. 무엇이 달라졌을까요?'],
+[3,1,'과학에서 물체에 일을 한 경우는?',['상자를 위로 들어 올렸다','물병을 들고 가만히 서 있었다','벽을 밀었지만 움직이지 않았다','의자에 앉아 책을 읽었다'],'힘을 작용하고 물체가 그 힘의 방향으로 이동해야 일을 한 거예요.','164~165','힘을 주었고, 물체가 힘의 방향으로 움직인 것을 찾으세요.'],
+[3,1,'일의 양을 구하는 식은?',['힘 × 힘의 방향으로 이동한 거리','힘 ÷ 힘의 방향으로 이동한 거리','질량 × 속력','이동 거리 ÷ 걸린 시간'],'1 J은 1 N의 힘으로 1 m 이동시켰을 때 한 일이에요.','165','힘이 클수록, 멀리 이동할수록 일의 양이 커져요.'],
+[3,1,'일과 에너지의 단위는?',['J(줄)','N(뉴턴)','kg','m/s'],'일과 에너지는 서로 전환되므로 단위가 같아요.','165, 167','영국의 물리학자 이름에서 따온 단위예요.'],
+[3,2,'10 N의 힘으로 책상을 힘의 방향으로 3 m 밀었다. 한 일의 양은?',['30 J','13 J','3.3 J','300 J'],'10 × 3 = 30 J이에요.','165','힘과 이동 거리를 곱하세요.'],
+[3,2,'무게 20 N인 상자를 들고 수평으로 5 m 걸어갔다. 상자를 드는 힘이 상자에 한 일은?',['0 J','100 J','25 J','4 J'],'드는 힘은 위쪽, 이동 방향은 수평이라 힘의 방향으로 이동한 거리가 0이에요.','164~165','드는 힘은 어느 방향인가요? 상자가 그 방향으로 움직였나요?'],
+[3,2,'높이 들어 올린 추를 떨어뜨려 말뚝을 박을 때 에너지가 전환되는 순서는?',['위치 에너지 → 운동 에너지 → 말뚝을 박는 일','운동 에너지 → 위치 에너지 → 말뚝을 박는 일','말뚝을 박는 일 → 위치 에너지 → 운동 에너지','위치 에너지 → 말뚝을 박는 일 → 운동 에너지'],'높은 곳의 추가 떨어지며 빨라지고, 말뚝에 부딪쳐 일을 해요.','167','높은 곳에 있을 때, 떨어질 때, 부딪칠 때를 차례로 떠올려 보세요.'],
+[3,3,'질량 1 kg인 물체를 천천히 1 m 들어 올릴 때 한 일의 양은?',['9.8 J','1 J','4.9 J','98 J'],'들어 올리는 힘은 무게와 같은 9.8 N이므로 9.8 × 1 = 9.8 J이에요.','165','먼저 물체의 무게(N)를 구하세요.'],
+[3,3,'마찰이 없는 얼음 위에서 물체가 일정한 속력으로 움직인다. 이 물체가 받은 일의 양은?',['0 J','속력만큼의 일','질량만큼의 일','이동 거리만큼의 일'],'운동 방향으로 작용한 힘이 0이므로 일의 양도 0이에요.','165, 179','속력이 변하지 않아요. 운동 방향으로 작용한 힘은 얼마일까요?'],
+[4,1,'높은 곳에 있는 물체가 가진 에너지는?',['위치 에너지','운동 에너지','빛에너지','소리 에너지'],'높은 곳의 물은 떨어지면서 물레방아를 돌리는 일을 할 수 있어요.','166','높이라는 "위치" 때문에 가지는 에너지예요.'],
+[4,1,'물체의 질량이 일정할 때 운동 에너지는 무엇에 비례할까?',['속력의 제곱','속력','높이','높이의 제곱'],'운동 에너지 = ½ × 질량 × 속력²이에요.','170','속력이 2배가 되면 운동 에너지는 4배가 돼요.'],
+[4,1,'물체의 위치 에너지가 비례하는 두 가지는?',['질량과 높이','질량과 속력','속력과 높이','속력과 시간'],'위치 에너지 = 9.8 × 질량 × 높이예요.','169','무거울수록, 높을수록 어떻게 될까요?'],
+[4,2,'질량이 같은 두 공이 1 m와 3 m 높이에 있다. 3 m에 있는 공의 위치 에너지는 1 m에 있는 공의 몇 배일까?',['3배','9배','2배','6배'],'질량이 같으면 위치 에너지는 높이에 비례해요.','169','높이가 몇 배인지 보세요. 제곱하지 않아요.'],
+[4,2,'자동차의 속력이 2배가 되면 운동 에너지는 몇 배가 될까?',['4배','2배','8배','변하지 않는다'],'속력의 제곱에 비례하므로 2² = 4배예요.','170','속력의 "제곱"에 비례해요.'],
+[4,2,'물체가 자유 낙하 할 때 중력이 물체에 한 일은 어떤 에너지로 전환될까?',['운동 에너지','위치 에너지','전기 에너지','소리 에너지'],'중력이 한 일의 양만큼 운동 에너지가 증가해요.','171','떨어질수록 물체의 속력은 어떻게 되나요?'],
+[4,3,'질량 2 kg인 물체가 3 m/s로 운동할 때 운동 에너지는?',['9 J','6 J','18 J','3 J'],'½ × 2 × 3² = 9 J이에요.','170','속력을 제곱한 뒤 질량을 곱하고 반으로 나누세요.'],
+[4,3,'무게 20 N인 화분이 바닥에서 2 m 높이의 선반 위에 있다. 선반을 기준면으로 하면 화분의 위치 에너지는?',['0 J','40 J','20 J','10 J'],'기준면에서의 높이가 0이므로 위치 에너지는 0이에요. 바닥이 기준이면 40 J이에요.','169','위치 에너지는 "기준면"에서 잰 높이로 구해요.'],
+[5,1,'역학적 에너지는 어떤 두 에너지의 합일까?',['위치 에너지와 운동 에너지','위치 에너지와 열에너지','운동 에너지와 빛에너지','전기 에너지와 운동 에너지'],'역학적 에너지 = 위치 에너지 + 운동 에너지예요.','173','높이와 속력에 관련된 두 에너지예요.'],
+[5,1,'그네가 가장 낮은 위치를 지날 때 최대인 것은?',['운동 에너지','위치 에너지','높이','역학적 에너지'],'가장 낮은 곳에서 속력이 가장 빨라요. 역학적 에너지는 어디서나 같아요.','173, 177','그네가 가장 빠른 곳은 어디인가요?'],
+[5,1,'마찰이나 공기 저항이 없을 때 물체의 역학적 에너지는?',['일정하게 보존된다','점점 늘어난다','점점 줄어든다','높이에 따라 달라진다'],'위치 에너지와 운동 에너지가 서로 바뀌어도 합은 일정해요.','175','"보존 법칙"이라는 이름을 떠올려 보세요.'],
+[5,2,'위로 던져 올린 공이 올라가는 동안 일어나는 에너지 전환은?',['운동 에너지 → 위치 에너지','위치 에너지 → 운동 에너지','위치 에너지 → 열에너지','운동 에너지 → 전기 에너지'],'높아지면서 느려지므로 운동 에너지가 위치 에너지로 바뀌어요.','173','올라가면 높이는 늘고 속력은 줄어요.'],
+[5,2,'공기 저항 없이 떨어지는 물체의 위치 에너지가 10 J 감소했다. 운동 에너지는?',['10 J 증가한다','10 J 감소한다','5 J 증가한다','변하지 않는다'],'감소한 위치 에너지만큼 운동 에너지가 증가해요.','175','합이 일정하려면 한쪽이 줄어든 만큼 다른 쪽은?'],
+[5,2,'위로 던진 물체가 최고점에 도달한 순간 에너지에 대한 설명으로 옳은 것은? (연직 위로 던짐)',['운동 에너지가 0이다','위치 에너지가 0이다','역학적 에너지가 0이다','운동 에너지가 최대이다'],'최고점에서 속력이 0이므로 운동 에너지는 0, 위치 에너지는 최대예요.','175','최고점에서 물체는 잠깐 멈춰요.'],
+[5,3,'마찰이 없는 롤러코스터가 높이 20 m에서 정지 상태로 출발했다. 높이 25 m인 지점에 도달할 수 없는 까닭은?',['그곳의 위치 에너지가 처음 역학적 에너지보다 커서','그곳에서는 중력이 작용하지 않아서','운동 에너지가 위치 에너지로 바뀔 수 없어서','올라가면서 롤러코스터의 질량이 커져서'],'역학적 에너지가 보존되므로 출발한 높이보다 높이 올라갈 수 없어요.','175','출발할 때 가진 에너지보다 더 많은 에너지가 필요할까요?'],
+[5,3,'높이 10 m에서 가만히 놓은 물체의 위치 에너지가 100 J이다. 높이 4 m를 지날 때 운동 에너지는? (공기 저항 무시, 지면 기준)',['60 J','40 J','100 J','14 J'],'4 m에서 위치 에너지는 40 J이므로 운동 에너지는 100 - 40 = 60 J이에요.','175','4 m에서의 위치 에너지를 먼저 구해 100 J에서 빼 보세요.'],
+];
+const OX=[
+[0,'등속 운동을 하는 물체의 이동 거리는 시간에 비례한다.',1,'같은 시간 동안 같은 거리를 이동해요.','150'],
+[0,'시간-이동 거리 그래프의 기울기가 클수록 속력이 느리다.',0,'기울기가 클수록 속력이 빨라요.','150'],
+[0,'무빙워크 위에 가만히 서 있는 사람은 등속 운동을 한다.',1,'무빙워크와 함께 일정한 속력으로 움직여요.','150~151'],
+[1,'경사면을 올라가는 물체의 시간-속력 그래프는 시간 축과 나란하다.',0,'속력이 줄어 오른쪽 아래로 기울어져요.','155'],
+[1,'운동 방향과 알짜힘의 방향이 같으면 속력이 빨라진다.',1,'경사면을 내려가는 물체가 그 예예요.','154'],
+[1,'속력이 일정하게 증가하면 구간 이동 거리도 일정하게 증가한다.',1,'1초 동안 가는 거리가 점점 늘어나요.','154'],
+[2,'공기 저항이 없으면 무거운 물체가 먼저 떨어진다.',0,'질량에 관계없이 동시에 떨어져요.','158'],
+[2,'질량 1 kg인 물체의 무게는 9.8 N이다.',1,'무게 = 9.8 × 질량이에요.','158'],
+[2,'자유 낙하 하는 물체의 속력은 일정하다.',0,'1초에 9.8 m/s씩 빨라져요.','158'],
+[3,'무거운 역기를 들고 가만히 서 있으면 과학에서의 일을 한 것이다.',0,'이동한 거리가 0이라 한 일도 0이에요.','164~165'],
+[3,'에너지는 일을 할 수 있는 능력이다.',1,'그래서 일과 에너지의 단위가 같아요.','166'],
+[3,'물체를 들어 올릴 때 중력에 대해 한 일은 위치 에너지로 전환된다.',1,'높이 올릴수록 위치 에너지가 커져요.','167'],
+[4,'속력이 3배가 되면 운동 에너지는 9배가 된다.',1,'속력의 제곱에 비례해요.','170'],
+[4,'위치 에너지는 기준면이 달라져도 항상 같다.',0,'기준면에서 잰 높이에 따라 달라져요.','169'],
+[4,'속력이 같다면 질량이 클수록 운동 에너지가 크다.',1,'운동 에너지는 질량에 비례해요.','170'],
+[5,'자유 낙하 하는 물체의 위치 에너지는 점점 줄어든다.',1,'줄어든 만큼 운동 에너지가 늘어나요.','175'],
+[5,'그네가 가장 높은 위치에 있을 때 속력이 가장 빠르다.',0,'가장 높은 위치에서 속력은 0이에요.','177'],
+[5,'공기 저항이 없으면 공이 떨어지는 동안 역학적 에너지는 일정하다.',1,'위치 에너지와 운동 에너지의 합이 보존돼요.','175'],
+];
+const WORK=[['책상을 밀고 간다',0,'미는 방향으로 책상이 움직여요'],['상자를 위로 들어 올린다',0,'드는 방향으로 상자가 움직여요'],['바닥의 책을 책상 위에 올려놓는다',0,'위로 든 방향으로 책이 움직여요'],['수레를 앞으로 끌고 간다',0,'끄는 방향으로 수레가 움직여요'],['지구의 중력이 사과를 떨어뜨린다',0,'중력의 방향으로 사과가 움직여요'],['굴러가는 볼링공이 핀을 밀어 쓰러뜨린다',0,'힘을 받은 핀이 움직여요'],['두레박을 우물에서 끌어 올린다',0,'당기는 방향으로 두레박이 움직여요'],
+['물병을 들고 가만히 서 있다',1,'이동한 거리가 0이에요'],['상자를 들고 수평으로 걸어간다 (드는 힘)',1,'드는 힘과 이동 방향이 수직이에요'],['역기를 머리 위로 든 채 버틴다',1,'이동한 거리가 0이에요'],['벽을 힘껏 밀었지만 움직이지 않는다',1,'이동한 거리가 0이에요'],['책상에 앉아 수학 문제를 생각한다',1,'물체에 힘을 주어 움직이지 않았어요'],['마찰 없는 얼음 위에서 썰매가 등속으로 미끄러진다',1,'운동 방향으로 작용한 힘이 0이에요'],['가방을 메고 버스를 기다린다',1,'가방이 움직이지 않아요']];
+const TURN=[['그네가 내려온다',0,'낮아지면서 빨라져요'],['사과가 나무에서 떨어진다',0,'낮아지면서 빨라져요'],['롤러코스터가 내려간다',0,'낮아지면서 빨라져요'],['폭포의 물이 떨어진다',0,'낮아지면서 빨라져요'],['스키 선수가 비탈을 내려온다',0,'낮아지면서 빨라져요'],['단진자가 최고점에서 최저점으로 간다',0,'낮아지면서 빨라져요'],['스카이다이버가 뛰어내린 직후',0,'낮아지면서 빨라져요'],
+['그네가 올라간다',1,'높아지면서 느려져요'],['위로 던진 공이 올라간다',1,'높아지면서 느려져요'],['빠르게 달려온 롤러코스터가 언덕을 오른다',1,'높아지면서 느려져요'],['단진자가 최저점에서 최고점으로 간다',1,'높아지면서 느려져요'],['스케이트보드가 경사면을 타고 오른다',1,'높아지면서 느려져요'],['높이뛰기 선수가 땅을 차고 솟아오른다',1,'높아지면서 느려져요'],['튀어 오른 농구공이 위로 올라간다',1,'높아지면서 느려져요']];
+const T_=(x,y,t,s=16,a='middle',c='#231c35')=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="${a}" fill="${c}" font-family="'Noto Sans KR',sans-serif" font-weight="700">${t}</text>`;
+const GR=(d,y)=>`<svg viewBox="0 0 160 140"><path d="M30 12v104h118" fill="none" stroke="#231c35" stroke-width="4"/><path d="${d}" fill="none" stroke="#f0452a" stroke-width="7" stroke-linecap="round"/>${T_(92,134,'시간',14)}${T_(14,56,y[0],14)}${T_(14,72,y[1],14)}</svg>`;
+const G1={flat:'M32 62h108',up:'M32 114L138 24',down:'M32 26L138 112',curve:'M32 114q70 0 104-92'};
+const PEND=`<svg viewBox="0 0 600 380"><path d="M0 0h600v380H0z" fill="#fff4dc"/><path d="M200 26h200" stroke="#231c35" stroke-width="10" stroke-linecap="round"/><path d="M300 30L110 210M300 30v262M300 30l190 180" stroke="#231c35" stroke-width="4" stroke-dasharray="10 8"/><path d="M110 210Q300 390 490 210" fill="none" stroke="#b9a98a" stroke-width="4" stroke-dasharray="6 8"/><g stroke="#231c35" stroke-width="4"><circle cx="110" cy="210" r="25" fill="#f0752a"/><circle cx="300" cy="298" r="25" fill="#f0752a"/><circle cx="196" cy="273" r="25" fill="#ffc79a"/><circle cx="490" cy="210" r="25" fill="#ffc79a"/></g><path d="M20 340h560" stroke="#7fb85a" stroke-width="10"/></svg>`;
+const COAST=`<svg viewBox="0 0 600 380"><path d="M0 0h600v380H0z" fill="#dff1ff"/><path d="M0 86H100C180 86 170 322 262 322S350 150 440 150 520 300 600 300V380H0z" fill="#ffcf8f" stroke="#231c35" stroke-width="7"/><path d="M52 58h54v24H52z" fill="#f0452a" stroke="#231c35" stroke-width="4"/><circle cx="66" cy="86" r="8" fill="#231c35"/><circle cx="94" cy="88" r="8" fill="#231c35"/>${T_(80,44,'정지 상태로 출발',16)}</svg>`;
+const STAGES=[
+{k:'sort',sn:'일',t:'일터 검문소',d:'과학에서의 일을 한 경우와 하지 않은 경우로 나누세요. 힘의 방향으로 이동했는지가 중요해요.',cards:WORK,labels:['일을 함','일을 안 함'],cls:['hot','cold'],c:3},
+{k:'tasks',sn:'그래프',t:'그래프 관제실',d:'운동에 맞는 그래프를 고르고, 그림에서 알맞은 지점을 찾으세요.',make(){const V=['속','력'],D=['거','리'],a=pick([['경사면을 내려가는 공처럼 속력이 일정하게 빨라지는 운동','up',['flat','down','curve'],'속력이 시간에 따라 일정하게 늘어나는 직선이에요.','시간이 갈수록 속력이 일정하게 커져요.','154'],['경사면을 올라가는 공처럼 속력이 일정하게 느려지는 운동','down',['flat','up','curve'],'속력이 시간에 따라 일정하게 줄어드는 직선이에요.','시간이 갈수록 속력이 일정하게 작아져요.','155'],['자유 낙하 하는 쇠공의 운동','up',['flat','down','curve'],'1초에 9.8 m/s씩 일정하게 빨라져요.','떨어지는 동안 속력이 일정하게 늘어나요.','158']]),r=ri(0,1),b=ri(0,1);
+ return [{k:'pics',c:0,q:'등속 운동을 나타낸 시간-속력 그래프를 고르세요.',pics:['flat','up','down','curve'].map(g=>GR(G1[g],V)),tip:'속력이 변하지 않으면 그래프의 높이도 변하지 않아요.',ex:'속력이 일정하므로 시간 축과 나란해요.',p:'150'},
+ {k:'pics',c:a[1]==='up'&&a[5]==='158'?2:1,q:`${a[0]}의 시간-속력 그래프를 고르세요.`,pics:[a[1],...a[2]].map(g=>GR(G1[g],V)),tip:a[4],ex:a[3],p:a[5]},
+ {k:'place',c:5,q:r?'단진자를 왼쪽 끝에서 가만히 놓았다. 운동 에너지가 가장 큰 곳은?':'단진자를 왼쪽 끝에서 가만히 놓았다. 위치 에너지가 가장 크고 속력이 0인 곳은?',svg:PEND,at:[[18,55],[33,72],[50,78]],a:r?2:0,tip:r?'가장 빠른 곳을 찾으세요. 가장 낮은 곳이에요.':'가장 높은 곳을 찾으세요.',ex:r?'가장 낮은 곳에서 속력이 가장 빨라 운동 에너지가 최대예요.':'가장 높은 곳에서 위치 에너지가 최대이고 속력은 0이에요.',p:'173'},
+ {k:'place',c:5,q:b?'마찰이 없는 롤러코스터에서 속력이 가장 빠른 곳은?':'출발한 뒤 롤러코스터의 운동 에너지가 위치 에너지로 바뀌고 있는 곳은?',svg:COAST,at:[[29,53],[44,85],[59,64],[86,62]],a:b?1:2,tip:b?'위치 에너지가 가장 많이 줄어든 곳, 곧 가장 낮은 곳이에요.':'오르막을 올라가고 있는 곳을 찾으세요.',ex:b?'가장 낮은 곳에서 위치 에너지가 가장 많이 운동 에너지로 바뀌어 있어요.':'올라가는 동안 느려지며 운동 에너지가 위치 에너지로 바뀌어요.',p:'173, 177'}]}},
+{k:'num',sn:'계산',t:'에너지 계산실',d:'속력, 일, 에너지를 계산해 알맞은 수를 맞추세요.',make(){const v=ri(2,6),t=ri(3,6),n=ri(2,5),m=ri(1,3)*2,u=ri(2,4),F=ri(2,9),d=ri(2,6),E=ri(6,10)*10,p=ri(1,5)*10,z=rnd()<.5;return [
+ z?{c:0,q:`등속 운동을 하는 로봇이 ${t}초 동안 ${v*t} m를 이동했다. 로봇의 속력은 몇 m/s일까?`,x:v,u:'m/s',max:20,ex:`${v*t} ÷ ${t} = ${v} m/s예요.`,p:'148~149',tip:'이동 거리를 걸린 시간으로 나누세요.'}:{c:2,q:`정지해 있던 물체가 자유 낙하 한다. ${n}초 뒤의 속력은 몇 m/s일까? (공기 저항 무시)`,x:Math.round(98*n)/10,u:'m/s',max:58.8,step:9.8,ex:`9.8 × ${n} = ${Math.round(98*n)/10} m/s예요.`,p:'158',tip:'1초마다 9.8 m/s씩 빨라져요.'},
+ {c:3,q:`${F} N의 힘으로 상자를 힘의 방향으로 ${d} m 밀었다. 한 일은 몇 J일까?`,x:F*d,u:'J',max:60,ex:`${F} × ${d} = ${F*d} J이에요.`,p:'165',tip:'일 = 힘 × 힘의 방향으로 이동한 거리예요.'},
+ {c:4,q:`질량 ${m} kg인 장난감 차가 ${u} m/s로 달린다. 운동 에너지는 몇 J일까?`,x:m*u*u/2,u:'J',max:60,ex:`½ × ${m} × ${u}² = ${m*u*u/2} J이에요.`,p:'170',tip:'속력을 제곱하고, 질량을 곱한 다음, 반으로 나누세요.'},
+ {c:5,q:`높은 곳에서 가만히 놓은 공의 역학적 에너지는 ${E} J이다. 떨어지던 중 위치 에너지가 ${p} J일 때 운동 에너지는 몇 J일까? (공기 저항 무시)`,x:E-p,u:'J',max:100,step:5,ex:`${E} - ${p} = ${E-p} J이에요.`,p:'175',tip:'위치 에너지 + 운동 에너지 = 역학적 에너지예요.'}]}},
+{k:'sort',sn:'전환',t:'에너지 전환역',d:'에너지가 어느 쪽으로 바뀌는지 나누세요. 내려가면서 빨라지나요, 올라가면서 느려지나요?',cards:TURN,labels:['위치에서 운동으로','운동에서 위치로'],cls:['hot','cold'],c:5}];
+const CHARS=[['공','ball','강속구','다음에 맞히는 문제의 점수가 1.5배'],['로켓','rocket','재발사','다음 문제는 다시 풀어 맞혀도 점수를 모두 받음'],['추','weight','묵직한 방패','두 번 다 틀려도 반격을 막음'],['스톱워치','watch','정밀 측정','다음 문제에서 오답 2개 제거']];
+const FC={ball:()=>`<circle cx="50" cy="50" r="42" fill="#f0752a" ${K}/><path d="M50 8v84M8 50h84M20 20q26 30 0 60M80 20q-26 30 0 60" fill="none" stroke="#231c35" stroke-width="3" opacity=".45"/>${eyes(50,50,34)}`,
+rocket:()=>`<path d="M26 66L8 88l22-4M74 66l18 22-22-4" fill="#f0452a" ${K}/><path d="M50 4q28 22 24 80H26Q22 26 50 4z" fill="#fff" ${K}/><path d="M50 4q14 12 19 26H31Q36 16 50 4z" fill="#f0452a" ${K}/><path d="M40 86l10 12 10-12z" fill="#ffd645" ${K}/>${eyes(50,56,24)}`,
+weight:()=>`<circle cx="50" cy="16" r="10" fill="none" ${K} style="stroke-width:7"/><path d="M30 28h40l22 62H8z" fill="#5b6b8c" ${K}/>${eyes(50,60,28,'#fff')}`,
+watch:()=>`<path d="M42 4h16v12H42zM76 18l8 8" fill="#9aa3b5" ${K}/><circle cx="50" cy="56" r="38" fill="#ffd645" ${K}/><circle cx="50" cy="56" r="29" fill="#fff" ${K}/>${eyes(50,56,26)}`,
+car:()=>`<path d="M6 70V52q2-8 12-8l10-18h38l14 18q14 0 14 12v14z" fill="#3d7bf2" ${K}/><circle cx="28" cy="74" r="11" fill="#fff" ${K}/><circle cx="74" cy="74" r="11" fill="#fff" ${K}/>${eyes(48,50,22,'#fff')}`,
+apple:()=>`<path d="M50 28q-34-14-38 20 2 38 28 44 8-4 20 0 26-6 28-44-4-34-38-20z" fill="#e8472f" ${K}/><path d="M50 28q0-14 12-20" fill="none" ${K}/>${eyes(50,58,28,'#fff')}`};
+const FACE=s=>FC[s](),RUN=['ball','rocket','weight','watch','car','apple'];
+Object.assign(OBJ,{fball:()=>`<g transform="translate(0 20)">${FC.ball()}</g>`,frocket:()=>`<g transform="translate(0 20)">${FC.rocket()}</g>`,fapple:()=>`<g transform="translate(0 22)">${FC.apple()}</g>`,fcar:()=>`<g transform="translate(0 30)">${FC.car()}</g>`,
+wheel:()=>`<path d="M50 56L28 116h44z" fill="none" ${K}/><circle cx="50" cy="54" r="42" fill="#fff" ${K}/><path d="M50 12v84M8 54h84M20 24l60 60M80 24L20 84" ${K} style="stroke-width:3"/><g ${K}>${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${(50+42*Math.cos(i*Math.PI/4)).toFixed(1)}" cy="${(54+42*Math.sin(i*Math.PI/4)).toFixed(1)}" r="8" fill="${['#f0452a','#ffd645','#3d7bf2','#3fbf83'][i%4]}"/>`).join('')}</g>`,
+swing:()=>`<path d="M14 116L26 14h48l12 102" fill="none" ${K}/><path d="M42 16L30 86M62 16L50 86" ${K} style="stroke-width:3"/><path d="M24 84h32v9H24z" fill="#f0452a" ${K}/>`,
+slide:()=>`<path d="M20 116V26M36 116V26M20 46h16M20 66h16M20 86h16" fill="none" ${K}/><path d="M28 24h16q6 60 50 74v14Q40 100 30 36z" fill="#ffd645" ${K}/>`,
+tower:()=>`<path d="M36 116l8-96h12l8 96z" fill="#fff" ${K}/><path d="M39 86l22-18M42 56l16-16" ${K}/><path d="M26 34h48v18H26z" fill="#f0452a" ${K}/>`,
+pend:()=>`<path d="M14 116h72M50 116V14H22" fill="none" ${K}/><path d="M26 14l-10 52" ${K} style="stroke-width:3"/><circle cx="16" cy="76" r="12" fill="#f0752a" ${K}/>`,
+ramp:()=>`<path d="M6 114h88V52z" fill="#7fb8e8" ${K}/><circle cx="70" cy="54" r="13" fill="#f0752a" ${K}/>`,
+mill:()=>`<path d="M36 116l6-52h16l6 52z" fill="#c98b5a" ${K}/><g fill="#fff" ${K}><path d="M50 58L42 14h16zM50 58l44-8v16zM50 58l8 44H42zM50 58L6 66V50z"/></g><circle cx="50" cy="58" r="6" fill="#f0452a" ${K}/>`,
+clock:()=>`<g transform="translate(0 20)">${FC.watch()}</g>`});
+const SCN={home:['#ffc38a','#8a5a9e',[['wheel'],['swing'],['tower'],['ramp'],['slide'],['pend'],['wheel']],[['fball'],['frocket'],['fapple']]],
+s0:['#ffe29a','#a5673a',[['fcar'],['mill'],['fball'],['scale'],['slide'],['fapple'],['mill']],[['fball'],['fcar'],['fball']]],
+s1:['#bfe3ff','#4b6fa8',[['ramp'],['clock'],['pend'],['wheel'],['ramp'],['frocket'],['clock']],[['fball'],['fapple'],['fball']]],
+s2:['#cdeccb','#3f7f66',[['scale'],['clock'],['fcar'],['ramp'],['fball'],['clock'],['scale']],[['fapple'],['frocket'],['fball']]],
+s3:['linear-gradient(90deg,#ffc0a8 0 42%,#b7d6ff 58%)','#6a5a86',[['slide'],['swing'],['fapple'],['wheel'],['frocket'],['tower'],['pend']],[['fapple'],['fball'],['frocket']]],
+boss:['#d0b4ee','#4c3b78',[['tower'],['pend'],['wheel'],['ramp'],['swing'],['clock'],['tower']],[['frocket'],['fball'],['fapple']]],
+duo:['linear-gradient(90deg,#ffb9a3 0 49.8%,#a9cdff 50.2%)','#5a4a6e',[['fball'],['slide'],['fcar'],['scale'],['ramp'],['swing'],['frocket']],[['fball'],['frocket'],['fcar']]],
+quad:['#e6cfa4','#7a4b28',[['door'],['lock'],['pend'],['lock'],['clock'],['lock'],['door']],[['fball'],['fapple'],['frocket']]],
+board:['#ffc38a','#8a5a9e',[['cup'],['wheel'],['cup'],['tower'],['cup'],['swing'],['cup']],[['fcar'],['frocket'],['fball']]]};
+const MISSION=['등속 운동의 두 가지 그래프 모양','무거운 물체와 가벼운 물체가 자유 낙하 할 때','과학에서 일을 했다고 말할 수 있는 조건','그네가 움직일 때 역학적 에너지의 전환과 보존'];
+const roomsOf=R=>{
+{const a=ri(3,6),b=ri(1,2),s=ri(2,4),t=ri(2,5);R.push(numRoom({t:'등속 자물쇠',c:0,g:'같은 곳에서 같은 방향으로 동시에 출발한 두 로봇이 등속 운동을 해요. 두 속력과 거리를 구하세요.',cl:[`로봇 A는 ${s}초 동안 ${a*s} m를 이동했어요.`,`로봇 B는 ${t}초 동안 ${b*t} m를 이동했어요.`,'속력 = 이동 거리 ÷ 걸린 시간이에요.','비밀번호는 (A의 속력), (B의 속력), (10초 뒤 두 로봇 사이의 거리)를 이어 쓴 숫자예요. 예: 7, 2, 50이면 7250'],a:`${a}${b}${(a-b)*10}`,h:'먼저 각 로봇의 속력을 구하고, 10초 동안 간 거리를 각각 구해 빼세요.',e:`A ${a} m/s, B ${b} m/s, 10초 뒤 거리 ${a*10} - ${b*10} = ${(a-b)*10} m`,p:'148~151'}))}
+{const v=ri(1,4)*2-1,st=ri(1,4)*2;R.push(numRoom({t:'경사면 자물쇠',c:1,g:'공이 경사면을 내려가며 구간 이동 거리가 일정하게 늘어나요. 규칙을 찾으세요.',cl:[`0~1초 동안 ${v} m를 이동했어요.`,`1~2초 동안 ${v+st} m를 이동했어요.`,`2~3초 동안 ${v+2*st} m를 이동했어요.`,'비밀번호는 (3~4초 동안 이동한 거리)와 (0~4초 동안 이동한 전체 거리)를 이어 쓴 숫자예요. 예: 10과 24면 1024'],a:`${v+3*st}${4*v+6*st}`,h:'앞뒤 구간의 거리 차이가 항상 같아요. 네 구간을 모두 더하면 전체 거리예요.',e:`구간 거리가 ${st} m씩 늘어 3~4초에는 ${v+3*st} m, 전체는 ${v} + ${v+st} + ${v+2*st} + ${v+3*st} = ${4*v+6*st} m`,p:'152~154'}))}
+{const m=ri(2,5),t=ri(2,4);R.push(numRoom({t:'자유 낙하 자물쇠',c:2,g:'진공에서 공을 가만히 떨어뜨렸어요. 무게와 속력을 구하세요.',cl:[`공의 질량은 ${m} kg이에요.`,'무게(N)는 질량(kg)에 9.8을 곱한 값이에요.',`공을 놓은 지 ${t}초가 지났어요. 속력은 1초마다 9.8 m/s씩 빨라져요.`,'비밀번호는 (공의 무게)와 (지금 속력)에서 소수점을 빼고 이어 쓴 숫자예요. 예: 9.8과 58.8이면 98588'],a:`${98*m}${98*t}`,h:'무게는 9.8 × 질량, 속력은 9.8 × 시간이에요. 소수점만 지우고 붙여 쓰세요.',e:`무게 9.8 × ${m} = ${(98*m/10).toFixed(1)} N, 속력 9.8 × ${t} = ${(98*t/10).toFixed(1)} m/s`,p:'158'}))}
+{const F=ri(3,9),d=ri(2,5),w=ri(2,6)*5,h=ri(1,3),k=ri(4,9);R.push(numRoom({t:'일 자물쇠',c:3,g:'이삿짐센터 직원이 한 일의 양을 모두 더하세요. 일을 하지 않은 경우가 숨어 있어요!',cl:[`책상을 ${F} N의 힘으로 힘의 방향으로 ${d} m 밀었어요.`,`무게 ${w} N인 상자를 천천히 ${h} m 높이로 들어 올렸어요.`,`그 상자를 든 채 수평으로 ${k} m 걸어갔어요. (드는 힘이 한 일만 생각해요.)`,'비밀번호는 직원이 책상과 상자에 한 일을 모두 더한 값(J)이에요.'],a:F*d+w*h,h:'일 = 힘 × 힘의 방향으로 이동한 거리. 드는 힘과 이동 방향이 수직이면 한 일은 0이에요.',e:`${F} × ${d} + ${w} × ${h} + 0 = ${F*d+w*h} J`,p:'164~165'}))}
+{const a=ri(2,4),b=ri(2,3),c=ri(2,5);R.push(numRoom({t:'운동 에너지 자물쇠',c:4,g:'고양이, 강아지, 토끼가 달리고 있어요. 고양이를 기준으로 운동 에너지를 비교하세요.',cl:['고양이의 운동 에너지는 10 J이에요.',`강아지의 질량은 고양이의 ${a}배이고, 속력은 ${b}배예요.`,`토끼의 질량은 고양이와 같고, 속력은 ${c}배예요.`,'비밀번호는 (강아지의 운동 에너지)와 (토끼의 운동 에너지)를 이어 쓴 숫자예요. 예: 60 J과 10 J이면 6010'],a:`${10*a*b*b}${10*c*c}`,h:'운동 에너지는 질량에 비례하고, 속력의 제곱에 비례해요.',e:`강아지 10 × ${a} × ${b}² = ${10*a*b*b} J, 토끼 10 × ${c}² = ${10*c*c} J`,p:'170'}))}
+R.push(dirRoom({t:'에너지 탈출 문',c:5,deck:TURN,dir:['위치→운동','운동→위치'],h:'내려가면서 빨라지면 위치 에너지가 운동 에너지로, 올라가면서 느려지면 운동 에너지가 위치 에너지로 바뀌어요.',p:'173'}));
+};
+
+/* ================= 3. 첫 화면 ================= */
+const mini=n=>CHARS.slice(0,n).map((c,i)=>`<svg x="${i*70}" y="6" width="66" height="66" viewBox="0 0 100 100">${FACE(c[1])}</svg>`).join('');
+const home=()=>{stop();forget();scene('home');music(null);rnd=Math.random;$('#top').hidden=true;const best=load('sg-'+UNIT,[]);
+html(`<section class="hero"><div><p class="tag">중3 과학 · ${META.no}단원</p><h1 style="margin:10px 0 12px">${META.title}<br>복습 게임</h1><p>몇 명이 함께 하나요? 인원에 맞는 게임을 고르세요.</p>${best.length?`<p style="margin-top:8px"><b>내 최고 점수 ${Math.max(...best)}점</b></p>`:''}</div>
+<svg viewBox="0 0 480 300" role="img" aria-label="${META.title} 캐릭터들"><path d="M240 6l26 62 58-40-14 68 76-8-52 54 78 22-78 24 50 56-74-10 12 60-56-40-26 40-26-40-56 40 12-60-74 10 50-56-78-24 78-22-52-54 76 8-14-68 58 40z" fill="#fff" stroke="#231c35" stroke-width="5" stroke-linejoin="round"/>${(META.hero||RUN).slice(0,4).map((c,i)=>{const [x,y,w]=[[160,72,160],[20,20,84],[388,26,88],[384,206,84]][i];return `<g class="bob" style="animation-delay:-${i*.6}s"><svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 100 100">${FACE(c)}</svg></g>`}).join('')}</svg></section>
+<div class="modes">
+<button data-m="solo"><svg viewBox="0 0 220 80" preserveAspectRatio="xMinYMid" aria-hidden="true">${mini(1)}</svg><span class="big">1인용 개념 탐험</span><p>5~7분. 네 구역을 모두 통과하고 오개념 괴물을 물리쳐요. 틀린 개념은 보스전에 더 나와요.</p></button>
+<button data-m="duo"><svg viewBox="0 0 220 80" preserveAspectRatio="xMinYMid" aria-hidden="true">${mini(2)}</svg><span class="big">2인용 과학 배틀</span><p>10분 안팎. 기기 1대로 6단계를 번갈아 풀어요. 상대가 틀리면 반격할 수 있어요.</p></button>
+<button data-m="quad"><svg viewBox="0 0 280 80" preserveAspectRatio="xMinYMid" aria-hidden="true">${mini(4)}</svg><span class="big">4인용 협동 방탈출</span><p>10~15분. 서로 다른 단서를 말로 설명해 자물쇠 6개를 풀어요. 기기 1대나 4대로 해요.</p></button></div><div class="row mid" style="margin-top:20px"><button class="dark" id="bd">선생님용 실시간 모둠 점수판</button></div>`);$('#bd').onclick=()=>location.hash='board';
+on('.modes button',b=>{location.hash=b.dataset.m})};
+const route=()=>{const h=location.hash.slice(1),g={solo,duo,quad,board}[h];stop();rnd=Math.random;$('#clock').textContent='';if(!g)return home();$('#top').hidden=false;$('#ttl').textContent={solo:'개념 탐험',duo:'과학 배틀',quad:'협동 방탈출',board:'모둠 점수판'}[h];scene({solo:'home'}[h]||h);music(h);g()};
+let armed=0;$('#exit').onclick=()=>{if(Date.now()-armed<2500||!iv.length){armed=0;location.hash=''}else{armed=Date.now();toast('한 번 더 누르면 게임을 끝내고 나가요')}};
+const mu=()=>{$('#mute').setAttribute('aria-pressed',!muted);$('#bgm').setAttribute('aria-pressed',!quiet)};$('#mute').onclick=()=>{muted=!muted;save('sg-mute',muted);mu()};$('#bgm').onclick=()=>{quiet=!quiet;save('sg-bgm',quiet);mu();music()};mu();
+
+/* ================= 4. 1인용: 개념 탐험 ================= */
+const solo=()=>{
+  const ST=[...STAGES.map(s=>s.sn),'보스'];let score=0,t0,stage=0;const rec=C.map(()=>[0,0]);
+  const el=()=>(Date.now()-t0)/1000,mark=(c,ok)=>{rec[c][1]++;if(ok)rec[c][0]++};
+  const map=()=>`<div class="map">${ST.map((s,i)=>`<span class="${i<stage?'done':i===stage?'now':''}">${s}</span>`).join('')}</div>`;
+  const intro=(t,d,go)=>{scene(stage<4?'s'+stage:'boss');if(stage===4)music('boss');html(map()+`<div class="card mid pop"><h2 style="font-size:34px">${t}</h2><p style="margin:12px 0 18px">${d}</p><button class="hot" id="go">시작</button></div>`);$('#go').onclick=go;$('#go').focus()};
+  const sorter=(t,d,cards,labels,cls,c,end)=>intro(t,d,()=>{
+    const left=shuf(cards.filter(x=>!x[1])).slice(0,5),right=shuf(cards.filter(x=>x[1])).slice(0,5),list=shuf([...left,...right]);let combo=0;const seen=new Set;
+    const show=()=>{if(!list.length)return end();const card=list.shift(),[txt,a,why]=card,re=seen.has(card);
+      html(map()+`<div class="row" style="justify-content:space-between;margin-bottom:8px"><b>남은 카드 ${list.length+1}장${re?' · 다시 도전':''}</b><b>${combo>1?combo+'번 연속 정답!':''}</b><b>${score}점</b></div><div class="card sortcard pop" id="sc">${txt}</div><div class="two">${labels.map((l,k)=>`<button class="${cls[k]}">${k?l+' →':'← '+l}</button>`).join('')}</div><div id="fb"></div>`);
+      let dn=0,forced=0;const go=k=>{if(dn)return;const ok=k===a;if(forced){if(!ok)return bad();dn=1;good();$('#fb').innerHTML='';$('#sc').classList.remove('wrong');$('#sc').classList.add('right');return later(show,600)}dn=1;if(!re)mark(c,ok);combo=ok?combo+1:0;if(ok)score+=re?5:10+Math.min(combo,5);else if(!re){seen.add(card);list.push(card)}ok?good():bad();
+        if(ok){$('#sc').innerHTML=`<span>정답! <span class="small" style="display:block;font-family:inherit;font-size:20px">${why}</span></span>`;$('#sc').classList.add('right');later(show,800)}
+        else if(!re){$('#sc').classList.add('wrong','shake');$('#fb').innerHTML=tip(`${why}. 이 카드는 뒤에 <b>한 번 더</b> 나와요.`);keyFn=null;nextBtn($('#fb'),show)}
+        else{$('#sc').classList.add('wrong','shake');$('#fb').innerHTML=`<div class="ex" style="background:#fff"><b>정답은 ${labels[a]}</b>예요. ${why}. 알맞은 단추를 눌러야 넘어가요.</div>`;dn=0;forced=1}};
+      on('.two button',(b,k)=>go(k));keyFn=e=>{if(e.key==='ArrowLeft')go(0);if(e.key==='ArrowRight')go(1)}};show()});
+  // 수치 맞추기: 슬라이더로 양을 맞춘다
+  const numeric=(s,end)=>intro(s.t,s.d,()=>{const list=s.make();let i=0;
+    const show=()=>{if(i>=list.length)return end();const q=window.__q=list[i];let n=q.min||0,tries=0;const lo=n,sp=q.step||1;
+      html(map()+`<div class="card"><div class="row" style="justify-content:space-between"><span class="tag">${C[q.c]}</span><b>${i+1} / ${list.length} · ${score}점</b></div><p class="q" style="margin-top:10px">${q.q}</p>${q.svg?`<div class="fig">${q.svg}</div>`:''}<p class="big" style="font-size:48px;text-align:center;margin-top:12px"><span id="n">${n}</span> ${q.u}</p><div class="dial"><button id="dn" aria-label="줄이기">−</button><input type="range" id="rg" min="${lo}" max="${q.max}" step="${sp}" value="${n}" aria-label="값 조절"><button id="up" aria-label="늘리기">+</button></div><div class="mid row"><button class="hot" id="chk">${s.btn||'확인'}</button></div><div id="fb"></div></div>`);
+      const set=x=>{n=Math.round(Math.min(q.max,Math.max(lo,x))*10)/10;$('#n').textContent=n;$('#rg').value=n};$('#rg').oninput=e=>set(+e.target.value);$('#dn').onclick=()=>set(n-sp);$('#up').onclick=()=>set(n+sp);
+      const fin=()=>{['#chk','#rg','#dn','#up'].forEach(x=>$(x).disabled=true);$('#fb').innerHTML=`<div class="ex"><b>딱 맞아요!</b> ${q.ex} <span class="small">(교과서 ${q.p}쪽)</span></div>`;i++;nextBtn($('#fb'),show)};
+      $('#chk').onclick=()=>{const ok=n===q.x;tries++;if(tries===1)mark(q.c,ok);if(ok){good();score+=[45,25][tries-1]||5;return fin()}bad();if(tries>1){$('#fb').innerHTML=`<div class="ex"><b>정답은 ${q.x} ${q.u}예요.</b> ${q.ex}<br>값을 정답에 맞추고 다시 눌러야 다음으로 갈 수 있어요.</div>`;return}$('#fb').innerHTML=tip(`${q.miss?q.miss(n):n>q.x?'정답은 이보다 작아요.':'정답은 이보다 커요.'} ${q.tip} <b>기회는 한 번 더!</b>`)}};show()});
+  // 그림에서 찾기, 순서 맞추기, 그림 고르기, 유전 표 채우기
+  const tasks=(s,end)=>intro(s.t,s.d,()=>{const list=s.make();let i=0;
+    const show=()=>{if(i>=list.length)return end();const q=window.__q=list[i];let tries=0;
+      html(map()+`<div class="card"><div class="row" style="justify-content:space-between"><span class="tag">${C[q.c]}</span><b>${i+1} / ${list.length} · ${score}점</b></div><p class="q" style="margin-top:10px">${f(q.q)}</p><div id="wk"></div><div id="fb"></div></div>`);const W=$('#wk');let lock=0,close=()=>{};
+      // 답을 냈을 때: 맞으면 통과, 처음 틀리면 TIP, 두 번째부터는 정답을 보고 직접 맞혀야 통과
+      const judge=(ok,extra,ans)=>{if(lock)return;tries++;if(tries===1)mark(q.c,ok);if(ok){lock=1;good();score+=[45,25][tries-1]||5;close();$('#fb').innerHTML=`<div class="ex"><b>정답!</b> ${f(q.ex)} <span class="small">(교과서 ${q.p}쪽)</span></div>`;i++;nextBtn($('#fb'),show);return}
+        bad();$('#fb').innerHTML=tries===1?tip(`${extra||''} ${f(q.tip)} <b>기회는 한 번 더!</b>`):`<div class="ex"><b>정답은 ${ans}</b>예요. ${f(q.ex)}<br>정답을 직접 맞혀야 다음으로 갈 수 있어요.</div>`;$('#fb').scrollIntoView({block:'nearest'})};
+      if(q.k==='place'){const ab='가나다라마바사아';W.innerHTML=`<div class="fig">${q.svg}${q.at.map(([x,y],n)=>`<button style="left:${x}%;top:${y}%" aria-label="${ab[n]} 위치">${ab[n]}</button>`).join('')}</div>`;on('.fig button',(b,n)=>{app.querySelectorAll('.fig button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');judge(n===q.a,'',ab[q.a])})}
+      if(q.k==='pics'){const o=shuf(q.pics.map((p,n)=>[p,n])),ab='가나다라';W.innerHTML=`<div class="pics">${o.map(([p],n)=>`<button>${p}<span>${ab[n]}</span></button>`).join('')}</div>`;on('.pics button',(b,n)=>{app.querySelectorAll('.pics button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');judge(o[n][1]===0,'',ab[o.findIndex(x=>x[1]===0)])})}
+      if(q.k==='order'){let seq=[];const mix=shuf(q.it.map((_,n)=>n));if(mix.every((x,n)=>x===n))mix.reverse();
+        const draw=()=>{W.innerHTML=`<div class="seq seqa">${seq.map(n=>`<button data-n="${n}">${f(q.it[n])}</button>`).join('')}</div><div class="seq">${mix.filter(n=>!seq.includes(n)).map(n=>`<button data-n="${n}">${f(q.it[n])}</button>`).join('')}</div>${seq.length===mix.length?'<div class="row mid" style="margin-top:14px"><button class="hot" id="chk">확인</button></div>':''}`;
+          W.querySelectorAll('.seq button').forEach(b=>b.onclick=()=>{if(lock)return;const n=+b.dataset.n;seq=seq.includes(n)?seq.filter(x=>x!==n):[...seq,n];draw()});
+          if($('#chk'))$('#chk').onclick=()=>{let k=0;while(k<seq.length&&seq[k]===k)k++;judge(k===seq.length,k?`앞에서 ${k}번째까지 맞았어요.`:'첫 번째 카드부터 다시 살펴보세요.',q.it.join(' → '))}};close=()=>{if($('#chk'))$('#chk').remove()};draw()}
+      if(q.k==='grid'){const v=[0,0,0,0],mk=(a,b)=>[a,b].sort((x,y)=>q.ord.indexOf(x)-q.ord.indexOf(y)).join(''),ans=[0,1,2,3].map(n=>mk(q.side[n>>1],q.top[n%2]));
+        const draw=()=>{W.innerHTML=`<div class="pun"><span></span><span>${q.top[0]}</span><span>${q.top[1]}</span>${[0,1].map(r=>`<span>${q.side[r]}</span>${[0,1].map(c=>`<button data-n="${r*2+c}">${v[r*2+c]?q.opt[v[r*2+c]-1]:'?'}</button>`).join('')}`).join('')}</div><p class="small" style="text-align:center;margin-top:8px">칸을 누를 때마다 유전자형이 바뀌어요.</p><div class="row mid" style="margin-top:10px"><button class="hot" id="chk">확인</button></div>`;
+          W.querySelectorAll('.pun button').forEach(b=>b.onclick=()=>{if(lock)return;const n=+b.dataset.n;v[n]=v[n]%q.opt.length+1;draw();W.querySelector(`[data-n="${n}"]`).focus({preventScroll:true})});
+          $('#chk').onclick=()=>{if(v.includes(0))return toast('네 칸을 모두 채우세요');const k=v.filter((x,n)=>q.opt[x-1]===ans[n]).length;judge(k===4,`네 칸 가운데 ${k}칸이 맞았어요.`,`왼쪽 위부터 ${ans.join(', ')}`)}};draw()}};show()});
+  const KIND={num:numeric,tasks,sort:(s,end)=>sorter(s.t,s.d,s.cards,s.labels,s.cls,s.c,end),custom:(s,end)=>s.run({intro,map,mark,html,end,nextBtn,score:()=>score,add:n=>score+=n})};
+  const boss=()=>intro('오개념 괴물 등장!','문제 8개를 모두 통과해야 이겨요. 틀리면 TIP을 보고 한 번 더 풀 수 있어요. 앞에서 자주 틀린 개념이 더 많이 나와요.',()=>{
+    const rate=c=>rec[c][1]?rec[c][0]/rec[c][1]:.5,weak=[...C.keys()].sort((a,b)=>rate(a)-rate(b)),used=new Set;
+    const take=(c,l)=>{const p=shuf(Q.filter(q=>q[0]===c&&!used.has(q)));const q=p.find(x=>x[1]===l)||p[0];used.add(q);return [...q]};
+    let que=shuf([...weak.map((c,i)=>take(c,i%2+1)),take(weak[0],2),take(weak[1],3)]),hp=8;que.forEach(q=>delete q.os);
+    const show=()=>{if(!hp)return result();const q=que.shift();
+      html(map()+`<div class="boss"><div id="bs">${BOSS}</div><div><b>괴물 체력 ${hp} / 8</b><div class="bar"><i style="width:${hp/8*100}%"></i></div><p class="small" style="margin-top:6px">${score}점</p></div></div><div class="card"><div id="qb"></div><div id="fb"></div></div>`);
+      const hit=p=>{hp--;score+=p;$('#bs').className='shake';$('.bar i').style.width=hp/8*100+'%'};
+      const go=(t,o)=>ask($('#qb'),q,(ok,i,reveal)=>{if(t===1)mark(q[0],ok);if(ok){hit(t===1?40:20);$('#fb').innerHTML=expl(q);nextBtn($('#fb'),show)}
+        else if(t===1){go(2,{ban:[i]});$('#fb').innerHTML=tip(f(q[6])+' <b>기회는 한 번 더!</b>')}
+        else mustPick($('#qb'),$('#fb'),'아쉬워요!',q,()=>{hit(0);nextBtn($('#fb'),show)})},o);go(1)};show()});
+  const result=()=>{const sec=el(),old=load('sg-'+UNIT,[]),hist=[...old,score].slice(-8);save('sg-'+UNIT,hist);const best=old.length?Math.max(...old):0;
+    const ra=rec.map(([a,b])=>b?Math.round(a/b*100):null),lo=C.map((c,i)=>[i,ra[i]]).filter(x=>x[1]!==null&&x[1]<70).sort((a,b)=>a[1]-b[1]);
+    cert({kind:'개념 탐험',people:who,body:'위 학생은 다섯 단계의 문제를 끝까지 모두 풀고 오개념 괴물을 물리쳤기에 이 상장을 드립니다.',stats:[['점수',score+'점'],['걸린 시간',mmss(sec)],['최고 점수',Math.max(best,score)+'점']],more:`<div class="card"><h2 style="margin-bottom:12px">개념별 첫 시도 정답률</h2><div class="rep">${C.map((c,i)=>`<b>${c}</b><div class="bar"><i style="width:${ra[i]??0}%;background:${ra[i]>=70?'var(--ok)':'var(--hot)'}"></i></div><span>${ra[i]===null?'-':ra[i]+'%'}</span>`).join('')}</div><div class="ex">${lo.length?'<b>다시 볼 곳</b> '+lo.slice(0,3).map(([i])=>`${C[i]}(교과서 ${PG[i]}쪽)`).join(', '):'<b>모든 개념을 잘 알고 있어요!</b> 2인용이나 4인용에도 도전해 보세요.'}</div></div>${hist.length>1?`<div class="card"><h2 style="margin-bottom:12px">내 점수 변화</h2><div class="hist">${hist.map(x=>`<div style="height:${Math.max(18,x/Math.max(...hist)*100)}%">${x}</div>`).join('')}</div></div>`:''}`})};
+  let who;const run=[...STAGES.map(s=>()=>KIND[s.k](s,nx)),boss];
+  function nx(){stage++;run[stage]()}
+  idForm({t:'탐험가 등록',labels:['탐험가'],min:1,key:'solo'},p=>{who=p;t0=Date.now();every(()=>$('#clock').textContent=mmss(el()),500);$('#clock').textContent='0:00';run[0]()});
+};
+
+/* ================= 5. 2인용: 과학 배틀 ================= */
+const duo=()=>{
+  const sel=[];let who;
+  idForm({t:'두 선수를 등록하세요',labels:['1번 선수','2번 선수'],min:2,key:'duo'},p=>{who=p;choose()});
+  const choose=()=>{const w=sel.length;html(`<div class="card"><h2>${esc(who[w].name)} 선수, 캐릭터를 고르세요</h2><p>저마다 한 번만 쓸 수 있는 기술이 있어요.</p><div class="opts">${CHARS.map((c,i)=>`<button data-i="${i}" ${sel.includes(i)?'disabled':''}><span class="row" style="flex-wrap:nowrap"><span style="flex:0 0 64px">${face(c[1])}</span><span><b>${c[0]}</b><br>${c[2]}: ${c[3]}</span></span></button>`).join('')}</div></div>`);
+    on('.opts button',b=>{beep([500,0]);sel.push(+b.dataset.i);sel.length<2?choose():rules()})};
+  const rules=()=>{html(`<div class="card"><h2>이렇게 겨뤄요</h2><ul><li>여섯 개념을 <b>1단계부터 6단계까지</b> 차례로 통과해요. 단계마다 두 선수가 한 문제씩 풀어요.</li><li>10·20·30점 카드 중 하나를 골라요. 틀리면 민화쌤의 TIP을 보고 <b>한 번 더</b> 풀 수 있고, 맞히면 절반의 점수를 받아요.</li><li>두 번 다 틀리거나 시간이 지나면 상대가 <b>반격</b>해 절반의 점수를 가져가요.</li><li>둘 다 못 맞히면 해설을 읽고 정답을 눌러야 다음으로 가요.</li><li>두 단계마다 <b>동시 대결</b>이 열려요. 15점이 걸려 있어요.</li><li>6단계를 모두 마치면 점수가 높은 선수가 이겨요.</li></ul><button class="hot" id="go">배틀 시작</button></div>`);$('#go').onclick=play};
+  const play=()=>{
+    const P=sel.map((i,k)=>({c:CHARS[i],id:i,pt:0,skill:1,boost:0,again:0,guard:0,cut:0,ok:0})),t0=Date.now(),first=ri(0,1),used=new Set,oxs=shuf(OX);let turn=0,dueled=0,cur;
+    const el=()=>(Date.now()-t0)/1000;every(()=>$('#clock').textContent=mmss(el()),500);$('#clock').textContent='0:00';
+    const nm=w=>esc(who[w].name),stage=()=>Math.min(5,turn>>1);
+    const arena=w=>`<div class="locks">${C.map((_,k)=>`<i class="${k<turn>>1?'done':k===turn>>1?'now':''}"></i>`).join('')}</div><div class="arena">${P.map((p,i)=>`<div class="fighter p${i} ${w===i?'on':''}" id="f${i}">${face(p.c[1])}<div class="big">${nm(i)}</div><div class="bar"><i style="width:${Math.min(100,p.pt/2)}%"></i></div><b>${p.pt}점</b>${p.guard?' <span class="tag">방패</span>':''}${p.boost?' <span class="tag">1.5배</span>':''}${p.again?' <span class="tag">전부</span>':''}${p.cut?' <span class="tag">찬스</span>':''}</div>`).join('<span class="big" style="font-size:28px">대</span>')}</div>`;
+    const gain=(w,d)=>{const p=P[w];p.pt+=d;const e=$('#f'+w);e.classList.add('pop');e.querySelector('.bar i').style.width=Math.min(100,p.pt/2)+'%';e.querySelector('b').textContent=p.pt+'점';return d};
+    const next=()=>{turn++;step()};
+    const step=()=>{if(turn&&turn%4===0&&dueled<turn){dueled=turn;return duel()}turn>=12?end():hand((turn+first)%2)};
+    const hand=w=>{const p=P[w],s=stage(),cards=[1,2,3].map(l=>pick(Q.filter(q=>q[0]===s&&q[1]===l&&!used.has(q))));
+      html(arena(w)+`<div class="card"><span class="tag">${s+1}단계 ${C[s]}</span><h2 style="margin-top:8px">${nm(w)} 차례! 카드를 고르세요</h2><div class="hand">${cards.map((q,i)=>`<button><span class="big">${[10,20,30][i]}</span><span>${['쉬움','보통','어려움'][i]}</span></button>`).join('')}</div>${p.skill?`<button id="sk" class="cold">기술 쓰기: ${p.c[2]} (${p.c[3]})</button>`:'<p class="small">기술을 이미 썼어요.</p>'}</div>`);
+      on('.hand button',(b,i)=>{used.add(cards[i]);quest(w,cards[i])});
+      if(p.skill)$('#sk').onclick=()=>{p.skill=0;p[['boost','again','guard','cut'][p.id]]=1;good();const t=document.createElement('div');t.innerHTML=arena(w);app.querySelector('.arena').replaceWith(t.querySelector('.arena'));$('#sk').outerHTML=`<p><b>${p.c[2]} 사용! ${p.c[3]}</b></p>`}};
+    const timed=(sec,go)=>{const e=Date.now()+sec*1000,h=every(()=>{const r=e-Date.now(),b=$('#tm');if(b)b.style.width=Math.max(0,r/sec/10)+'%';if(r<=0){clearInterval(h);go()}},100);return()=>clearInterval(h)};
+    const quest=(w,q0)=>{cur=q0;const q=[...q0],d=q[1]*10,p=P[w];
+      html(arena(w)+`<div class="card"><b>${nm(w)}의 ${d}점 문제</b><div class="bar" style="margin:8px 0 14px;height:14px"><i id="tm" style="width:100%"></i></div><div id="qb"></div><div id="fb"></div></div>`);
+      const cut=p.cut;p.cut=0;let off;const sec=q[1]===3?60:40;
+      const go=(o,t)=>{const give=ask($('#qb'),q,(ok,i,reveal)=>{off();
+        const full=p.again;if(ok){p.ok++;let x=d*(t===2&&!full?.5:1);if(p.boost)x=Math.round(x*1.5);p.boost=p.again=0;gain(w,x);return fin(`${nm(w)} 정답! ${x}점을 얻었어요.`,reveal)}
+        if(t===1&&i>0){go({ban:[i]},2);$('#fb').innerHTML=tip(f(q[6])+` <b>기회는 한 번 더! 맞히면 ${full?d:d/2}점</b>`);return}
+        p.again=0;steal(w,q,i,d)},o);off=timed(t===1?sec:25,give)};go({cut},1)};
+    const fin=(m,reveal)=>{reveal();$('#fb').innerHTML=`<p class="big" style="font-size:24px;margin-top:14px">${m}</p>${expl(cur)}`;nextBtn($('#fb'),next)};
+    const must=m=>mustPick($('#qb'),$('#fb'),m,cur,()=>fin('좋아요, 다음으로 가요!',()=>{}));
+    const steal=(w,q,i,d)=>{const o=1-w,why=i<0?'시간 초과!':'아쉬워요!';if(P[w].guard){P[w].guard=0;return must(why+` ${josa(CHARS[2][2],'이','가')} 반격을 막았어요.`)}
+      $('#fb').innerHTML=`<p class="big" style="font-size:24px;margin-top:14px">${why} ${nm(o)} 선수, 반격할까요?</p><div class="row" style="margin-top:10px"><button class="hot" id="st">반격하기 (${d/2}점)</button><button id="no">넘기기</button></div>`;
+      $('#no').onclick=()=>must('함께 확인해요.');
+      $('#st').onclick=()=>{$('#fb').innerHTML='';$('#f'+w).classList.remove('on');$('#f'+o).classList.add('on');let off;const give=ask($('#qb'),q,(ok,_,rev)=>{off();if(ok){gain(o,d/2);fin(`${nm(o)} 반격 성공! ${d/2}점을 얻었어요.`,rev)}else must('반격 실패!')},{ban:i>0?[i]:[]});off=timed(25,give)}};
+    const duel=()=>{const x=oxs.pop();
+      html(arena(-1)+`<div class="card mid"><h2>동시 대결 준비!</h2><p style="margin:8px 0 14px">문장이 맞으면 O, 틀리면 X. 먼저 맞히면 15점, 먼저 틀리면 상대가 15점을 얻어요.<br><span class="small">글쇠: ${nm(0)} A(O) S(X), ${nm(1)} K(O) L(X)</span></p><button class="hot" id="go">준비 완료</button></div>`);
+      $('#go').onclick=()=>{let n=3;const cd=()=>{if(!n)return open();html(arena(-1)+`<div class="card mid big pop" style="font-size:90px">${n}</div>`);beep([440,0]);n--;later(cd,700)};cd()};
+      const open=()=>{html(arena(-1)+`<div class="card"><p><span class="tag">${C[x[0]]}</span></p><p class="q" style="font-size:25px;text-align:center;margin:10px 0">${f(x[1])}</p></div><div class="two">${[0,1].map(w=>`<div class="card" style="text-align:center"><b>${nm(w)}</b><div class="two" style="margin-top:8px"><button class="cold" data-w="${w}" data-v="1">O</button><button class="hot" data-w="${w}" data-v="0">X</button></div></div>`).join('')}</div><div id="fb"></div>`);
+        let dn=0;const go=(w,v)=>{if(dn)return;dn=1;keyFn=null;app.querySelectorAll('.two button').forEach(b=>b.disabled=true);const ok=v===x[2],win=ok?w:1-w;ok?good():bad();gain(win,15);$('#fb').innerHTML=`<div class="card"><p class="big" style="font-size:24px">${nm(w)} ${ok?'정답':'오답'}! ${nm(win)} 선수가 15점을 얻었어요.</p>${(ok?t=>`<div class="ex">${t}</div>`:tip)(`<b>정답은 ${x[2]?'O':'X'}</b> ${f(x[3])} <span class="small">(교과서 ${x[4]}쪽)</span>`)}</div>`;nextBtn($('#fb'),step)};
+        on('.two .two button',b=>go(+b.dataset.w,+b.dataset.v));keyFn=e=>{const m={a:[0,1],s:[0,0],k:[1,1],l:[1,0],ㅁ:[0,1],ㄴ:[0,0],ㅏ:[1,1],ㅣ:[1,0]}[e.key.toLowerCase()];if(m)go(...m)}}};
+    const end=()=>{const s=el(),[a,b]=P.map(p=>p.pt),w=a>b?0:1;
+      cert({kind:'과학 배틀',people:who,head:a===b?'공동 우승':`우승 ${nm(w)}`,body:`위 학생들은 여섯 단계의 과학 배틀을 끝까지 겨루며 ‘${META.title}’ 단원을 훌륭하게 복습하였기에 이 상장을 드립니다.`,stats:[[nm(0),a+'점'],[nm(1),b+'점'],['걸린 시간',mmss(s)]]})};
+    step();
+  };
+};
+
+/* 실시간 점수판: 웹 호스팅의 /api/score 와 통신합니다. 학번과 이름은 보내지 않습니다. */
+const API='/api/score';
+const net=async(cls,body)=>{const r=await fetch(API+(body?'':`?u=${UNIT}&c=${encodeURIComponent(cls)}`),body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({u:UNIT,c:cls,...body})}:{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j.teams))throw 0;return rank(j.teams)};
+const rank=ts=>ts.map(t=>({id:String(t.id),n:String(t.n),s:+t.s||0,r:Math.min(6,+t.r||0),d:!!t.d})).sort((a,b)=>b.s-a.s||b.r-a.r||(a.n<b.n?-1:1));
+const lanes=(ts,mine)=>ts.map((t,i)=>`<li data-id="${esc(t.id)}" class="${t.id===mine?'me':''} ${i===0&&t.s?'top':''}"><span class="rk">${i+1}</span><div class="ln"><b>${esc(t.n)}</b><div class="track">${[1,2,3,4,5,6].map(k=>`<i class="${k<=t.r?'on':''}"></i>`).join('')}<span class="run" style="left:${t.r/6*100}%">${face(RUN[[...t.id].reduce((a,c)=>a+c.charCodeAt(0),0)%RUN.length])}</span></div></div><span class="pt">${t.s}</span><span class="st">${t.d?'탈출!':t.r+'/6'}</span></li>`).join('');
+// 순위가 바뀌면 줄이 미끄러지듯 움직입니다
+const paint=(ul,ts,mine)=>{const old={};[...ul.children].forEach(l=>old[l.dataset.id]=l.getBoundingClientRect().top);ul.innerHTML=lanes(ts,mine);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;[...ul.children].forEach(l=>{const o=old[l.dataset.id],d=o===undefined?0:o-l.getBoundingClientRect().top;if(d)l.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:700,easing:'ease-out'})})};
+const board=()=>{
+  html(`<div class="card"><h2>실시간 모둠 점수판</h2><p>교실 앞 화면에 띄워 두세요. 학생들이 게임에서 넣은 학급 번호와 같은 번호를 입력하세요.</p><div class="row" style="margin-top:14px"><input class="code" id="bc" maxlength="10" placeholder="예: 301" aria-label="학급 번호" value="${esc(ME.cls)}"><button class="hot" id="go">점수판 열기</button><button id="demo">예시로 보기</button></div><p id="er" class="err" role="alert"></p></div>`);
+  $('#go').onclick=()=>{const c=$('#bc').value.trim();if(!CLS.test(c))return $('#er').textContent='학급 번호는 숫자나 글자로 10자까지 쓸 수 있어요.';ME.cls=c;open(c)};$('#bc').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
+  $('#demo').onclick=()=>open(null);
+  const open=c=>{let prev={},lead='',n=0;html(`<div class="row" style="justify-content:space-between;margin-bottom:12px"><h1 style="font-size:38px">${c?esc(c)+' 학급 점수판':'점수판 예시'}</h1><button id="fs">크게 보기</button></div>${c?'':'<p style="margin-bottom:10px"><b>지어낸 모둠으로 움직이는 예시 화면이에요.</b></p>'}<div id="news" class="news" role="status">모둠을 기다리고 있어요</div><ol class="lanes" id="ls"></ol>`);
+    $('#fs').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch(()=>toast('이 화면에서는 크게 볼 수 없어요'))};
+    const show=ts=>{let m='';ts.forEach(t=>{const p=prev[t.id];if(!p)m=`${t.n} 모둠이 입장했어요!`;else if(t.d&&!p.d)m=`${t.n} 모둠이 탈출했어요!`;else if(t.r>p.r)m=`${t.n} 모둠이 ${t.r}번째 자물쇠를 열었어요!`});const l=ts[0];if(l&&l.s&&lead&&l.id!==lead){m=`역전! ${l.n} 모둠이 1위로 올라섰어요!`;fan()}else if(m)good();if(l&&l.s)lead=l.id;prev=Object.fromEntries(ts.map(t=>[t.id,t]));if(m){$('#news').textContent=m;$('#news').classList.remove('pop');void $('#news').offsetWidth;$('#news').classList.add('pop')}paint($('#ls'),ts)};
+    if(!c){const d=['탄탄대로','산소 같은 우리','질소 폭발','앙금 앙금','보존 법칙'].map((n,i)=>({id:'x'+i,n,s:0,r:0,d:false}));show(rank(d));every(()=>{const a=d.filter(t=>!t.d);if(!a.length)return;const t=pick(a);t.s+=ri(4,10)*10;t.r++;if(t.r===6){t.d=true;t.s+=ri(20,60)}show(rank(d))},1600);return}
+    const e=epoch,poll=async()=>{try{const ts=await net(c);if(e!==epoch)return;n=0;ts.length?show(ts):$('#news').textContent='모둠을 기다리고 있어요'}catch{if(e===epoch&&++n>1)$('#news').textContent='점수판 서버에 연결하지 못했어요. 웹 호스팅에 올린 주소에서 열어 주세요.'}};poll();every(poll,2500)}};
+
+/* ================= 6. 4인용: 협동 방탈출 ================= */
+const seeded=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const makeRooms=code=>{const keep=rnd;rnd=seeded(code*7919+13);const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,R=[];
+  roomsOf(R,ul);
+  rnd=keep;return R};
+const quad=()=>{
+  let mode,code=ri(1000,9999),mine=new Set;const NAMES=['1번','2번','3번','4번'];
+  const start=()=>{html(`<div class="card"><h2>기기를 몇 대 쓰나요?</h2><div class="opts"><button data-m="one"><b>1대를 돌려 쓰기</b><br>차례로 자기 단서를 보고 외운 뒤 함께 풀어요.</button><button data-m="four"><b>한 사람이 1대씩</b><br>방 번호를 똑같이 맞추고 자기 단서만 봐요.</button></div></div><div class="card"><h2>탈출 규칙</h2><ul><li>탐구원 네 명이 서로 <b>다른 단서</b>를 받아요.</li><li>단서 화면은 보여 주지 말고 <b>말로 설명</b>해요.</li><li>제한 시간은 15분. 틀리면 10초가 줄고, 민화쌤의 TIP을 보고 <b>한 번 더</b> 도전해요. 두 번 틀리면 정답을 확인하고 입력해야 해요. 시간이 끝나도 끝까지 풀 수 있어요.</li><li>자물쇠를 한 번에 열면 <b>100점</b>, 두 번째에 열면 60점, 정답을 보면 20점. TIP을 먼저 보면 30초와 30점이 줄고, 남은 시간 10초마다 1점을 더 받아요.</li><li>자물쇠 6개를 <b>모두</b> 열어야 탈출해요.</li></ul></div>`);on('.opts button',b=>{mode=b.dataset.m;lobby()})};
+  let who;const four=()=>mode==='four',lead=()=>!four()||mine.has(0);
+  const own=k=>{const p=who.filter(x=>x.name);return four()?p[0].name:(who[k].name||p[k%p.length].name)};
+  const lobby=()=>{html(`<div class="card"><h2>모둠 등록</h2><label class="field">모둠명<input id="tm" maxlength="12" autocomplete="off" placeholder="예: 탄탄대로" value="${esc(ME.team)}"></label><label class="field">학급 번호 <span class="small">(점수판과 같은 번호. 예: 301)</span><input id="cl" maxlength="10" autocomplete="off" value="${esc(ME.cls)}"></label>
+${rows(four()?['내 정보']:NAMES.map(n=>n+' 탐구원'),ME[mode])}${four()?'':'<p class="small" style="margin-top:8px">세 명이면 한 칸을 비워 두세요. 빈 역할은 다른 친구가 함께 맡아요.</p>'}
+${four()?`<label class="field">방 번호 <span class="small">(한 사람의 번호를 모둠 모두가 똑같이 입력)</span><input id="rc" inputmode="numeric" maxlength="4" value="${code}"></label><p class="field">내 역할 <span class="small">(세 명이면 한 명이 두 역할)</span></p><div class="roles" style="margin-top:8px">${NAMES.map((n,i)=>`<button aria-pressed="${mine.has(i)}">${n} 탐구원</button>`).join('')}</div><p class="small" style="margin-top:8px">1번 탐구원의 기기가 모둠 점수를 점수판에 보내요.</p>`:''}
+<p id="er" class="err" role="alert"></p><p class="small" style="margin-top:10px">점수판에는 모둠명과 점수만 보여요. 학번과 이름은 보내거나 저장하지 않아요.</p><button class="hot" id="go" style="margin-top:14px">${four()?'다 같이 "하나, 둘, 셋" 하고 시작':'탈출 시작'}</button></div>`);
+    on('.roles button',(b,i)=>{mine.has(i)?mine.delete(i):mine.add(i);b.setAttribute('aria-pressed',mine.has(i))});
+    $('#go').onclick=()=>{const er=m=>$('#er').textContent=m,t=$('#tm').value.trim(),c=$('#cl').value.trim();if(!t)return er('모둠명을 입력하세요.');if(!CLS.test(c))return er('학급 번호를 입력하세요. 숫자나 글자로 10자까지 쓸 수 있어요.');const v=readRows(four()?1:2);if(!Array.isArray(v))return er(v);
+      if(four()){const n=$('#rc').value.trim();if(!/^\d{4}$/.test(n))return er('방 번호는 숫자 네 자리예요.');if(!mine.size)return er('내 역할을 고르세요.');code=+n}
+      if(ME.team!==t||ME.cls!==c)ME.id=Math.random().toString(36).slice(2,10);ME.team=t;ME.cls=c;ME[mode]=who=v;play()}};
+  const play=()=>{const R=makeRooms(code),t0=Date.now();let i=0,pen=0,wrong=0,hints=0,pts=0,done=false,last=null;const left=()=>900-pen-(Date.now()-t0)/1000;let warned=0;
+    every(()=>{const l=left();$('#clock').textContent=mmss(l);if(l<=0&&!warned){warned=1;toast('제한 시간이 끝났어요! 끝까지 풀어 볼까요?')}},500);
+    // 점수판: 대표 기기는 점수를 보내고, 모든 기기는 순위를 받아 보여 줍니다
+    const ep=epoch,strip=()=>{const e=$('#live');if(!e)return;if(!last){e.innerHTML=`<span>${esc(ME.team)}${lead()?` ${pts}점`:''}</span><span class="small">점수판 연결을 기다리는 중</span>`;return}const p=last.findIndex(t=>t.id===ME.id||(!lead()&&t.n===ME.team));e.innerHTML=(p>=0?`<span>우리 모둠 ${p+1}위 / ${last.length}모둠 · ${last[p].s}점</span>`:'')+last.slice(0,3).map((t,k)=>`<span class="small">${k+1}위 ${esc(t.n)} ${t.s}</span>`).join('')};
+    const sync=async()=>{try{const ts=await net(ME.cls,lead()?{id:ME.id,n:ME.team,s:pts,r:i,d:done}:null);if(ep===epoch||(done&&$('#ls'))){last=ts;strip();const u=$('#ls');if(u)paint(u,ts,ME.id)}}catch{}};
+    const locks=()=>{later(strip,0);return `<div class="live" id="live"></div><div class="locks">${R.map((_,k)=>`<i class="${k<i?'done':k===i?'now':''}"></i>`).join('')}</div>`};
+    sync();every(sync,4000);
+    const clue=(r,k)=>`<div class="clue"><b>${NAMES[k]} 탐구원 ${esc(own(k))}의 단서</b><div>${r.cl[k]}</div></div>`;
+    const room=()=>{if(i>=6)return end();const r=R[i];if(mode==='four')return solve();let k=0;
+      const pass=()=>{if(k>3)return solve();html(locks()+`<div class="card mid"><h2>${i+1}번째 방: ${r.t}</h2><div style="width:120px;margin:14px auto">${face(CHARS[k][1],'bob')}</div><p class="q">${NAMES[k]} 탐구원 ${esc(own(k))}만 화면을 보세요</p><div id="cl" style="text-align:left"></div><button class="hot" id="see" style="margin-top:16px">단서 보기</button></div>`);
+        $('#see').onclick=()=>{$('#cl').innerHTML=clue(r,k);$('#see').innerHTML=k<3?`외웠어요. ${esc(own(k+1))}에게 넘기기`:'외웠어요. 함께 풀기';$('#see').onclick=()=>{k++;pass()}}};pass()};
+    const solve=()=>{const r=R[i];let v='',tries=0,hinted=0,shown=0;
+      html(locks()+`<div class="card"><span class="tag">${C[r.c]}</span><h2 style="font-size:30px;margin:8px 0">${i+1}번째 방: ${r.t}</h2><p>${r.g}</p>${mode==='four'?[...mine].sort().map(k=>clue(r,k)).join(''):`<p style="margin:14px 0 8px"><b>내 단서 다시 보기</b> <span class="small">(본인만 보세요)</span></p><div class="roles">${NAMES.map(n=>`<button class="cb">${n}</button>`).join('')}</div><div id="cl"></div>`}</div>
+<div class="card mid">${r.dir?`<div class="arrows" id="ar" aria-live="polite"></div><div class="row mid"><button id="u" class="hot" style="font-size:24px">↑ ${r.dir[0]}</button><button id="d" class="cold" style="font-size:24px">↓ ${r.dir[1]}</button><button id="bk">지우기</button></div>`:`<p style="margin-bottom:8px"><b>비밀번호</b></p><input class="code" id="cd" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="비밀번호">`}<div class="row mid" style="margin-top:14px"><button class="dark" id="op">자물쇠 열기</button><button id="hi">TIP 먼저 보기 (30초)</button></div><div id="fb"></div></div>`);
+      let openK=-1;on('.cb',(b,k)=>{openK=openK===k?-1:k;$('#cl').innerHTML=openK<0?'':clue(r,k)});
+      if(r.dir){const dr=()=>$('#ar').textContent=v.padEnd(8,'·');dr();$('#u').onclick=()=>{if(v.length<8)v+='↑';dr()};$('#d').onclick=()=>{if(v.length<8)v+='↓';dr()};$('#bk').onclick=()=>{v=v.slice(0,-1);dr()}}else $('#cd').onkeydown=e=>{if(e.key==='Enter')$('#op').click()};
+      $('#hi').onclick=()=>{if(!hinted){hinted=1;hints++;pen+=30}$('#hi').disabled=true;$('#fb').innerHTML=tip(r.h)};
+      $('#op').onclick=()=>{const x=r.dir?v:$('#cd').value.replace(/\D/g,'');if(!x)return toast('비밀번호를 입력하세요');
+        if(x===r.a){fan();const g=shown?20:100-40*Math.min(1,tries)-30*hinted;pts+=g;i++;sync();html(locks()+`<div class="card mid pop"><h2 style="font-size:34px">${r.t} 해제!</h2>${lead()?`<p class="big" style="font-size:28px;margin-top:8px">+${g}점</p>`:''}<div class="ex" style="text-align:left">${r.e} <span class="small">(교과서 ${r.p}쪽)</span></div><button class="hot" id="nx" style="margin-top:16px">${i<6?'다음 방으로':'탈출하기'}</button></div>`);$('#nx').onclick=room;return}
+        if(r.dir&&x.length<8)return toast('8개를 모두 눌러 주세요');
+        bad();if(shown)return toast('화면의 정답을 그대로 입력해 주세요');tries++;wrong++;pen+=10;$('#hi').disabled=true;
+        if(tries===1)$('#fb').innerHTML=tip((r.dir?`8개 중 ${[...x].filter((c,j)=>c===r.a[j]).length}개가 맞았어요. `:'')+r.h+' <b>기회는 한 번 더!</b>');
+        else{shown=1;$('#fb').innerHTML=`<div class="ex" style="text-align:left"><b>정답 ${r.a}</b> ${r.e}<br>정답을 직접 입력해야 문이 열려요.</div>`}}};
+    const end=()=>{const l=left();pts+=Math.floor(Math.max(0,l)/10);done=true;
+      cert({kind:'협동 방탈출',people:who,head:esc(ME.team)+' 모둠',body:'위 모둠은 서로의 단서를 나누고 힘을 모아 여섯 자물쇠를 모두 풀고 탈출하였기에 이 상장을 드립니다.',stats:[...(lead()?[['모둠 점수',pts+'점']]:[]),[l>0?'남은 시간':'제한 시간',l>0?mmss(l):'넘김'],['오답',wrong+'번'],['먼저 본 TIP',hints+'번']],more:`<div class="card"><h2 style="margin-bottom:12px">우리 학급 점수판</h2><div id="live" class="live"></div><ol class="lanes" id="ls"></ol></div><div class="card"><h2>마지막 임무: 한 문장씩 설명하기</h2><ul>${MISSION.map((m,k)=>`<li><b>${k+1}번</b> ${m}</li>`).join('')}</ul></div>`});
+      const e2=epoch;$('#clock').textContent=mmss(l);strip();sync();every(()=>{if(e2===epoch)sync()},4000)};
+    room();
+  };start();
+};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
