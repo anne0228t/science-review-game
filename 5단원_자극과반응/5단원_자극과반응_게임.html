@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>중3 과학 복습 게임: 자극과 반응</title>
+<meta name="claude:search" content="중학교 3학년 과학 5단원 '자극과 반응' 복습 게임. 1인용 개념 탐험, 2인용 과학 배틀, 4인용 협동 방탈출과 모둠 점수판을 한 페이지에서 고른다. 눈, 귀, 뇌 캐릭터가 나오는 몸속 탐험 배경에서 눈·귀·뇌 그림 찾기와 자극 전달 순서 맞추기을 한다. 만화풍 화면이며 배경 음악과 상장이 나온다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap">
+<style>
+:root{--sun:#ffc2cf;--ink:#231c35;--paper:#fff;--hot:#f0452a;--cold:#1f63e0;--soft:#fff3c4;--ok:#12805c;--line:3px solid var(--ink)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color-scheme:light;color:var(--ink);font:17px/1.6 "Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,h3,button,.big{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400;line-height:1.2;margin:0}
+p{margin:0}sub{font-size:.68em;line-height:0}
+button{font-size:19px;color:var(--ink);background:var(--paper);border:var(--line);border-radius:14px;padding:11px 18px;min-height:48px;cursor:pointer;box-shadow:0 4px 0 var(--ink);touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible,input:focus-visible{outline:4px solid var(--cold);outline-offset:3px}
+.hot{background:var(--hot);color:#fff}.cold{background:var(--cold);color:#fff}.dark{background:var(--ink);color:#fff}
+header{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:8px 16px;position:sticky;top:0;z-index:5}
+header button{font-size:16px;min-height:44px;padding:6px 14px;box-shadow:none;border-color:#fff;background:transparent;color:#fff}
+header b{font:20px Jua,sans-serif;flex:1}#clock{font:24px Jua,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 150px;position:relative}
+.card{background:var(--paper);border:var(--line);border-radius:20px;padding:20px;margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.mid{justify-content:center;text-align:center}
+.q{font-size:21px;font-weight:700;line-height:1.5}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.opts button{font:700 18px/1.4 "Noto Sans KR",sans-serif;text-align:left;min-height:64px}
+.right,.opts .right:disabled{background:#bff0d9;opacity:1}.wrong,.opts .wrong:disabled{background:#ffc9bf;opacity:1}
+.ex{background:var(--soft);border-radius:14px;padding:12px 16px;margin-top:16px}
+.tag{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:2px 12px;font-size:14px;font-weight:700}
+.bar{height:20px;border:var(--line);border-radius:99px;background:#fff;overflow:hidden}.bar i{display:block;height:100%;background:var(--hot);transition:width .4s}
+.small{font-size:15px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:10px 22px;font-weight:700;z-index:9;max-width:92vw;text-align:center}#toast:empty{display:none}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.08)}}@keyframes shake{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}@keyframes bob{50%{transform:translateY(-8px)}}
+.pop{animation:pop .35s}.shake{animation:shake .15s 3}.bob{animation:bob 2.4s ease-in-out infinite}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.card{padding:16px}header b{display:none}header{justify-content:space-between}header button{padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* 배경 화면과 TIP */
+html{background:#ffc2cf}#bg{position:fixed;inset:0;z-index:-1;overflow:hidden}#bg svg{display:block}.tile{position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff47 0 3px,transparent 3px 90px),repeating-linear-gradient(90deg,#ffffff47 0 3px,transparent 3px 90px)}
+.bench{position:absolute;inset:auto 0 0}.bench .top{height:26px;border-top:4px solid var(--ink)}.its{display:flex;justify-content:space-around;align-items:flex-end;max-width:1500px;margin:0 auto}.its svg{height:104px;margin-bottom:-3px;flex:0 0 auto}
+.side{display:none;position:absolute;top:90px;width:calc((100vw - 1040px)/2);padding:0 14px}.side.l{left:0}.side.r{right:0}.side div{border-bottom:14px solid var(--b);margin-bottom:44px;border-radius:4px}.side svg{height:150px;width:100%;margin-bottom:-2px}@media(min-width:1280px) and (min-height:640px){.side{display:block}}
+.fl{position:absolute;opacity:.3;animation:bob 6s ease-in-out infinite}.fl svg{width:170px}.f0{left:13%;bottom:150px}.f1{right:13%;bottom:190px;animation-delay:-2s}.f2{left:44%;bottom:170px;animation-delay:-4s}
+.flk{animation:flk .7s ease-in-out infinite alternate;transform-origin:50% 60%}@keyframes flk{to{transform:scale(.9,1.07)}}.bub{animation:bub 2.6s linear infinite}@keyframes bub{from{transform:translateY(6px);opacity:1}to{transform:translateY(-22px);opacity:0}}
+@media(max-width:600px){.its svg{height:74px}.its svg:nth-child(even){display:none}main{padding-bottom:120px}}
+header [aria-pressed=false]{text-decoration:line-through;opacity:.65}
+.tip{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;background:#dff3ff;border:var(--line);border-radius:16px;padding:12px 16px;margin-top:16px;text-align:left}.tip b.t{display:block;font:22px/1.2 Jua,sans-serif;color:#1747a8}
+/* 그림 문제 */
+.fig{position:relative;max-width:640px;margin:14px auto 0;border:var(--line);border-radius:16px;overflow:hidden;background:#fff}.fig>svg{display:block;width:100%;height:auto}
+.fig button{position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;min-height:0;padding:0;border-radius:50%;font-size:22px;box-shadow:0 3px 0 var(--ink)}.fig button:active{transform:translate(-50%,-44%)}.fig .sel,.pics .sel{background:var(--sun);outline:4px solid var(--hot)}
+@media(max-width:600px){.two>button{font-size:19px!important;padding:8px 6px}.fig button{width:36px;height:36px;font-size:18px}}
+.seq{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.seq button{font:700 17px/1.35 "Noto Sans KR",sans-serif;padding:9px 14px}.seqa{counter-reset:n;min-height:64px;border:3px dashed var(--ink);border-radius:14px;padding:10px;background:var(--soft)}.seqa button::before{counter-increment:n;content:counter(n) ". "}.seqa:empty::before{content:"아래 카드를 차례대로 누르세요";font-weight:700}
+.pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}.pics button{padding:8px}.pics svg{display:block;width:100%}@media(max-width:700px){.pics{grid-template-columns:1fr 1fr}}
+.pun{display:grid;grid-template-columns:64px repeat(2,minmax(0,130px));gap:8px;justify-content:center;margin-top:14px;text-align:center;font:26px Jua,sans-serif;align-items:center}.pun button{min-height:70px;font-size:26px}
+/* 첫 화면 */
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:center;padding:8px 0 22px}.hero h1{font-size:clamp(34px,6vw,52px);line-height:1.08}.hero svg{width:100%;height:auto}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.modes button{text-align:left;padding:18px;border-radius:20px;display:flex;flex-direction:column;gap:8px}
+.modes .big{font-size:27px}.modes p{font:16px/1.5 "Noto Sans KR",sans-serif}.modes svg{height:74px;width:100%}
+@media(max-width:760px){.hero,.modes{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:210px}}
+/* 1인용 */
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px}.map span{border:var(--line);border-radius:99px;text-align:center;background:#fff;font-size:14px;font-weight:700;padding:3px 2px;white-space:nowrap;overflow:hidden}.map .now{background:var(--hot);color:#fff}.map .done{background:var(--ink);color:#fff}
+@media(max-width:600px){.map span{font-size:13px}}
+.sortcard{min-height:170px;display:grid;place-items:center;text-align:center;font:clamp(23px,4vw,32px)/1.35 Jua,sans-serif}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two>button{min-height:84px;font-size:24px}
+.eq{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;font:28px Jua,sans-serif}
+.term{display:grid;justify-items:center;gap:6px}.step{display:flex;align-items:center;gap:8px}.step button{width:46px;padding:0;font-size:26px}
+.mols{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:170px;min-height:52px}.mols svg{width:50px;height:46px}
+table{border-collapse:collapse;margin:14px auto 0;text-align:center}td,th{padding:4px 16px;border-bottom:2px solid #ddd}
+.dial{display:grid;grid-template-columns:52px 1fr 52px;gap:12px;align-items:center;margin:14px 0}.dial button{padding:0;font-size:28px}input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
+.boss{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;margin-bottom:14px}.boss svg{width:120px}
+.rep{display:grid;grid-template-columns:8.5em 1fr 3.5em;gap:8px 12px;align-items:center}
+.hist{display:flex;align-items:flex-end;gap:8px;height:120px}.hist div{flex:1;max-width:60px;background:var(--cold);border-radius:8px 8px 0 0;color:#fff;text-align:center;font-size:13px;font-weight:700}
+/* 2인용 */
+.arena{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-bottom:14px}.fighter{background:#fff;border:var(--line);border-radius:18px;padding:12px;text-align:center}.fighter.on{background:var(--soft);outline:5px solid var(--hot)}.fighter svg{height:84px}.p1 .bar i{background:var(--cold)}
+.hand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.hand button{min-height:130px;display:grid;place-content:center;gap:6px}.hand .big{font-size:36px}
+@media(max-width:600px){.fighter{padding:8px}.fighter svg{height:56px}.hand button{padding:6px;font-size:16px}}
+/* 참가자 등록·상장·점수판 */
+.err{color:#b3200a;font-weight:700;margin-top:10px}.err:empty{display:none}
+.person{display:grid;grid-template-columns:5.6em 1fr 1fr;gap:10px;align-items:center;margin-top:10px}.person input,.field input{font:18px "Noto Sans KR",sans-serif;width:100%;border:var(--line);border-radius:12px;padding:10px 12px;min-height:48px;background:#fff;color:var(--ink)}.field{display:block;margin-top:12px;font-weight:700}
+@media(max-width:600px){.person{grid-template-columns:1fr 1fr}.person b{grid-column:1/-1}}
+.cert{position:relative;background:#fffdf3;border:var(--line);border-radius:10px;outline:10px solid var(--hot);outline-offset:-22px;padding:52px 48px 44px;text-align:center;margin-bottom:20px;overflow:hidden}.cert h2{font-size:clamp(48px,9vw,76px);letter-spacing:.3em;margin-right:-.3em}.cert .who{font:clamp(24px,4vw,34px)/1.35 Jua,sans-serif;margin:16px 0}.cert .body{max-width:32em;margin:0 auto;font-size:18px}.cert dl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;margin:22px 0}.cert dt{font-size:14px}.cert dd{margin:0;font:30px Jua,sans-serif}.cert .cn{position:absolute;width:62px;top:30px}.cert .cn:nth-of-type(1){left:32px}.cert .cn:nth-of-type(2){right:32px}
+@media(max-width:600px){.cert{padding:46px 32px 36px}.cert .cn{width:40px}}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8}.conf i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall 3.4s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}@media(prefers-reduced-motion:reduce){.conf{display:none}}
+.lanes{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}.lanes li{display:grid;grid-template-columns:44px 1fr auto 3.6em;gap:14px;align-items:center;background:#fff;border:var(--line);border-radius:16px;padding:10px 16px}.lanes .top{background:var(--hot);color:#fff}.lanes .me{outline:5px solid var(--cold)}.rk,.pt{font:32px Jua,sans-serif}.pt{font-size:36px;font-variant-numeric:tabular-nums}.ln b{font:22px Jua,sans-serif}.track{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:8px 20px 6px 0}.track i{height:12px;border:2px solid var(--ink);background:#fff}.track .on{background:var(--ink)}.run{position:absolute;top:-10px;width:34px;margin-left:-17px;line-height:0}.st{text-align:right;font-weight:700}
+.news{background:var(--ink);color:#fff;border-radius:14px;padding:12px 18px;margin-bottom:14px;font:24px/1.3 Jua,sans-serif;text-align:center}
+@media(max-width:600px){.lanes li{grid-template-columns:24px 1fr auto;gap:10px;padding:8px 10px}.lanes .st{display:none}.rk,.pt{font-size:24px}}
+.live{display:flex;flex-wrap:wrap;gap:4px 16px;background:var(--ink);color:#fff;border-radius:12px;padding:8px 14px;margin-bottom:12px;font-weight:700}
+/* 4인용 */
+.locks{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:14px}.locks i{height:14px;border:var(--line);border-radius:99px;background:#fff}.locks .done{background:var(--ok)}.locks .now{background:var(--hot)}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.roles button{padding:10px 4px}.roles [aria-pressed=true]{background:var(--ink);color:#fff}
+@media(max-width:600px){.roles{grid-template-columns:1fr 1fr}}
+.clue{background:var(--soft);border:3px dashed var(--ink);border-radius:16px;padding:16px;margin-top:12px;font-size:19px}.clue ul{margin:8px 0 0;padding-left:1.2em}
+.code{font:34px Jua,sans-serif;width:100%;max-width:300px;text-align:center;letter-spacing:.18em;border:var(--line);border-radius:14px;padding:8px;color:var(--ink);background:#fff}
+.arrows{font:32px Jua,sans-serif;letter-spacing:.12em;min-height:48px}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<header id="top" hidden><button id="exit">나가기</button><b id="ttl"></b><span id="clock"></span><button id="bgm" aria-pressed="true">음악</button><button id="mute" aria-pressed="true">효과음</button></header>
+<main id="app"></main><div id="toast" role="status"></div>
+<script>
+{
+/* ================= 2. 공통 도구 ================= */
+const $=s=>document.querySelector(s),app=$('#app');
+const f=s=>String(s).replace(/\{([^}]+)\}/g,(_,x)=>x.replace(/([A-Za-z])(\d+)/g,'$1<sub>$2</sub>'));
+let rnd=Math.random;
+const ri=(a,b)=>a+Math.floor(rnd()*(b-a+1)),pick=a=>a[ri(0,a.length-1)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+// 받침에 맞는 조사
+const josa=(w,a,b)=>w+((w.charCodeAt(w.length-1)-44032)%28?a:b);
+let epoch=0,iv=[],keyFn=null,muted=load('sg-mute',false),ac;
+const stop=()=>{epoch++;iv.forEach(clearInterval);iv=[];keyFn=null};
+const later=(fn,ms)=>{const e=epoch;setTimeout(()=>{if(e===epoch)fn()},ms)};
+const every=(fn,ms)=>{const t=setInterval(fn,ms);iv.push(t);return t};
+const beep=(...ns)=>{if(muted)return;try{ac??=new(window.AudioContext||window.webkitAudioContext)();ns.forEach(([hz,at,d=.12,ty='triangle'])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=ty;o.frequency.value=hz;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)})}catch{}};
+const good=()=>beep([660,0],[880,.1]),bad=()=>beep([190,0,.25,'sawtooth']),fan=()=>beep([523,0],[659,.12],[784,.24],[1047,.36,.4]);
+let tt;const toast=s=>{$('#toast').innerHTML=s;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',2200)};
+const html=s=>{app.innerHTML=s;scrollTo(0,0)};
+const on=(s,fn)=>app.querySelectorAll(s).forEach((b,i)=>b.onclick=()=>fn(b,i));
+document.addEventListener('keydown',e=>{if(keyFn&&!e.repeat&&e.target.tagName!=='INPUT')keyFn(e)});
+
+/* 캐릭터 그리기: 몸 모양 위에 눈과 입 */
+const K='stroke="#231c35" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+const eyes=(x,y,r=30,c='#231c35')=>`<g fill="${c}"><circle cx="${x-r*.33}" cy="${y-r*.1}" r="${r*.13}"/><circle cx="${x+r*.33}" cy="${y-r*.1}" r="${r*.13}"/></g><path d="M${x-r*.28} ${y+r*.24}q${r*.28} ${r*.34} ${r*.56} 0" fill="none" stroke="${c}" stroke-width="${r*.11}" stroke-linecap="round"/>`;
+const face=(s,cls='')=>`<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true">${FACE(s)}</svg>`;
+const BOSS=`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 104C2 76 18 66 16 46 14 22 42 26 50 12c14 14 24 2 36 16 12 12 6 24 18 38 10 14 4 30 0 38-10-10-16 8-26 0-10 10-18-4-28 2-12 6-20-10-36-2z" fill="#5a4a86" stroke="#231c35" stroke-width="4"/><circle cx="42" cy="54" r="12" fill="#fff"/><circle cx="76" cy="54" r="12" fill="#fff"/><circle cx="46" cy="57" r="5" fill="#231c35"/><circle cx="72" cy="57" r="5" fill="#231c35"/><path d="M28 38l24 6M92 38l-24 6" stroke="#231c35" stroke-width="5" stroke-linecap="round"/><path d="M40 82l8-8 8 8 8-8 8 8 8-8" fill="none" stroke="#ffd645" stroke-width="5" stroke-linejoin="round"/></svg>`;
+
+/* 객관식 화면 조각: 선택지를 섞고, 고르면 done(맞음?)을 부릅니다 */
+const ask=(box,q,done,{cut=0,ban=[]}={})=>{
+  let os=q.os||(q.os=shuf(q[3].map((t,i)=>[t,i]))),dead=new Set(ban);
+  if(cut)shuf(os.filter(o=>o[1])).slice(0,2).forEach(o=>dead.add(o[1]));
+  box.innerHTML=`<p><span class="tag">${C[q[0]]}</span></p><p class="q">${f(q[2])}</p><div class="opts">${os.map(([t,i],n)=>`<button data-i="${i}" ${dead.has(i)?'disabled':''}>${n+1}. ${f(t)}</button>`).join('')}</div>`;
+  const bs=[...box.querySelectorAll('.opts button')];let end=0;
+  const go=b=>{if(end||b?.disabled)return;end=1;keyFn=null;const i=b?+b.dataset.i:-1,ok=i===0;bs.forEach(x=>x.disabled=true);if(b)b.classList.add(ok?'right':'wrong');ok?good():bad();done(ok,i,()=>bs.find(x=>x.dataset.i==='0').classList.add('right'))};
+  bs.forEach(b=>b.onclick=()=>go(b));keyFn=e=>{const b=bs[+e.key-1];if(b)go(b)};
+  return()=>go(null);
+};
+const expl=q=>`<div class="ex"><b>해설</b> ${f(q[4])} <span class="small">(교과서 ${q[5]}쪽)</span></div>`;
+const nextBtn=(box,fn,t='다음')=>{const b=document.createElement('button');b.className='dark';b.textContent=t;b.style.marginTop='16px';b.onclick=fn;box.append(b);b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'})};
+
+/* 참가자 등록: 학번과 이름은 이 화면에만 쓰고 저장하거나 전송하지 않습니다 */
+const esc=t=>String(t).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),CLS=/^[0-9A-Za-z가-힣-]{1,10}$/;
+let ME;const forget=()=>ME={cls:'',team:'',id:Math.random().toString(36).slice(2,10)};forget();
+const rows=(labels,vals=[])=>labels.map((l,i)=>`<div class="person"><b>${l}</b><input class="pi" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="학번" aria-label="${l} 학번" value="${esc(vals[i]?.id||'')}"><input class="pn" maxlength="12" autocomplete="off" placeholder="이름" aria-label="${l} 이름" value="${esc(vals[i]?.name||'')}"></div>`).join('');
+const readRows=min=>{const a=[...app.querySelectorAll('.pi')].map((e,i)=>({id:e.value.trim(),name:app.querySelectorAll('.pn')[i].value.trim()}));if(a.some(p=>(p.id||p.name)&&!(/^\d{3,6}$/.test(p.id)&&p.name)))return '학번(숫자 3~6자리)과 이름을 모두 입력하세요.';if(a.filter(p=>p.name).length<min)return min>1?`${min}명 이상의 학번과 이름을 입력하세요.`:'학번과 이름을 입력하세요.';const ids=a.filter(p=>p.id).map(p=>p.id);if(new Set(ids).size<ids.length)return '학번이 서로 같아요. 다시 확인하세요.';return a};
+const idForm=({t,labels,min,key},go)=>{html(`<div class="card"><h2>${t}</h2>${rows(labels,ME[key])}<p id="er" class="err" role="alert"></p><p class="small" style="margin-top:10px">학번과 이름은 상장에만 쓰고 저장하지 않아요.</p><button class="hot" id="go" style="margin-top:14px">다음</button></div>`);const ok=()=>{const v=readRows(min);if(!Array.isArray(v))return $('#er').textContent=v;ME[key]=v;go(v)};$('#go').onclick=ok;app.querySelectorAll('input').forEach(e=>e.onkeydown=x=>{if(x.key==='Enter')ok()})};
+const cert=({kind,people,head,body,stats,more=''})=>{const d=new Date;stop();music(null);fan();html(`<div class="conf" aria-hidden="true">${Array.from({length:50},(_,i)=>`<i style="left:${Math.random()*100}%;animation-delay:${Math.random()*1.6}s;background:${['#f0452a','#1f63e0','#fff','#12805c','#231c35'][i%5]}"></i>`).join('')}</div><section class="cert"><span class="cn">${face(CHARS[0][1])}</span><span class="cn">${face(CHARS[1][1])}</span><h2>상장</h2><p><b>${META.no}단원 ${META.title} · ${kind}</b></p><p class="who">${head?`<span style="color:var(--hot)">${head}</span><br>`:''}${people.filter(p=>p.name).map(p=>`${esc(p.id)} ${esc(p.name)}`).join('<br>')}</p><p class="body">${body}</p><dl>${stats.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p>${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일</p><p class="big" style="font-size:22px">중3 과학 복습 게임</p></section><div class="row mid" style="margin-bottom:20px"><button class="hot" id="re">다시 시작</button><button id="hm">처음으로</button></div>${more}`);$('#re').onclick=route;$('#hm').onclick=()=>location.hash=''};
+
+/* 틀렸을 때: 민화쌤의 TIP! 과 함께 한 번 더, 두 번째도 틀리면 정답을 확인하고 직접 눌러야 통과 */
+const tip=t=>`<div class="tip" role="status"><svg viewBox="0 0 44 48" aria-hidden="true"><path d="M22 4a15 15 0 0 0-8 27q2 2 2 6h12q0-4 2-6a15 15 0 0 0-8-27z" fill="#ffd645" stroke="#231c35" stroke-width="3"/><path d="M16 42h12" stroke="#231c35" stroke-width="4" stroke-linecap="round"/></svg><div><b class="t">민화쌤의 TIP!</b>${t}</div></div>`;
+const mustPick=(box,fb,m,q,go)=>{fb.innerHTML=`<p class="big" style="font-size:24px;margin-top:14px">${m}</p>${expl(q)}<p style="margin-top:10px"><b>해설을 읽고 정답을 눌러야 다음으로 갈 수 있어요.</b></p>`;const bs=[...box.querySelectorAll('.opts button')];bs.forEach(b=>{b.disabled=false;b.classList.remove('wrong');b.onclick=()=>{if(b.dataset.i==='0'){good();bs.forEach(x=>x.disabled=true);b.classList.add('right');go()}else{bad();b.classList.add('wrong');b.disabled=true}}});fb.scrollIntoView({block:'nearest'})};
+
+/* ================= 배경 음악: 이 게임을 위해 새로 만든 곡 (음원 파일 없이 브라우저가 연주) ================= */
+// [빠르기, 음색, 마디별 화음, 가락(한 칸 = 8분음표, . 은 쉼)]
+const SONG={
+solo:[116,'triangle','C G Am F C G F G','E5 . G5 . C6 . G5 . D5 . G5 . B5 . G5 . C5 . E5 . A5 . E5 . F5 . A5 . G5 F5 E5 D5 E5 . G5 . C6 . E6 . D6 . B5 . G5 . . . A5 . G5 . F5 . A5 . G5 . . . . . . .'],
+boss:[148,'square','Am Am F G Am Am F E','A4 . A4 C5 . A4 E5 . D5 . C5 . B4 . . . A4 . A4 C5 . A4 F5 . E5 . D5 . B4 . . . A4 . A4 C5 . A4 E5 . G5 . E5 . C5 . . . A5 . F5 . C5 . F5 . E5 . G#5 . B5 . . .'],
+duo:[136,'square','Em Em C D Em Em C B','E5 E5 . E5 G5 . E5 . B4 . D5 . E5 . . . C5 C5 . C5 E5 . G5 . F#5 . E5 . D5 . . . E5 E5 . E5 B5 . G5 . A5 . G5 . E5 . . . G5 . E5 . C5 . E5 . D#5 . F#5 . B5 . . .'],
+quad:[88,'sine','Dm Bb Gm A Dm Bb Gm A','D5 . . F5 . . A5 . Bb5 . A5 . F5 . . . G5 . . Bb5 . . D6 . C#6 . . . A5 . . . F5 . . E5 . . D5 . D5 . F5 . Bb5 . . . Bb5 . A5 . G5 . . . A5 . . . . . . .'],
+board:[126,'triangle','G D Em C G D C D','D5 . G5 . B5 . D6 . A5 . F#5 . D5 . . . E5 . G5 . B5 . E6 . C6 . G5 . E5 . . . B5 . B5 . D6 . B5 . A5 . D6 . F#5 . A5 . G5 . E5 . C5 . E5 . D5 . F#5 . A5 . . .']};
+const midi=n=>{const [,l,a,o]=n.match(/^([A-G])([#b]?)(\d)$/);return {C:0,D:2,E:4,F:5,G:7,A:9,B:11}[l]+(a==='#'?1:a==='b'?-1:0)+12*(+o+1)},hz=m=>440*2**((m-69)/12);
+let song=null,quiet=load('sg-bgm',false),bg,bt,bn=0,bs=0,noise;
+const voice=(c,out,m,t,d,ty,v)=>{const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.value=hz(m);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.02)};
+const drum=(c,out,t,kick)=>{const g=c.createGain();g.connect(out);if(kick){const o=c.createOscillator();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g);o.start(t);o.stop(t+.15)}else{if(!noise||noise.sampleRate!==c.sampleRate){noise=c.createBuffer(1,c.sampleRate*.05,c.sampleRate);const a=noise.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const n=c.createBufferSource(),h=c.createBiquadFilter();h.type='highpass';h.frequency.value=6000;n.buffer=noise;g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+.04);n.connect(h).connect(g);n.start(t)}};
+const beat=(c,out,name,s,t)=>{const [bpm,ty,chs,mel]=SONG[name],e=30/bpm,i=s%64,ch=chs.split(' ')[i>>3],mi=ch.endsWith('m'),root=midi(ch.replace('m','')+'3')+(META.key||0),tri=[0,mi?3:4,7,12],KEY=META.key||0,k=i%8,n=mel.split(' ')[i];
+  if(n!=='.')voice(c,out,midi(n)+KEY,t,e*1.9,ty,ty==='square'?.035:.075);
+  if(k%4===0||(name!=='quad'&&k===6))voice(c,out,root-12,t,e*2.4,'triangle',.12);
+  voice(c,out,root+tri[[0,2,1,2,3,2,1,2][k]],t,e*1.4,'sine',name==='quad'?.05:.035);
+  if(name!=='quad'){if(k%4===0)drum(c,out,t,1);if(k%2)drum(c,out,t,0)}else if(k===0)drum(c,out,t,1)};
+const music=name=>{if(name!==undefined){if(name!==song){bs=0;bn=0}song=name}clearInterval(bt);if(bg){const g=bg;g.gain.setTargetAtTime(0,ac.currentTime,.05);setTimeout(()=>g.disconnect(),400);bg=null}
+  if(!song||quiet||document.hidden)return;try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume().catch(()=>{});bg=ac.createGain();bg.gain.value=1.2;bg.connect(ac.destination);bn=0;
+    const out=bg;bt=setInterval(()=>{if(ac.state!=='running')return;const e=30/SONG[song][0];if(bn<ac.currentTime)bn=ac.currentTime+.06;while(bn<ac.currentTime+.3){beat(ac,out,song,bs++,bn);bn+=e}},80)}catch{}};
+document.addEventListener('visibilitychange',()=>music());addEventListener('pointerdown',()=>{if(song&&!quiet&&ac?.state==='suspended')ac.resume().catch(()=>{})});
+
+/* ================= 단원 배경 화면: 과학실 ================= */
+const OBJ={
+flask:c=>`<path d="M40 14h20M44 14v34L18 104q-4 12 8 12h48q12 0 8-12L56 48V14" fill="#ffffffb0" ${K}/><path d="M31 78h38l13 26q4 10-8 10H26q-12 0-8-10z" fill="${c}"/><g fill="#fff" class="bub"><circle cx="40" cy="98" r="4"/><circle cx="56" cy="90" r="3"/><circle cx="50" cy="104" r="5"/></g>`,
+beaker:c=>`<path d="M20 30h62v80q0 6-6 6H26q-6 0-6-6z" fill="#ffffffb0" ${K}/><path d="M22 66h58v44q0 4-4 4H26q-4 0-4-4z" fill="${c}"/><path d="M62 50h16M66 66h12M62 82h16" ${K} fill="none"/>`,
+tubes:c=>`<path d="M8 62h84M8 116h84M12 62v54M88 62v54" ${K} fill="none"/>${[c,'#ffd645','#fff'].map((x,i)=>`<path d="M${20+i*24} 34v62q0 10 8 10t8-10V34z" fill="${x}" ${K}/>`).join('')}`,
+candle:()=>`<path d="M36 56h28v60H36z" fill="#fff" ${K}/><path d="M36 70q8 10 12 0t16 0V56H36z" fill="#f0452a"/><path d="M50 56V44" ${K}/><path class="flk" d="M50 10q18 22 0 36-18-14 0-36z" fill="#ff9d1f" ${K}/>`,
+ice:()=>`<path d="M20 66l30-16 32 14v36l-32 16-30-14z" fill="#cdeeff" ${K}/><path d="M20 66l30 14 32-16M50 80v36" fill="none" ${K}/><path d="M12 116h78" stroke="#6cb8ea" stroke-width="7" stroke-linecap="round"/>`,
+apple:()=>`<path d="M50 44q-34-14-36 22 2 46 28 50 8-4 16 0 26-4 28-50-2-36-36-22z" fill="#e8472f" ${K}/><ellipse cx="50" cy="82" rx="18" ry="22" fill="#c99a5b"/><path d="M50 44q0-16 12-22" fill="none" ${K}/>`,
+nail:()=>`<path d="M24 24h52v12H24zM42 36h16v58l-8 22-8-22z" fill="#c06a35" ${K}/><g fill="#7d3b18"><circle cx="48" cy="52" r="4"/><circle cx="54" cy="70" r="3"/><circle cx="47" cy="84" r="3"/></g>`,
+burner:()=>`<path d="M22 116h56M50 116V70M40 70h20v40H40z" fill="#8d8aa3" ${K}/><path class="flk" d="M50 10q26 30 0 58-26-28 0-58z" fill="#f0452a" ${K}/><path class="flk" d="M50 36q12 16 0 30-12-14 0-30z" fill="#ffd645"/>`,
+scale:()=>`<path d="M50 24v86M26 116h48M12 40h76" fill="none" ${K}/><path d="M12 40L2 74h24zM88 40L74 74h24z" fill="none" ${K}/><path d="M0 74h28q-4 16-14 16T0 74zM72 74h28q-4 16-14 16t-14-16z" fill="#ffd645" ${K}/><circle cx="50" cy="22" r="7" fill="#f0452a" ${K}/>`,
+thermo:c=>`<path d="M42 84V22q0-10 9-10t9 10v62a19 19 0 1 1-18 0z" fill="#fff" ${K}/><circle cx="51" cy="98" r="12" fill="${c}"/><path d="M51 98V${c==='#1f63e0'?76:32}" stroke="${c}" stroke-width="8" stroke-linecap="round"/>`,
+fire:()=>`<path d="M32 48q0-14 18-14t18 14v62q0 6-6 6H38q-6 0-6-6z" fill="#e8472f" ${K}/><path d="M42 34V20h22M50 20q-28 0-30 40" fill="none" ${K}/><path d="M38 66h24v22H38z" fill="#fff" ${K}/>`,
+pack:()=>`<rect x="14" y="62" width="72" height="52" rx="12" fill="#ff8a5c" ${K}/><path class="flk" d="M32 50q-8-10 0-18t0-18M52 50q-8-10 0-18t0-18M72 50q-8-10 0-18t0-18" fill="none" stroke="#f0452a" stroke-width="5" stroke-linecap="round"/>`,
+lock:()=>`<path d="M30 62V42q0-22 20-22t20 22v20" fill="none" ${K} style="stroke-width:9"/><rect x="18" y="60" width="64" height="56" rx="10" fill="#ffd645" ${K}/><circle cx="50" cy="82" r="8" fill="#231c35"/><path d="M50 84v18" ${K}/>`,
+door:()=>`<path d="M14 116V12h72v104z" fill="#9a6235" ${K}/><path d="M26 24h48v34H26zM26 70h48v36H26z" fill="#b87a45" ${K}/><circle cx="76" cy="64" r="5" fill="#ffd645" ${K}/>`,
+cup:()=>`<path d="M26 20h48v22q0 30-24 34-24-4-24-34z" fill="#ff9d1f" ${K}/><path d="M26 28H10q0 24 20 26M74 28h16q0 24-20 26M50 76v24M32 116h36l-6-16H38z" fill="none" ${K}/>`,
+};
+const R_='#f0452a',B_='#3d7bf2',G_='#3fbf83',P_='#8a5fd0';
+const obj=([k,a])=>`<svg viewBox="0 0 100 120">${OBJ[k](a)}</svg>`;
+const scene=n=>{const [w,b,it,fl]=SCN[n]||SCN.home,el=$('#bg');if(el.dataset.n===n)return;el.dataset.n=n;el.style.background=w;
+  const side=(a,c)=>`<div class="side ${c}">${a.map(x=>`<div>${obj(x)}</div>`).join('')}</div>`;
+  el.innerHTML=`<div class="tile"></div>${fl.map((m,i)=>`<div class="fl f${i}">${Array.isArray(m)?obj(m):mol(m)}</div>`).join('')}${side([it[2],it[0]],'l')}${side([it[4],it[6]],'r')}<div class="bench"><div class="its">${it.map(obj).join('')}</div><div class="top" style="background:${b}"></div></div>`;el.style.setProperty('--b',b)};
+
+
+/* ================= 방탈출 문제 틀 ================= */
+const ulist=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,digs=n=>shuf([1,2,3,4,5,6,7,8,9]).slice(0,n);
+// 각자 카드 3장에서 해당하는 카드 수를 세기
+const cntRoom=o=>{const cs=shuf(o.deck),mine=[0,1,2,3].map(i=>cs.slice(i*3,i*3+3)),is=x=>x[1]===o.side;return {t:o.t,c:o.c,g:`각자 자기 카드에서 <b>${o.nm}</b>의 개수를 세세요. 1번부터 4번 탐구원 순서로 네 자리 숫자를 입력해요. 헷갈리는 카드는 친구에게 읽어 주고 함께 정하세요.`,cl:mine.map(m=>'내 카드 3장'+ulist(m.map(x=>x[0]))),a:mine.map(m=>m.filter(is).length).join(''),h:o.h,e:`${o.nm}: `+(mine.flat().filter(is).map(x=>x[0]).join(', ')||'없음'),p:o.p}};
+// 1·2번은 설명, 3·4번은 이름과 숫자. 설명 순서대로 숫자를 잇기
+const pairRoom=o=>{const ps=shuf(o.pairs).slice(0,4),d=digs(6),ex=(o.extra||[]).slice(0,2),nm=shuf([...ps.map((p,i)=>[p[1],d[i]]),...ex.map((x,i)=>[x,d[4+i]])]),h=Math.ceil(nm.length/2);return {t:o.t,c:o.c,g:`1번·2번 탐구원은 <b>설명</b>을, 3번·4번 탐구원은 <b>이름과 숫자</b>를 가지고 있어요. 첫째 설명부터 넷째 설명까지 알맞은 이름을 찾아 그 숫자를 차례로 이어 쓰세요.${ex.length?' 쓰지 않는 이름도 섞여 있어요.':''}`,cl:[ulist(ps.slice(0,2).map((p,i)=>`<b>${['첫째','둘째'][i]}</b> ${p[0]}`)),ulist(ps.slice(2).map((p,i)=>`<b>${['셋째','넷째'][i]}</b> ${p[0]}`)),ulist(nm.slice(0,h).map(x=>`${x[0]} = <b>${x[1]}</b>`)),ulist(nm.slice(h).map(x=>`${x[0]} = <b>${x[1]}</b>`))],a:d.slice(0,4).join(''),h:o.h,e:ps.map((p,i)=>`${p[1]}(${d[i]})`).join(' → '),p:o.p}};
+// 흩어진 단계를 차례대로 늘어놓기
+const ordRoom=o=>{const n=o.it.length,d=digs(n),mix=shuf(o.it.map((x,i)=>[x,d[i]])),own=[[],[],[],[]];mix.forEach((x,i)=>own[i%4].push(x));return {t:o.t,c:o.c,g:o.g+' 순서대로 카드의 숫자를 이어 쓰세요.',cl:own.map(a=>a.length?ulist(a.map(x=>`${x[0]} = <b>${x[1]}</b>`)):'카드가 없어요. 친구들의 순서를 정리해 주세요.'),a:d.join(''),h:o.h,e:o.it.map((x,i)=>`${x}(${d[i]})`).join(' → '),p:o.p}};
+// 카드 8장을 두 갈래로 판단해 화살표로 입력
+const dirRoom=o=>{const hs=shuf([...shuf(o.deck.filter(x=>!x[1])).slice(0,4),...shuf(o.deck.filter(x=>x[1])).slice(0,4)]),pos=shuf([0,1,2,3,4,5,6,7]);return {t:o.t,c:o.c,dir:o.dir,g:`각자 카드의 번호와 내용을 말하세요. 1번부터 8번까지 <b>${o.dir[0]}</b>이면 ↑, <b>${o.dir[1]}</b>이면 ↓를 차례로 눌러요.`.replace(/(<\/b>)이면/g,'$1 쪽이면'),cl:[0,1,2,3].map(i=>'내 카드 2장'+ulist(pos.slice(i*2,i*2+2).sort((a,b)=>a-b).map(j=>`<b>${j+1}번째</b> ${hs[j][0]}`))),a:hs.map(x=>x[1]?'↓':'↑').join(''),h:o.h,e:hs.map((x,i)=>`${i+1} ${x[0]}(${o.dir[x[1]]})`).join(', '),p:o.p}};
+const numRoom=o=>({...o,a:String(o.a)});
+/* ================= 1. 단원 자료: 5단원 자극과 반응 ================= */
+const UNIT='u5',META={no:5,title:'자극과 반응',key:-3},C=['눈과 시각','귀와 평형감각','코·혀·피부','뉴런과 신경계','자극과 반응','호르몬'],PG=['188~191','192~193','194~197','202~206','208~212','214~219'];
+// [개념, 난이도, 질문, [정답, 오답, 오답, 오답], 해설, 교과서 쪽, 민화쌤의 TIP]
+const Q=[
+[0,1,'눈에서 물체의 상이 맺히고 시각세포가 있는 곳은?',['망막','각막','홍채','유리체'],'망막의 시각세포가 빛 자극을 받아들여요.','188','눈 안쪽 벽에 있는 막이에요. 영화관의 스크린과 같은 역할을 해요.'],
+[0,1,'동공의 크기를 변화시켜 눈으로 들어오는 빛의 양을 조절하는 것은?',['홍채','수정체','망막','맹점'],'홍채가 확장되거나 축소되면서 동공의 크기가 달라져요.','188, 191','동공을 둘러싼, 색깔이 있는 부분이에요.'],
+[0,1,'볼록 렌즈 모양으로 빛을 굴절시키는 부분은?',['수정체','각막','동공','시각신경'],'수정체가 빛을 굴절시켜 망막에 상이 맺히게 해요.','188','가운데가 볼록하고 투명한, "체"로 끝나는 부분이에요.'],
+[0,2,'어두운 곳에 들어갔을 때 홍채와 동공의 변화는?',['홍채가 축소되고 동공이 커진다','홍채가 확장되고 동공이 작아진다','홍채가 축소되고 동공이 작아진다','홍채가 확장되고 동공이 커진다'],'빛을 더 많이 받아들이려고 동공이 커져요.','191','어두우면 빛이 더 많이 필요해요. 빛이 들어오는 구멍은 어떻게 되어야 할까요?'],
+[0,2,'가까이 있는 물체를 볼 때 수정체의 변화는?',['두꺼워진다','얇아진다','변하지 않는다','투명하지 않게 된다'],'가까운 물체를 볼 때는 두꺼워지고 먼 물체를 볼 때는 얇아져요.','190','가까운 책과 먼 산을 볼 때 수정체의 두께가 서로 반대로 변해요.'],
+[0,2,'맹점에 상이 맺히면 물체가 보이지 않는 까닭은?',['시각세포가 없어서','빛이 너무 강해서','수정체가 두꺼워서','동공이 닫혀 있어서'],'맹점은 시각신경이 모여 나가는 곳이라 시각세포가 없어요.','188~189','빛 자극을 받아들이는 세포가 있는지 없는지 생각해 보세요.'],
+[0,3,'빛이 눈에 들어와 뇌에 전달되는 순서로 옳은 것은?',['각막 → 수정체 → 유리체 → 망막 → 시각신경 → 뇌','각막 → 유리체 → 수정체 → 시각신경 → 망막 → 뇌','수정체 → 각막 → 망막 → 유리체 → 시각신경 → 뇌','각막 → 망막 → 수정체 → 유리체 → 시각신경 → 뇌'],'빛은 각막과 수정체, 유리체를 지나 망막에 상을 맺고, 신호는 시각신경으로 전달돼요.','190','가장 앞쪽의 투명한 막에서 출발해 뒤쪽 스크린에 닿은 다음 신경으로 가요.'],
+[0,3,'밝은 교실에서 칠판을 보다가 책상 위의 책을 볼 때 눈의 변화로 알맞은 것은? (밝기는 같다)',['수정체가 두꺼워진다','수정체가 얇아진다','동공이 매우 커진다','홍채가 사라진다'],'밝기가 그대로이고 물체와의 거리만 가까워졌으므로 수정체가 두꺼워져요.','190~191','달라진 것이 밝기인지 거리인지 먼저 확인하세요.'],
+[1,1,'소리에 의해 진동하는 얇은 막은?',['고막','귓바퀴','달팽이관','망막'],'바깥귀길을 따라 들어온 소리가 고막을 진동시켜요.','192~193','이름에 "막"이 들어 있고, 귀에 있어요.'],
+[1,1,'청각세포가 있어 진동을 자극으로 받아들이는 곳은?',['달팽이관','반고리관','전정기관','귓속뼈'],'달팽이관의 청각세포가 신호를 만들어 청각신경으로 보내요.','192~193','동물 이름이 들어 있어요. 돌돌 말린 모양이에요.'],
+[1,1,'몸의 회전을 느끼는 곳은?',['반고리관','전정기관','달팽이관','고막'],'반고리관 속 액체가 움직이며 감각세포를 자극해요.','193','반원 모양의 고리 세 개로 이루어져 있어요.'],
+[1,2,'귓속뼈가 하는 일은?',['고막의 진동을 증폭한다','소리를 모아 준다','몸의 기울기를 느낀다','소리 신호를 뇌에서 해석한다'],'고막의 진동을 크게 만들어 달팽이관으로 전달해요.','193','고막과 달팽이관 사이에서 진동을 더 크게 만들어요.'],
+[1,2,'눈을 감고도 몸이 기울어진 것을 알 수 있는 것은 어느 부분 때문일까?',['전정기관','달팽이관','귓바퀴','바깥귀길'],'전정기관은 기울어짐, 반고리관은 회전을 느껴요.','193','반고리관은 회전! 기울어짐을 느끼는 곳은 다른 곳이에요.'],
+[1,2,'소리가 전달되는 순서로 옳은 것은?',['귓바퀴 → 고막 → 귓속뼈 → 달팽이관','귓바퀴 → 귓속뼈 → 고막 → 달팽이관','고막 → 귓바퀴 → 달팽이관 → 귓속뼈','달팽이관 → 귓속뼈 → 고막 → 귓바퀴'],'귓바퀴와 바깥귀길을 지나 고막, 귓속뼈, 달팽이관, 청각신경, 뇌로 이어져요.','193','바깥에서 안쪽으로 들어가면서 만나는 순서예요.'],
+[1,3,'제자리에서 여러 바퀴 돌다 멈춘 뒤에도 어지러운 것과 가장 관계 깊은 것은?',['반고리관 속 액체의 움직임','고막이 계속 진동하는 것','귓속뼈가 커지는 것','달팽이관의 청각세포가 줄어드는 것'],'몸이 멈춘 뒤에도 반고리관 속 액체가 한동안 움직여 회전을 느껴요.','193','컵을 돌리다 멈추면 속의 물은 바로 멈출까요?'],
+[1,3,'머리뼈를 진동시켜 소리를 전하는 골전도 이어폰은 어떤 부분을 거치지 않을까?',['고막','달팽이관','청각신경','뇌'],'머리뼈의 진동이 달팽이관으로 전달되므로 고막을 거치지 않아요.','193','신호를 만드는 청각세포는 꼭 필요해요. 공기의 진동을 받던 부분을 찾으세요.'],
+[2,1,'후각세포가 자극으로 받아들이는 것은?',['기체 상태의 화학 물질','액체 상태의 화학 물질','공기의 진동','빛'],'콧속 윗부분의 후각세포가 기체 상태의 화학 물질을 받아들여요.','194','냄새는 공기 중을 떠다녀요.'],
+[2,1,'맛세포가 모여 있는 곳은?',['맛봉오리','콧속 윗부분','감각점','달팽이관'],'혀 표면의 돌기 옆면에 맛봉오리가 있고 그 안에 맛세포가 있어요.','195','꽃봉오리처럼 생겨서 붙은 이름이에요.'],
+[2,1,'피부에서 압력, 통증, 차가움 등을 느끼게 하는 것은?',['감각점','맛봉오리','시각세포','땀샘'],'압점, 통점, 냉점, 온점, 촉점이 있어요.','196','피부 곳곳에 "점"처럼 퍼져 있어요.'],
+[2,2,'매운맛에 대한 설명으로 옳은 것은?',['피부감각인 통증으로 느낀다','맛세포가 느끼는 기본 맛이다','후각세포가 느끼는 냄새이다','온점에서만 느끼는 따뜻함이다'],'혀의 맛세포가 아니라 통증을 느끼는 피부감각이에요.','197','단맛, 짠맛, 신맛, 쓴맛, 감칠맛이 기본 맛이에요. 매운맛이 있나요?'],
+[2,2,'코감기에 걸리면 음식 맛을 제대로 느끼지 못하는 까닭은?',['냄새 정보가 잘 전달되지 않아서','혀에 있는 맛세포가 모두 없어져서','음식의 화학 물질이 사라져서','피부의 감각점이 늘어나서'],'뇌는 미각과 후각 등을 종합해 음식의 맛을 느껴요.','195','맛은 혀로만 느끼는 것이 아니에요. 감기에 걸리면 무엇이 막히나요?'],
+[2,2,'일반적으로 사람의 피부에 가장 많은 감각점은?',['통점','압점','온점','냉점'],'그래서 우리 몸은 통증에 가장 민감해요.','197','몸을 위험에서 지키려면 어떤 감각이 가장 중요할까요?'],
+[2,3,'우유의 온도를 손으로 어림할 때 손바닥보다 손등이 알맞은 까닭은?',['손등에 냉점과 온점이 더 많아서','손등에는 촉점이 전혀 분포하지 않아서','손등에 맛세포가 있어서','손등의 피부가 더 두꺼워서'],'몸의 부위에 따라 감각점의 분포가 달라요.','197','온도를 느끼는 감각점 두 가지를 떠올려 보세요.'],
+[2,3,'코를 막고 딸기 우유와 설탕을 넣은 흰 우유를 마시면 구별하기 어렵다. 알 수 있는 사실은?',['맛을 느끼는 데 후각도 관여한다','단맛은 혀가 아니라 코로만 느낀다','혀는 단맛을 느끼지 못한다','딸기 우유에는 냄새가 없다'],'혀에서는 똑같이 단맛을 느끼고, 딸기 향은 코로 느껴요.','195','코를 막으면 사라지는 정보는 무엇일까요?'],
+[3,1,'신호를 전달하는 신경세포를 무엇이라고 할까?',['뉴런','호르몬','감각점','이자'],'뉴런은 신경세포체, 가지돌기, 축삭돌기로 이루어져 있어요.','202','길게 뻗어 있어 신호 전달에 알맞은 세포예요.'],
+[3,1,'다른 뉴런이나 감각세포로부터 신호를 받아들이는 부분은?',['가지돌기','축삭돌기','신경세포체의 핵','척추뼈'],'가지돌기로 신호를 받고 축삭돌기로 전달해요.','202','나뭇가지처럼 짧게 여러 갈래로 뻗은 부분이에요.'],
+[3,1,'중추신경계를 이루는 것은?',['뇌와 척수','감각신경과 운동신경','눈과 귀','뇌하수체와 갑상샘'],'감각신경과 운동신경은 말초신경계를 이루어요.','204','"중추"는 중심이라는 뜻이에요. 머리뼈와 척추뼈가 보호하는 곳이에요.'],
+[3,2,'감각기관에서 받은 신호를 연합뉴런에 전달하는 뉴런은?',['감각뉴런','운동뉴런','축삭뉴런','반응뉴런'],'감각뉴런 → 연합뉴런 → 운동뉴런 순서로 신호가 전달돼요.','203','감각기관과 이어진 뉴런의 이름이에요.'],
+[3,2,'심장박동과 호흡운동을 조절하는 뇌의 부위는?',['숨골','대뇌','소뇌','중간뇌'],'숨골은 심장박동, 소화, 호흡운동을 조절해요.','205','"숨"을 쉬는 것과 관련된 이름이에요.'],
+[3,2,'체온과 혈당량 등 몸의 상태를 일정하게 유지하는 뇌의 부위는?',['사이뇌','대뇌','소뇌','숨골'],'사이뇌에 이상이 생기면 체온 조절이 어려워져요.','205','대뇌와 중간뇌 "사이"에 있어요.'],
+[3,3,'교통사고 후 똑바로 서지 못하고 비틀거리며 몸의 균형을 잡지 못한다. 손상되었을 가능성이 큰 부위는?',['소뇌','숨골','사이뇌','중간뇌'],'소뇌는 몸의 운동을 정교하게 조절하고 균형을 유지해요.','205','몸의 균형과 정교한 운동을 맡은 곳을 떠올려 보세요.'],
+[3,3,'촉각과 통증은 정상으로 느끼지만 몸을 움직이기 어려운 환자가 있다. 이상이 생겼을 가능성이 가장 큰 것은?',['운동신경','감각신경','시각신경','맛세포'],'자극은 전달되지만 명령이 근육에 전달되지 못하는 경우예요.','204, 212','느끼는 것은 정상이에요. 명령을 근육으로 전하는 길을 생각해 보세요.'],
+[4,1,'대뇌의 판단 과정을 거쳐 자신의 의지에 따라 일어나는 반응은?',['의식적 반응','무조건반사','무릎반사','동공반사'],'날아오는 공을 보고 잡는 것이 예예요.','210','"의식하고" 하는 반응이에요.'],
+[4,1,'무조건반사의 예는?',['뜨거운 것에 손이 닿자 바로 뗀다','신호등이 바뀐 것을 보고 길을 건넌다','공을 보고 방망이를 휘두른다','이름을 듣고 대답한다'],'대뇌의 판단을 거치지 않고 즉시 일어나요.','210','생각할 틈도 없이 몸이 먼저 움직이는 것을 찾으세요.'],
+[4,1,'무릎반사의 중추는?',['척수','대뇌','중간뇌','숨골'],'무릎뼈 아래의 자극이 척수에서 바로 운동신경으로 전달돼요.','212','다리에서 가까운, 등뼈 속에 있는 중추신경계예요.'],
+[4,2,'무조건반사가 의식적 반응보다 빠른 까닭은?',['신호 전달 경로가 짧고 단순해서','자극의 세기가 언제나 강해서','대뇌가 더 빨리 판단해서','근육이 더 크게 움직여서'],'대뇌의 판단 과정을 거치지 않아 경로가 짧아요.','212','먼 길과 지름길 가운데 어느 쪽이 빨리 도착할까요?'],
+[4,2,'재채기, 딸꾹질, 침 분비의 중추는?',['숨골','척수','중간뇌','소뇌'],'눈 깜박임과 동공반사는 중간뇌, 무릎반사는 척수가 중추예요.','212','호흡과 소화를 조절하는 부위와 같아요.'],
+[4,2,'달리기 선수가 호각 소리를 듣고 출발할 때 신호가 전달되는 순서는?',['귀 → 감각신경 → 대뇌 → 운동신경 → 근육','귀 → 운동신경 → 대뇌 → 감각신경 → 근육','근육 → 감각신경 → 대뇌 → 운동신경 → 귀','귀 → 감각신경 → 운동신경 → 대뇌 → 근육'],'감각기관에서 시작해 대뇌가 판단하고 운동신경이 명령을 전해요.','208','받아들이는 신경은 감각신경, 명령을 전하는 신경은 운동신경이에요.'],
+[4,3,'무릎뼈 아래를 고무망치로 치는 순간 팔을 들기로 했다. 다리와 팔 중 먼저 움직이는 것과 까닭은?',['다리, 무조건반사이므로','다리, 대뇌가 먼저 명령하므로','팔, 의식적 반응이므로','팔, 척수가 명령하므로'],'다리가 들리는 것은 척수가 중추인 무조건반사, 팔을 드는 것은 대뇌의 판단이 필요한 의식적 반응이에요.','211~212','둘 중 대뇌의 판단을 거치지 않는 반응은 어느 것일까요?'],
+[4,3,'뜨거운 냄비에 손이 닿아 급히 손을 뗀 다음 "앗, 뜨거워!"라고 느꼈다. 옳은 설명은?',['손을 뗀 뒤에 자극이 대뇌에도 전달되었다','대뇌가 뜨겁다고 판단한 뒤 손을 뗐다','자극이 척수로는 전달되지 않았다','운동신경 없이 손을 뗐다'],'척수가 즉각 반응을 일으키고, 동시에 자극은 척수를 거쳐 대뇌로도 전달돼요.','212','손을 떼는 것과 뜨겁다고 느끼는 것 중 무엇이 먼저 일어났나요?'],
+[5,1,'호르몬을 만들어 혈관으로 분비하는 기관은?',['내분비샘','땀샘','감각점','맛봉오리'],'뇌하수체, 갑상샘, 이자, 부신, 정소, 난소 등이 있어요.','214','몸 "안"으로 분비한다는 뜻의 이름이에요.'],
+[5,1,'이자에서 분비되어 혈당량을 낮추는 호르몬은?',['인슐린','글루카곤','타이록신','성장호르몬'],'인슐린은 혈당량을 낮추고 글루카곤은 높여요.','215~216','당뇨병 치료에 쓰이는 호르몬이에요.'],
+[5,1,'몸 안팎의 환경이 변해도 체온, 혈당량 등을 일정하게 유지하려는 성질은?',['항상성','대립형질','무조건반사','평형감각'],'항상성은 호르몬과 신경계의 작용으로 조절돼요.','216','"항상" 일정하게 유지한다는 뜻이에요.'],
+[5,2,'호르몬을 신경과 비교한 것으로 옳은 것은?',['전달은 느리지만 효과가 오래간다','전달이 빠르고 효과가 짧다','뉴런을 통해 신호를 전달한다','작용하는 범위가 더 좁다'],'호르몬은 혈액을 따라 온몸으로 이동해요.','214','혈액을 타고 가는 편지와 전화를 비교해 보세요.'],
+[5,2,'식사 후 혈당량이 높아졌을 때 우리 몸에서 일어나는 일은?',['인슐린이 분비되어 혈당량이 낮아진다','글루카곤이 분비되어 혈당량이 낮아진다','인슐린이 분비되어 혈당량이 높아진다','타이록신이 줄어 혈당량이 높아진다'],'인슐린이 포도당을 글라이코젠으로 저장하게 하고 세포의 흡수를 늘려요.','216','높아진 것을 다시 낮추려면 어떤 호르몬이 필요할까요?'],
+[5,2,'추워서 체온이 낮아졌을 때 일어나는 변화는?',['타이록신 분비가 늘고 근육이 떨린다','땀 분비가 늘고 모세혈관이 확장된다','타이록신 분비가 줄고 땀이 난다','모세혈관이 확장되고 근육이 떨린다'],'열 발생량을 늘리고 피부의 모세혈관을 수축해 열 방출량을 줄여요.','217','열을 많이 만들고 적게 내보내야 해요.'],
+[5,3,'운동 후 혈당량이 정상보다 낮아졌을 때 분비되는 호르몬과 그 작용은?',['글루카곤, 글라이코젠을 포도당으로 분해','글루카곤, 포도당을 글라이코젠으로 저장','인슐린, 글라이코젠을 포도당으로 분해','인슐린, 포도당을 글라이코젠으로 저장'],'간에 저장된 글라이코젠이 포도당으로 분해되어 혈액으로 나와 혈당량이 높아져요.','216','혈당량을 높이려면 혈액 속에 포도당이 많아져야 해요.'],
+[5,3,'성장기에 성장호르몬이 너무 많이 분비되면 나타날 수 있는 질병은?',['거인증','소인증','당뇨병','갑상샘기능저하증'],'너무 적게 분비되면 소인증이 나타날 수 있어요.','218','성장이 지나치게 일어나면 키는 어떻게 될까요?'],
+];
+const OX=[
+[0,'멀리 있는 물체를 볼 때 수정체는 두꺼워진다.',0,'먼 물체를 볼 때는 얇아져요.','190'],
+[0,'밝은 곳에서는 동공이 작아진다.',1,'들어오는 빛의 양을 줄이려는 변화예요.','191'],
+[0,'맹점에는 시각세포가 가장 많다.',0,'맹점에는 시각세포가 없어요.','188'],
+[1,'고막의 진동은 귓속뼈를 지나며 증폭된다.',1,'커진 진동이 달팽이관으로 전달돼요.','193'],
+[1,'달팽이관은 몸의 회전을 느낀다.',0,'회전은 반고리관이 느껴요. 달팽이관은 청각을 맡아요.','193'],
+[1,'귀는 소리뿐 아니라 몸의 균형을 느끼는 데도 관여한다.',1,'반고리관과 전정기관이 평형감각을 맡아요.','193'],
+[2,'매운맛은 혀의 맛세포가 느끼는 기본 맛이다.',0,'통증을 느끼는 피부감각이에요.','197'],
+[2,'맛세포는 액체 상태의 화학 물질을 자극으로 받아들인다.',1,'후각세포는 기체 상태의 화학 물질을 받아들여요.','194~195'],
+[2,'감각점은 온몸의 피부에 똑같은 수로 분포한다.',0,'몸의 부위에 따라 분포가 달라요.','197'],
+[3,'말초신경계는 감각신경과 운동신경으로 이루어진다.',1,'온몸에 그물처럼 퍼져 있어요.','204'],
+[3,'소뇌는 기억과 감정을 담당한다.',0,'기억과 감정은 대뇌가 담당해요.','205'],
+[3,'연합뉴런은 뇌와 척수에 있다.',1,'신호를 종합하고 판단해 명령을 내려요.','203~204'],
+[4,'눈앞에 갑자기 물체가 날아와 눈을 깜박이는 것은 무조건반사이다.',1,'중간뇌가 중추인 반사예요.','212'],
+[4,'의식적 반응은 대뇌의 판단을 거치지 않는다.',0,'대뇌의 판단을 거치는 반응이에요.','210'],
+[4,'무조건반사에서도 운동신경이 반응기관에 신호를 전달한다.',1,'척수 등에서 바로 운동신경으로 전달돼요.','212'],
+[5,'타이록신은 갑상샘에서 분비되어 세포호흡을 촉진한다.',1,'열을 만들어 체온을 유지해요.','215'],
+[5,'글루카곤은 혈당량을 낮춘다.',0,'글루카곤은 혈당량을 높여요.','215~216'],
+[5,'더울 때는 땀 분비가 늘어 열 방출량이 많아진다.',1,'모세혈관도 확장돼요.','217'],
+];
+const REACT=[['날아오는 공을 보고 잡는다',0,'대뇌가 판단해 명령을 내려요'],['초록불을 보고 길을 건넌다',0,'대뇌가 판단해 명령을 내려요'],['내 이름을 듣고 대답한다',0,'대뇌가 판단해 명령을 내려요'],['호각 소리를 듣고 달리기 시작한다',0,'대뇌가 판단해 명령을 내려요'],['망치가 닿는 것을 느끼고 팔을 든다',0,'대뇌가 판단해 명령을 내려요'],['가려운 곳을 찾아 긁는다',0,'대뇌가 판단해 명령을 내려요'],['문제를 읽고 답을 쓴다',0,'대뇌가 판단해 명령을 내려요'],
+['뜨거운 주전자에 닿은 손을 급히 뗀다',1,'척수가 중추예요'],['무릎뼈 아래를 치면 다리가 올라간다',1,'척수가 중추예요'],['먼지가 들어와 재채기를 한다',1,'숨골이 중추예요'],['갑자기 딸꾹질이 나온다',1,'숨골이 중추예요'],['음식이 입에 들어오자 침이 나온다',1,'숨골이 중추예요'],['밝은 빛에 동공이 작아진다',1,'중간뇌가 중추예요'],['눈앞에 벌레가 날아들어 눈을 깜박인다',1,'중간뇌가 중추예요']];
+const SIGNAL=[['혈액을 따라 온몸으로 이동한다',0,'혈관을 타고 이동해요'],['신호 전달이 비교적 느리다',0,'혈액을 따라가느라 시간이 걸려요'],['효과가 오래 지속된다',0,'천천히 오래 작용해요'],['작용하는 범위가 넓다',0,'온몸의 정해진 세포에 작용해요'],['내분비샘에서 분비된다',0,'뇌하수체, 갑상샘, 이자 등에서 나와요'],['인슐린이 혈당량을 낮춘다',0,'이자에서 분비돼요'],['타이록신이 세포호흡을 촉진한다',0,'갑상샘에서 분비돼요'],
+['뉴런을 통해 신호를 전달한다',1,'신경세포가 신호를 전해요'],['신호 전달이 매우 빠르다',1,'뉴런을 따라 바로 전달돼요'],['효과가 빨리 사라진다',1,'짧은 시간 동안 작용해요'],['작용하는 범위가 비교적 좁다',1,'연결된 곳에만 전달돼요'],['뜨거운 것에 닿은 손을 바로 떼게 한다',1,'척수를 거쳐 빠르게 반응해요'],['축삭돌기를 따라 신호가 이동한다',1,'뉴런의 구조예요'],['추울 때 근육을 떨게 한다',1,'운동신경이 근육에 명령해요']];
+const T_=(x,y,t,s=16,a='middle',c='#231c35')=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="${a}" fill="${c}" font-family="'Noto Sans KR',sans-serif" font-weight="700">${t}</text>`;
+const EYE=`<svg viewBox="0 0 600 400"><path d="M0 0h600v400H0z" fill="#fff1e6"/><path d="M455 170l130-16v92l-130-18z" fill="#ffd98a" stroke="#231c35" stroke-width="4"/><circle cx="310" cy="200" r="170" fill="#fff" stroke="#231c35" stroke-width="5"/><path d="M196 88A160 160 0 0 1 460 142M460 258A160 160 0 0 1 196 312" fill="none" stroke="#f0752a" stroke-width="13"/><path d="M460 142v116" stroke="#ffd98a" stroke-width="12"/><circle cx="312" cy="200" r="150" fill="#dff3ff"/><path d="M168 108Q96 200 168 292" fill="#cfeaff" stroke="#231c35" stroke-width="7"/><path d="M178 106l20 62M178 294l20-62" stroke="#8a5a3c" stroke-width="17" stroke-linecap="round"/><ellipse cx="228" cy="200" rx="25" ry="58" fill="#fff6c9" stroke="#231c35" stroke-width="5"/><path d="M20 200h84" stroke="#ffb21f" stroke-width="8" stroke-linecap="round"/><path d="M86 184l22 16-22 16" fill="none" stroke="#ffb21f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>${T_(52,182,'빛',18)}${T_(540,290,'뇌로 →',18)}</svg>`;
+const EAR=`<svg viewBox="0 0 600 400"><path d="M0 0h600v400H0z" fill="#ffe3d6"/><path d="M150 180h170v56H150q-20 60-70 50-50-20-50-110T90 70q60-6 70 50z" fill="#ffc3a5" stroke="#231c35" stroke-width="5" stroke-linejoin="round"/><path d="M150 180h170v56H150z" fill="#fff3ea" stroke="#231c35" stroke-width="4"/><path d="M320 172v72" stroke="#f0452a" stroke-width="10" stroke-linecap="round"/><path d="M328 208l22-20 24 14 22-10" fill="none" stroke="#231c35" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M328 208l22-20 24 14 22-10" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><g fill="none" stroke="#231c35" stroke-width="17"><ellipse cx="430" cy="90" rx="26" ry="50"/><ellipse cx="478" cy="104" rx="44" ry="26" transform="rotate(-28 478 104)"/><ellipse cx="412" cy="122" rx="40" ry="18"/></g><g fill="none" stroke="#a9cdff" stroke-width="10"><ellipse cx="430" cy="90" rx="26" ry="50"/><ellipse cx="478" cy="104" rx="44" ry="26" transform="rotate(-28 478 104)"/><ellipse cx="412" cy="122" rx="40" ry="18"/></g><ellipse cx="434" cy="180" rx="42" ry="32" fill="#c9b6ff" stroke="#231c35" stroke-width="4"/><path d="M440 212q-40 100 44 104 66-4 60-60-8-44-54-40-36 8-28 42 10 24 34 14" fill="none" stroke="#231c35" stroke-width="27" stroke-linecap="round"/><path d="M440 212q-40 100 44 104 66-4 60-60-8-44-54-40-36 8-28 42 10 24 34 14" fill="none" stroke="#ffd98a" stroke-width="19" stroke-linecap="round"/><path d="M546 200h50" stroke="#d6a72a" stroke-width="14"/><path d="M320 244v44M362 196L334 118" stroke="#231c35" stroke-width="3"/>${T_(236,162,'소리 →',18)}</svg>`;
+const BRAIN=`<svg viewBox="0 0 600 420"><path d="M0 0h600v420H0z" fill="#ffeaf0"/><path d="M292 400q12-60 2-120h52q-4 62 10 120z" fill="#ffe6a8" stroke="#231c35" stroke-width="5"/><path d="M110 210Q80 70 230 46q120-30 220 40 74 60 40 134-30 40-90 30H190q-60 6-80-40z" fill="#ffb3c4" stroke="#231c35" stroke-width="6"/><path d="M150 120q40-34 80 0t70-20M170 180q30-30 60 0M330 80q40 0 40 40t50 20M420 180q30-30 50 0M250 70q10 30-10 40" fill="none" stroke="#d9728f" stroke-width="7" stroke-linecap="round"/><path d="M372 238q84-30 104 24 6 60-60 66-54-2-60-46z" fill="#ffcf8f" stroke="#231c35" stroke-width="5"/><path d="M384 268q40-16 84 0M390 292q34-10 70 4" fill="none" stroke="#c98a3c" stroke-width="5"/><ellipse cx="292" cy="206" rx="54" ry="30" fill="#bfe3ff" stroke="#231c35" stroke-width="5"/><path d="M294 236h58v32h-58z" fill="#c9efc1" stroke="#231c35" stroke-width="5"/><path d="M292 268h58q10 40-4 66h-46q-16-30-8-66z" fill="#d9c5ff" stroke="#231c35" stroke-width="5"/><path d="M296 252L210 286" stroke="#231c35" stroke-width="3"/>${T_(326,388,'척수',18)}${T_(70,390,'← 앞쪽',17)}${T_(540,390,'뒤쪽 →',17)}</svg>`;
+const EY=[['각막','눈의 가장 앞쪽에 있는 투명한 막','빛이 눈에서 가장 먼저 만나는 곳이에요.','188'],['홍채','동공의 크기를 변화시켜 빛의 양을 조절하는 곳','수정체 앞의 갈색 부분을 찾아보세요.','188'],['수정체','볼록 렌즈 모양으로 빛을 굴절시키는 곳','가운데가 볼록한 렌즈 모양을 찾으세요.','188'],['망막','시각세포가 있고 상이 맺히는 곳','눈 안쪽 벽을 덮은 주황색 막이에요.','188'],['맹점','시각신경이 모여 나가 시각세포가 없는 곳','뇌로 이어지는 신경이 눈에서 나가는 자리예요.','188']],
+EA=[['고막','소리에 의해 진동하는 얇은 막','바깥귀길의 끝에 있는 빨간색 막이에요.','192'],['귓속뼈','고막의 진동을 증폭하는 곳','고막 바로 뒤의 작은 흰색 뼈예요.','193'],['반고리관','몸의 회전을 느끼는 곳','고리 모양 세 개를 찾으세요.','193'],['전정기관','몸의 기울어짐을 느끼는 곳','고리와 달팽이관 사이에 있어요.','193'],['달팽이관','청각세포가 있는 곳','돌돌 말린 모양을 찾으세요.','192']],
+BR=[['대뇌','기억, 감정, 판단을 담당하는 곳','뇌에서 가장 큰 부분이에요.'],['사이뇌','체온과 혈당량을 일정하게 유지하는 곳','대뇌 안쪽, 뇌의 한가운데에 있는 하늘색 부분이에요.'],['중간뇌','눈의 움직임과 홍채의 변화를 조절하는 곳','사이뇌 바로 아래의 초록색 부분이에요.'],['소뇌','운동을 정교하게 조절하고 균형을 유지하는 곳','뒤쪽 아래에 주름이 있는 작은 뇌예요.'],['숨골','심장박동과 호흡운동을 조절하는 곳','척수 바로 위에 있어요.']];
+const STAGES=[
+{k:'sort',sn:'반응',t:'반응 속도 훈련소',d:'대뇌의 판단을 거치면 의식적 반응, 거치지 않으면 무조건반사예요. 카드 10장을 나누세요.',cards:REACT,labels:['의식적 반응','무조건반사'],cls:['cold','hot'],c:4},
+{k:'tasks',sn:'몸속 지도',t:'몸속 지도 탐험',d:'눈, 귀, 뇌의 그림에서 알맞은 곳을 찾으세요.',make(){const e=ri(0,4),a=ri(0,4),b=shuf([0,1,2,3,4]).slice(0,2);return [
+ {k:'place',c:0,q:`${EY[e][1]}은 어디일까?`,svg:EYE,at:[[23,38],[31,66],[38,50],[64,10],[76,50]],a:e,tip:EY[e][2],ex:`${EY[e][0]}이에요.`,p:EY[e][3]},
+ {k:'place',c:1,q:`${EA[a][1]}은 어디일까?`,svg:EAR,at:[[53,72],[55,28],[80,17],[73,45],[80,76]],a,tip:EA[a][2],ex:`${EA[a][0]}이에요.`,p:EA[a][3]},
+ ...b.map(n=>({k:'place',c:3,q:`${BR[n][1]}은 어디일까?`,svg:BRAIN,at:[[31,25],[48,49],[35,68],[73,70],[53,73]],a:n,tip:BR[n][2],ex:`${BR[n][0]}예요.`.replace('숨골예요','숨골이에요'),p:'205'}))]}},
+{k:'tasks',sn:'신호 길',t:'신호 전달 특급 열차',d:'신호가 지나가는 순서대로 카드를 누르세요.',make(){return [
+ {k:'order',c:0,q:'빛 자극으로 물체를 보기까지의 순서는?',it:['각막','수정체','유리체','망막의 시각세포','시각신경','뇌'],tip:'눈의 앞쪽에서 뒤쪽으로, 그다음 신경을 따라 가요.',ex:'빛이 망막에 상을 맺고 신호가 시각신경을 통해 뇌로 전달돼요.',p:'190'},
+ {k:'order',c:1,q:'소리를 듣기까지의 순서는?',it:['귓바퀴','바깥귀길','고막','귓속뼈','달팽이관의 청각세포','청각신경'],tip:'바깥에서 안쪽으로 들어가요. 막이 진동하면 뼈가 진동을 키워요.',ex:'청각신경을 통해 뇌로 전달되면 소리를 들어요.',p:'193'},
+ rnd()<.5?{k:'order',c:4,q:'날아오는 공을 보고 잡을 때 신호가 전달되는 순서는?',it:['눈','감각신경','대뇌','운동신경','팔의 근육'],tip:'받아들이는 신경 → 판단하는 곳 → 명령을 전하는 신경 순서예요.',ex:'의식적 반응은 대뇌의 판단을 거쳐요.',p:'208~210'}:{k:'order',c:4,q:'뜨거운 주전자에 닿은 손을 급히 뗄 때 신호가 전달되는 순서는?',it:['피부의 감각점','감각신경','척수','운동신경','팔의 근육'],tip:'이 반응은 대뇌 대신 척수에서 바로 명령이 나가요.',ex:'무조건반사는 척수에서 곧바로 운동신경으로 전달돼요.',p:'212'},
+ rnd()<.5?{k:'order',c:5,q:'식사 후 혈당량이 조절되는 순서는?',it:['포도당 흡수','혈당량 증가','이자에서 인슐린 분비','포도당을 글라이코젠으로 저장','혈당량 감소'],tip:'높아진 혈당량을 낮추는 호르몬이 분비되고, 그 호르몬이 작용해요.',ex:'인슐린이 간과 근육 등에 작용해 혈당량을 낮춰요.',p:'216'}:{k:'order',c:5,q:'운동한 뒤 혈당량이 조절되는 순서는?',it:['포도당 사용','혈당량 감소','이자에서 글루카곤 분비','글라이코젠을 포도당으로 분해','혈당량 증가'],tip:'낮아진 혈당량을 높이는 호르몬이 분비되고, 그 호르몬이 작용해요.',ex:'글루카곤이 간에 작용해 혈당량을 높여요.',p:'216'}]}},
+{k:'sort',sn:'호르몬',t:'호르몬 우체국',d:'호르몬의 특징과 신경의 특징으로 나누세요.',cards:SIGNAL,labels:['호르몬','신경'],cls:['hot','cold'],c:5}];
+const CHARS=[['눈','eye','매의 눈','다음에 맞히는 문제의 점수가 1.5배'],['뇌','brain','다시 생각하기','다음 문제는 다시 풀어 맞혀도 점수를 모두 받음'],['뉴런','neuron','반사 방패','두 번 다 틀려도 반격을 막음'],['귀','ear','힌트 듣기','다음 문제에서 오답 2개 제거']];
+const FC={eye:()=>`<circle cx="50" cy="50" r="42" fill="#fff" ${K}/><circle cx="50" cy="42" r="23" fill="#3d7bf2" ${K}/><circle cx="50" cy="42" r="11" fill="#231c35"/><circle cx="55" cy="37" r="4" fill="#fff"/><path d="M36 74q14 12 28 0" fill="none" ${K}/>`,
+brain:()=>`<path d="M50 14q12-10 24 0 16 2 16 18 10 12 0 24 0 18-18 20-10 12-22 4-12 8-22-4-18-2-18-20-10-12 0-24 0-16 16-18 12-10 24 0z" fill="#ff9db8" ${K}/><path d="M50 14v18M30 24q8 2 8 10M70 24q-8 2-8 10" fill="none" stroke="#d9728f" stroke-width="5" stroke-linecap="round"/>${eyes(50,56,28)}`,
+neuron:()=>`<path d="M50 50L18 14M50 50L10 52M50 50L24 86M50 50L62 10M50 50l42 30M92 80l4-14M92 80l-14 8" fill="none" stroke="#231c35" stroke-width="13" stroke-linecap="round"/><path d="M50 50L18 14M50 50L10 52M50 50L24 86M50 50L62 10M50 50l42 30M92 80l4-14M92 80l-14 8" fill="none" stroke="#ffd645" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="50" r="27" fill="#ffd645" ${K}/>${eyes(50,50,26)}`,
+ear:()=>`<path d="M22 50Q16 8 54 8t30 40q-2 18-16 26-4 20-22 20T26 78q0-12-4-28z" fill="#ffc3a5" ${K}/><path d="M34 40q2-20 20-20t18 22" fill="none" ${K}/>${eyes(52,56,24)}`,
+tongue:()=>`<path d="M18 26q32-18 64 0v30q0 36-32 36T18 56z" fill="#f0708a" ${K}/><path d="M50 22v18" ${K}/>${eyes(50,58,28)}`,
+hand:()=>`<path d="M26 92V54l-12-14q2-10 12-4l6 8V18q8-8 12 0v18-24q8-8 12 0v24-20q8-8 12 0v24-12q8-6 12 0v36q0 16-12 28z" fill="#ffd2b0" ${K}/>${eyes(54,64,22)}`};
+const FACE=s=>FC[s](),RUN=['eye','brain','neuron','ear','tongue','hand'];
+const up=s=>()=>`<g transform="translate(0 22)">${FC[s]()}</g>`;
+Object.assign(OBJ,{oeye:up('eye'),obrain:up('brain'),oneuron:up('neuron'),oear:up('ear'),otongue:up('tongue'),ohand:up('hand'),
+scope:()=>`<path d="M20 116h60M30 116q50-6 44-54" fill="none" ${K}/><path d="M36 14l18-8 26 54-18 8z" fill="#3d7bf2" ${K}/><path d="M32 86h38" ${K} style="stroke-width:8"/><path d="M58 70l12-6 6 14-12 6z" fill="#fff" ${K}/>`,
+skull:()=>`<path d="M14 58q0-44 36-44t36 44q0 20-14 26v20H28V84Q14 78 14 58z" fill="#fff" ${K}/><circle cx="34" cy="58" r="10" fill="#231c35"/><circle cx="66" cy="58" r="10" fill="#231c35"/><path d="M50 70l-5 10h10zM40 104V92M50 104V92M60 104V92" ${K} fill="#231c35"/><path d="M28 116h44" ${K}/>`,
+hammer:()=>`<path d="M46 50h10v66H46z" fill="#c98b5a" ${K}/><path d="M14 22h72v30H14z" fill="#f0452a" ${K}/>`,
+heart:()=>`<path d="M50 108Q6 74 10 46q6-26 28-20 10 4 12 14 2-10 12-14 22-6 28 20 4 28-40 62z" fill="#f0452a" ${K}/><path d="M22 66h16l7-16 10 30 7-14h16" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`,
+syr:()=>`<path d="M50 6v24M38 6h24M34 30h32v58H34z" fill="#fff" ${K}/><path d="M36 58h28v28H36z" fill="#3fbf83"/><path d="M44 88h12v10H44zM50 98v18" fill="#9aa3b5" ${K}/>`,
+glass:()=>`<circle cx="44" cy="44" r="32" fill="#d6f0ff" ${K}/><path d="M68 68l24 40" ${K} style="stroke-width:12"/>`});
+const SCN={home:['#ffc2cf','#8a5fa8',[['oeye'],['scope'],['obrain'],['heart'],['oneuron'],['hammer'],['oear']],[['oneuron'],['oeye'],['obrain']]],
+s0:['linear-gradient(90deg,#b9d9ff 0 42%,#ffc0ad 58%)','#6a5a86',[['obrain'],['hammer'],['ohand'],['oneuron'],['clock5'],['hammer'],['skull']],[['oneuron'],['obrain'],['oneuron']]],
+s1:['#d5ecff','#4b6fa8',[['glass'],['oeye'],['scope'],['oear'],['skull'],['obrain'],['glass']],[['oeye'],['oear'],['obrain']]],
+s2:['#fff0b8','#c08a3c',[['oneuron'],['oeye'],['oneuron'],['oear'],['oneuron'],['ohand'],['oneuron']],[['oneuron'],['oneuron'],['oneuron']]],
+s3:['#ffd3d9','#a5506a',[['heart'],['syr'],['tubes','#3fbf83'],['heart'],['flask','#f0452a'],['syr'],['heart']],[['heart'],['oneuron'],['heart']]],
+boss:['#cbb4ec','#4c3b78',[['skull'],['obrain'],['hammer'],['oneuron'],['skull'],['syr'],['obrain']],[['oneuron'],['oeye'],['oneuron']]],
+duo:['linear-gradient(90deg,#ffbfae 0 49.8%,#b3d3ff 50.2%)','#5a4a6e',[['otongue'],['heart'],['ohand'],['scale'],['oear'],['oneuron'],['oeye']],[['otongue'],['obrain'],['oeye']]],
+quad:['#ead2b8','#7a4b28',[['door'],['lock'],['skull'],['lock'],['glass'],['lock'],['door']],[['oeye'],['oneuron'],['ohand']]],
+board:['#ffc2cf','#8a5fa8',[['cup'],['oeye'],['cup'],['heart'],['cup'],['obrain'],['cup']],[['oneuron'],['ohand'],['oear']]]};
+OBJ.clock5=()=>`<circle cx="50" cy="72" r="38" fill="#ffd645" ${K}/><circle cx="50" cy="72" r="28" fill="#fff" ${K}/><path d="M50 72V54M50 72l12 8M42 22h16v12H42z" fill="none" ${K}/>`;
+const MISSION=['빛이 눈에 들어와 뇌에 전달되는 과정','귀가 하는 두 가지 일','무조건반사가 의식적 반응보다 빠른 까닭','혈당량이나 체온이 일정하게 유지되는 과정'];
+const TOUCH=[['얼음을 쥐니 차갑다',1],['고춧가루 때문에 혀가 맵다',1],['선인장 가시에 찔려 아프다',1],['무거운 가방에 어깨가 눌린다',1],['따뜻한 컵이 손에 닿아 따뜻하다',1],['깃털이 볼에 살짝 닿는다',1],['휴대 전화의 진동이 손에 느껴진다',1],['사탕이 달다',0],['레몬즙이 시다',0],['꽃향기가 난다',0],['된장찌개 냄새가 난다',0],['소금물이 짜다',0],['국물에서 감칠맛이 난다',0],['약이 쓰다',0]];
+const roomsOf=R=>{
+R.push(pairRoom({t:'눈 자물쇠',c:0,pairs:[['볼록 렌즈 모양으로 빛을 굴절시킨다','수정체'],['동공의 크기를 바꾸어 빛의 양을 조절한다','홍채'],['시각세포가 있고 상이 맺힌다','망막'],['시각신경이 모여 나가며 시각세포가 없다','맹점'],['눈의 가장 앞쪽에 있는 투명한 막이다','각막']],extra:['고막','유리체'],h:'빛의 양 조절은 홍채, 굴절은 수정체, 상이 맺히는 곳은 망막이에요.',p:'188'}));
+R.push(ordRoom({t:'소리 자물쇠',c:1,g:'소리가 뇌에 전달되는 과정이 카드로 흩어졌어요.',it:['귓바퀴','바깥귀길','고막','귓속뼈','달팽이관','청각신경'],h:'바깥에서 안쪽으로! 막 → 뼈 → 돌돌 말린 관 → 신경 순서예요.',p:'193'}));
+R.push(cntRoom({t:'피부 자물쇠',c:2,deck:TOUCH,side:1,nm:'피부감각으로 느끼는 것',h:'압력, 통증, 차가움, 따뜻함, 접촉은 피부감각이에요. 매운맛은 통증이라는 것을 잊지 마세요.',p:'194~197'}));
+R.push(pairRoom({t:'뇌 자물쇠',c:3,pairs:[['기억하고 판단하며 감정을 느낀다','대뇌'],['체온과 혈당량을 일정하게 유지한다','사이뇌'],['눈의 움직임과 홍채를 조절한다','중간뇌'],['운동을 정교하게 조절하고 균형을 잡는다','소뇌'],['심장박동과 호흡운동을 조절한다','숨골']],extra:['달팽이관','갑상샘'],h:'균형은 소뇌, 체온은 사이뇌, 숨쉬기는 숨골, 눈은 중간뇌예요.',p:'205'}));
+R.push(ordRoom({t:'반사 자물쇠',c:4,g:'뜨거운 냄비에 닿은 손을 급히 떼었어요. 신호가 지나간 길을 찾으세요.',it:['피부의 감각점','감각신경','척수','운동신경','팔의 근육'],h:'무조건반사는 대뇌의 판단을 거치지 않고 척수에서 바로 명령이 나가요.',p:'210~212'}));
+R.push(dirRoom({t:'신호 탈출 문',c:5,deck:SIGNAL,dir:['호르몬','신경'],h:'호르몬은 혈액을 타고 느리지만 오래, 신경은 뉴런을 따라 빠르지만 짧게 작용해요.',p:'214~217'}));
+};
+
+/* ================= 3. 첫 화면 ================= */
+const mini=n=>CHARS.slice(0,n).map((c,i)=>`<svg x="${i*70}" y="6" width="66" height="66" viewBox="0 0 100 100">${FACE(c[1])}</svg>`).join('');
+const home=()=>{stop();forget();scene('home');music(null);rnd=Math.random;$('#top').hidden=true;const best=load('sg-'+UNIT,[]);
+html(`<section class="hero"><div><p class="tag">중3 과학 · ${META.no}단원</p><h1 style="margin:10px 0 12px">${META.title}<br>복습 게임</h1><p>몇 명이 함께 하나요? 인원에 맞는 게임을 고르세요.</p>${best.length?`<p style="margin-top:8px"><b>내 최고 점수 ${Math.max(...best)}점</b></p>`:''}</div>
+<svg viewBox="0 0 480 300" role="img" aria-label="${META.title} 캐릭터들"><path d="M240 6l26 62 58-40-14 68 76-8-52 54 78 22-78 24 50 56-74-10 12 60-56-40-26 40-26-40-56 40 12-60-74 10 50-56-78-24 78-22-52-54 76 8-14-68 58 40z" fill="#fff" stroke="#231c35" stroke-width="5" stroke-linejoin="round"/>${(META.hero||RUN).slice(0,4).map((c,i)=>{const [x,y,w]=[[160,72,160],[20,20,84],[388,26,88],[384,206,84]][i];return `<g class="bob" style="animation-delay:-${i*.6}s"><svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 100 100">${FACE(c)}</svg></g>`}).join('')}</svg></section>
+<div class="modes">
+<button data-m="solo"><svg viewBox="0 0 220 80" preserveAspectRatio="xMinYMid" aria-hidden="true">${mini(1)}</svg><span class="big">1인용 개념 탐험</span><p>5~7분. 네 구역을 모두 통과하고 오개념 괴물을 물리쳐요. 틀린 개념은 보스전에 더 나와요.</p></button>
+<button data-m="duo"><svg viewBox="0 0 220 80" preserveAspectRatio="xMinYMid" aria-hidden="true">${mini(2)}</svg><span class="big">2인용 과학 배틀</span><p>10분 안팎. 기기 1대로 6단계를 번갈아 풀어요. 상대가 틀리면 반격할 수 있어요.</p></button>
+<button data-m="quad"><svg viewBox="0 0 280 80" preserveAspectRatio="xMinYMid" aria-hidden="true">${mini(4)}</svg><span class="big">4인용 협동 방탈출</span><p>10~15분. 서로 다른 단서를 말로 설명해 자물쇠 6개를 풀어요. 기기 1대나 4대로 해요.</p></button></div><div class="row mid" style="margin-top:20px"><button class="dark" id="bd">선생님용 실시간 모둠 점수판</button></div>`);$('#bd').onclick=()=>location.hash='board';
+on('.modes button',b=>{location.hash=b.dataset.m})};
+const route=()=>{const h=location.hash.slice(1),g={solo,duo,quad,board}[h];stop();rnd=Math.random;$('#clock').textContent='';if(!g)return home();$('#top').hidden=false;$('#ttl').textContent={solo:'개념 탐험',duo:'과학 배틀',quad:'협동 방탈출',board:'모둠 점수판'}[h];scene({solo:'home'}[h]||h);music(h);g()};
+let armed=0;$('#exit').onclick=()=>{if(Date.now()-armed<2500||!iv.length){armed=0;location.hash=''}else{armed=Date.now();toast('한 번 더 누르면 게임을 끝내고 나가요')}};
+const mu=()=>{$('#mute').setAttribute('aria-pressed',!muted);$('#bgm').setAttribute('aria-pressed',!quiet)};$('#mute').onclick=()=>{muted=!muted;save('sg-mute',muted);mu()};$('#bgm').onclick=()=>{quiet=!quiet;save('sg-bgm',quiet);mu();music()};mu();
+
+/* ================= 4. 1인용: 개념 탐험 ================= */
+const solo=()=>{
+  const ST=[...STAGES.map(s=>s.sn),'보스'];let score=0,t0,stage=0;const rec=C.map(()=>[0,0]);
+  const el=()=>(Date.now()-t0)/1000,mark=(c,ok)=>{rec[c][1]++;if(ok)rec[c][0]++};
+  const map=()=>`<div class="map">${ST.map((s,i)=>`<span class="${i<stage?'done':i===stage?'now':''}">${s}</span>`).join('')}</div>`;
+  const intro=(t,d,go)=>{scene(stage<4?'s'+stage:'boss');if(stage===4)music('boss');html(map()+`<div class="card mid pop"><h2 style="font-size:34px">${t}</h2><p style="margin:12px 0 18px">${d}</p><button class="hot" id="go">시작</button></div>`);$('#go').onclick=go;$('#go').focus()};
+  const sorter=(t,d,cards,labels,cls,c,end)=>intro(t,d,()=>{
+    const left=shuf(cards.filter(x=>!x[1])).slice(0,5),right=shuf(cards.filter(x=>x[1])).slice(0,5),list=shuf([...left,...right]);let combo=0;const seen=new Set;
+    const show=()=>{if(!list.length)return end();const card=list.shift(),[txt,a,why]=card,re=seen.has(card);
+      html(map()+`<div class="row" style="justify-content:space-between;margin-bottom:8px"><b>남은 카드 ${list.length+1}장${re?' · 다시 도전':''}</b><b>${combo>1?combo+'번 연속 정답!':''}</b><b>${score}점</b></div><div class="card sortcard pop" id="sc">${txt}</div><div class="two">${labels.map((l,k)=>`<button class="${cls[k]}">${k?l+' →':'← '+l}</button>`).join('')}</div><div id="fb"></div>`);
+      let dn=0,forced=0;const go=k=>{if(dn)return;const ok=k===a;if(forced){if(!ok)return bad();dn=1;good();$('#fb').innerHTML='';$('#sc').classList.remove('wrong');$('#sc').classList.add('right');return later(show,600)}dn=1;if(!re)mark(c,ok);combo=ok?combo+1:0;if(ok)score+=re?5:10+Math.min(combo,5);else if(!re){seen.add(card);list.push(card)}ok?good():bad();
+        if(ok){$('#sc').innerHTML=`<span>정답! <span class="small" style="display:block;font-family:inherit;font-size:20px">${why}</span></span>`;$('#sc').classList.add('right');later(show,800)}
+        else if(!re){$('#sc').classList.add('wrong','shake');$('#fb').innerHTML=tip(`${why}. 이 카드는 뒤에 <b>한 번 더</b> 나와요.`);keyFn=null;nextBtn($('#fb'),show)}
+        else{$('#sc').classList.add('wrong','shake');$('#fb').innerHTML=`<div class="ex" style="background:#fff"><b>정답은 ${labels[a]}</b>예요. ${why}. 알맞은 단추를 눌러야 넘어가요.</div>`;dn=0;forced=1}};
+      on('.two button',(b,k)=>go(k));keyFn=e=>{if(e.key==='ArrowLeft')go(0);if(e.key==='ArrowRight')go(1)}};show()});
+  // 수치 맞추기: 슬라이더로 양을 맞춘다
+  const numeric=(s,end)=>intro(s.t,s.d,()=>{const list=s.make();let i=0;
+    const show=()=>{if(i>=list.length)return end();const q=window.__q=list[i];let n=q.min||0,tries=0;const lo=n,sp=q.step||1;
+      html(map()+`<div class="card"><div class="row" style="justify-content:space-between"><span class="tag">${C[q.c]}</span><b>${i+1} / ${list.length} · ${score}점</b></div><p class="q" style="margin-top:10px">${q.q}</p>${q.svg?`<div class="fig">${q.svg}</div>`:''}<p class="big" style="font-size:48px;text-align:center;margin-top:12px"><span id="n">${n}</span> ${q.u}</p><div class="dial"><button id="dn" aria-label="줄이기">−</button><input type="range" id="rg" min="${lo}" max="${q.max}" step="${sp}" value="${n}" aria-label="값 조절"><button id="up" aria-label="늘리기">+</button></div><div class="mid row"><button class="hot" id="chk">${s.btn||'확인'}</button></div><div id="fb"></div></div>`);
+      const set=x=>{n=Math.round(Math.min(q.max,Math.max(lo,x))*10)/10;$('#n').textContent=n;$('#rg').value=n};$('#rg').oninput=e=>set(+e.target.value);$('#dn').onclick=()=>set(n-sp);$('#up').onclick=()=>set(n+sp);
+      const fin=()=>{['#chk','#rg','#dn','#up'].forEach(x=>$(x).disabled=true);$('#fb').innerHTML=`<div class="ex"><b>딱 맞아요!</b> ${q.ex} <span class="small">(교과서 ${q.p}쪽)</span></div>`;i++;nextBtn($('#fb'),show)};
+      $('#chk').onclick=()=>{const ok=n===q.x;tries++;if(tries===1)mark(q.c,ok);if(ok){good();score+=[45,25][tries-1]||5;return fin()}bad();if(tries>1){$('#fb').innerHTML=`<div class="ex"><b>정답은 ${q.x} ${q.u}예요.</b> ${q.ex}<br>값을 정답에 맞추고 다시 눌러야 다음으로 갈 수 있어요.</div>`;return}$('#fb').innerHTML=tip(`${q.miss?q.miss(n):n>q.x?'정답은 이보다 작아요.':'정답은 이보다 커요.'} ${q.tip} <b>기회는 한 번 더!</b>`)}};show()});
+  // 그림에서 찾기, 순서 맞추기, 그림 고르기, 유전 표 채우기
+  const tasks=(s,end)=>intro(s.t,s.d,()=>{const list=s.make();let i=0;
+    const show=()=>{if(i>=list.length)return end();const q=window.__q=list[i];let tries=0;
+      html(map()+`<div class="card"><div class="row" style="justify-content:space-between"><span class="tag">${C[q.c]}</span><b>${i+1} / ${list.length} · ${score}점</b></div><p class="q" style="margin-top:10px">${f(q.q)}</p><div id="wk"></div><div id="fb"></div></div>`);const W=$('#wk');let lock=0,close=()=>{};
+      // 답을 냈을 때: 맞으면 통과, 처음 틀리면 TIP, 두 번째부터는 정답을 보고 직접 맞혀야 통과
+      const judge=(ok,extra,ans)=>{if(lock)return;tries++;if(tries===1)mark(q.c,ok);if(ok){lock=1;good();score+=[45,25][tries-1]||5;close();$('#fb').innerHTML=`<div class="ex"><b>정답!</b> ${f(q.ex)} <span class="small">(교과서 ${q.p}쪽)</span></div>`;i++;nextBtn($('#fb'),show);return}
+        bad();$('#fb').innerHTML=tries===1?tip(`${extra||''} ${f(q.tip)} <b>기회는 한 번 더!</b>`):`<div class="ex"><b>정답은 ${ans}</b>예요. ${f(q.ex)}<br>정답을 직접 맞혀야 다음으로 갈 수 있어요.</div>`;$('#fb').scrollIntoView({block:'nearest'})};
+      if(q.k==='place'){const ab='가나다라마바사아';W.innerHTML=`<div class="fig">${q.svg}${q.at.map(([x,y],n)=>`<button style="left:${x}%;top:${y}%" aria-label="${ab[n]} 위치">${ab[n]}</button>`).join('')}</div>`;on('.fig button',(b,n)=>{app.querySelectorAll('.fig button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');judge(n===q.a,'',ab[q.a])})}
+      if(q.k==='pics'){const o=shuf(q.pics.map((p,n)=>[p,n])),ab='가나다라';W.innerHTML=`<div class="pics">${o.map(([p],n)=>`<button>${p}<span>${ab[n]}</span></button>`).join('')}</div>`;on('.pics button',(b,n)=>{app.querySelectorAll('.pics button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');judge(o[n][1]===0,'',ab[o.findIndex(x=>x[1]===0)])})}
+      if(q.k==='order'){let seq=[];const mix=shuf(q.it.map((_,n)=>n));if(mix.every((x,n)=>x===n))mix.reverse();
+        const draw=()=>{W.innerHTML=`<div class="seq seqa">${seq.map(n=>`<button data-n="${n}">${f(q.it[n])}</button>`).join('')}</div><div class="seq">${mix.filter(n=>!seq.includes(n)).map(n=>`<button data-n="${n}">${f(q.it[n])}</button>`).join('')}</div>${seq.length===mix.length?'<div class="row mid" style="margin-top:14px"><button class="hot" id="chk">확인</button></div>':''}`;
+          W.querySelectorAll('.seq button').forEach(b=>b.onclick=()=>{if(lock)return;const n=+b.dataset.n;seq=seq.includes(n)?seq.filter(x=>x!==n):[...seq,n];draw()});
+          if($('#chk'))$('#chk').onclick=()=>{let k=0;while(k<seq.length&&seq[k]===k)k++;judge(k===seq.length,k?`앞에서 ${k}번째까지 맞았어요.`:'첫 번째 카드부터 다시 살펴보세요.',q.it.join(' → '))}};close=()=>{if($('#chk'))$('#chk').remove()};draw()}
+      if(q.k==='grid'){const v=[0,0,0,0],mk=(a,b)=>[a,b].sort((x,y)=>q.ord.indexOf(x)-q.ord.indexOf(y)).join(''),ans=[0,1,2,3].map(n=>mk(q.side[n>>1],q.top[n%2]));
+        const draw=()=>{W.innerHTML=`<div class="pun"><span></span><span>${q.top[0]}</span><span>${q.top[1]}</span>${[0,1].map(r=>`<span>${q.side[r]}</span>${[0,1].map(c=>`<button data-n="${r*2+c}">${v[r*2+c]?q.opt[v[r*2+c]-1]:'?'}</button>`).join('')}`).join('')}</div><p class="small" style="text-align:center;margin-top:8px">칸을 누를 때마다 유전자형이 바뀌어요.</p><div class="row mid" style="margin-top:10px"><button class="hot" id="chk">확인</button></div>`;
+          W.querySelectorAll('.pun button').forEach(b=>b.onclick=()=>{if(lock)return;const n=+b.dataset.n;v[n]=v[n]%q.opt.length+1;draw();W.querySelector(`[data-n="${n}"]`).focus({preventScroll:true})});
+          $('#chk').onclick=()=>{if(v.includes(0))return toast('네 칸을 모두 채우세요');const k=v.filter((x,n)=>q.opt[x-1]===ans[n]).length;judge(k===4,`네 칸 가운데 ${k}칸이 맞았어요.`,`왼쪽 위부터 ${ans.join(', ')}`)}};draw()}};show()});
+  const KIND={num:numeric,tasks,sort:(s,end)=>sorter(s.t,s.d,s.cards,s.labels,s.cls,s.c,end),custom:(s,end)=>s.run({intro,map,mark,html,end,nextBtn,score:()=>score,add:n=>score+=n})};
+  const boss=()=>intro('오개념 괴물 등장!','문제 8개를 모두 통과해야 이겨요. 틀리면 TIP을 보고 한 번 더 풀 수 있어요. 앞에서 자주 틀린 개념이 더 많이 나와요.',()=>{
+    const rate=c=>rec[c][1]?rec[c][0]/rec[c][1]:.5,weak=[...C.keys()].sort((a,b)=>rate(a)-rate(b)),used=new Set;
+    const take=(c,l)=>{const p=shuf(Q.filter(q=>q[0]===c&&!used.has(q)));const q=p.find(x=>x[1]===l)||p[0];used.add(q);return [...q]};
+    let que=shuf([...weak.map((c,i)=>take(c,i%2+1)),take(weak[0],2),take(weak[1],3)]),hp=8;que.forEach(q=>delete q.os);
+    const show=()=>{if(!hp)return result();const q=que.shift();
+      html(map()+`<div class="boss"><div id="bs">${BOSS}</div><div><b>괴물 체력 ${hp} / 8</b><div class="bar"><i style="width:${hp/8*100}%"></i></div><p class="small" style="margin-top:6px">${score}점</p></div></div><div class="card"><div id="qb"></div><div id="fb"></div></div>`);
+      const hit=p=>{hp--;score+=p;$('#bs').className='shake';$('.bar i').style.width=hp/8*100+'%'};
+      const go=(t,o)=>ask($('#qb'),q,(ok,i,reveal)=>{if(t===1)mark(q[0],ok);if(ok){hit(t===1?40:20);$('#fb').innerHTML=expl(q);nextBtn($('#fb'),show)}
+        else if(t===1){go(2,{ban:[i]});$('#fb').innerHTML=tip(f(q[6])+' <b>기회는 한 번 더!</b>')}
+        else mustPick($('#qb'),$('#fb'),'아쉬워요!',q,()=>{hit(0);nextBtn($('#fb'),show)})},o);go(1)};show()});
+  const result=()=>{const sec=el(),old=load('sg-'+UNIT,[]),hist=[...old,score].slice(-8);save('sg-'+UNIT,hist);const best=old.length?Math.max(...old):0;
+    const ra=rec.map(([a,b])=>b?Math.round(a/b*100):null),lo=C.map((c,i)=>[i,ra[i]]).filter(x=>x[1]!==null&&x[1]<70).sort((a,b)=>a[1]-b[1]);
+    cert({kind:'개념 탐험',people:who,body:'위 학생은 다섯 단계의 문제를 끝까지 모두 풀고 오개념 괴물을 물리쳤기에 이 상장을 드립니다.',stats:[['점수',score+'점'],['걸린 시간',mmss(sec)],['최고 점수',Math.max(best,score)+'점']],more:`<div class="card"><h2 style="margin-bottom:12px">개념별 첫 시도 정답률</h2><div class="rep">${C.map((c,i)=>`<b>${c}</b><div class="bar"><i style="width:${ra[i]??0}%;background:${ra[i]>=70?'var(--ok)':'var(--hot)'}"></i></div><span>${ra[i]===null?'-':ra[i]+'%'}</span>`).join('')}</div><div class="ex">${lo.length?'<b>다시 볼 곳</b> '+lo.slice(0,3).map(([i])=>`${C[i]}(교과서 ${PG[i]}쪽)`).join(', '):'<b>모든 개념을 잘 알고 있어요!</b> 2인용이나 4인용에도 도전해 보세요.'}</div></div>${hist.length>1?`<div class="card"><h2 style="margin-bottom:12px">내 점수 변화</h2><div class="hist">${hist.map(x=>`<div style="height:${Math.max(18,x/Math.max(...hist)*100)}%">${x}</div>`).join('')}</div></div>`:''}`})};
+  let who;const run=[...STAGES.map(s=>()=>KIND[s.k](s,nx)),boss];
+  function nx(){stage++;run[stage]()}
+  idForm({t:'탐험가 등록',labels:['탐험가'],min:1,key:'solo'},p=>{who=p;t0=Date.now();every(()=>$('#clock').textContent=mmss(el()),500);$('#clock').textContent='0:00';run[0]()});
+};
+
+/* ================= 5. 2인용: 과학 배틀 ================= */
+const duo=()=>{
+  const sel=[];let who;
+  idForm({t:'두 선수를 등록하세요',labels:['1번 선수','2번 선수'],min:2,key:'duo'},p=>{who=p;choose()});
+  const choose=()=>{const w=sel.length;html(`<div class="card"><h2>${esc(who[w].name)} 선수, 캐릭터를 고르세요</h2><p>저마다 한 번만 쓸 수 있는 기술이 있어요.</p><div class="opts">${CHARS.map((c,i)=>`<button data-i="${i}" ${sel.includes(i)?'disabled':''}><span class="row" style="flex-wrap:nowrap"><span style="flex:0 0 64px">${face(c[1])}</span><span><b>${c[0]}</b><br>${c[2]}: ${c[3]}</span></span></button>`).join('')}</div></div>`);
+    on('.opts button',b=>{beep([500,0]);sel.push(+b.dataset.i);sel.length<2?choose():rules()})};
+  const rules=()=>{html(`<div class="card"><h2>이렇게 겨뤄요</h2><ul><li>여섯 개념을 <b>1단계부터 6단계까지</b> 차례로 통과해요. 단계마다 두 선수가 한 문제씩 풀어요.</li><li>10·20·30점 카드 중 하나를 골라요. 틀리면 민화쌤의 TIP을 보고 <b>한 번 더</b> 풀 수 있고, 맞히면 절반의 점수를 받아요.</li><li>두 번 다 틀리거나 시간이 지나면 상대가 <b>반격</b>해 절반의 점수를 가져가요.</li><li>둘 다 못 맞히면 해설을 읽고 정답을 눌러야 다음으로 가요.</li><li>두 단계마다 <b>동시 대결</b>이 열려요. 15점이 걸려 있어요.</li><li>6단계를 모두 마치면 점수가 높은 선수가 이겨요.</li></ul><button class="hot" id="go">배틀 시작</button></div>`);$('#go').onclick=play};
+  const play=()=>{
+    const P=sel.map((i,k)=>({c:CHARS[i],id:i,pt:0,skill:1,boost:0,again:0,guard:0,cut:0,ok:0})),t0=Date.now(),first=ri(0,1),used=new Set,oxs=shuf(OX);let turn=0,dueled=0,cur;
+    const el=()=>(Date.now()-t0)/1000;every(()=>$('#clock').textContent=mmss(el()),500);$('#clock').textContent='0:00';
+    const nm=w=>esc(who[w].name),stage=()=>Math.min(5,turn>>1);
+    const arena=w=>`<div class="locks">${C.map((_,k)=>`<i class="${k<turn>>1?'done':k===turn>>1?'now':''}"></i>`).join('')}</div><div class="arena">${P.map((p,i)=>`<div class="fighter p${i} ${w===i?'on':''}" id="f${i}">${face(p.c[1])}<div class="big">${nm(i)}</div><div class="bar"><i style="width:${Math.min(100,p.pt/2)}%"></i></div><b>${p.pt}점</b>${p.guard?' <span class="tag">방패</span>':''}${p.boost?' <span class="tag">1.5배</span>':''}${p.again?' <span class="tag">전부</span>':''}${p.cut?' <span class="tag">찬스</span>':''}</div>`).join('<span class="big" style="font-size:28px">대</span>')}</div>`;
+    const gain=(w,d)=>{const p=P[w];p.pt+=d;const e=$('#f'+w);e.classList.add('pop');e.querySelector('.bar i').style.width=Math.min(100,p.pt/2)+'%';e.querySelector('b').textContent=p.pt+'점';return d};
+    const next=()=>{turn++;step()};
+    const step=()=>{if(turn&&turn%4===0&&dueled<turn){dueled=turn;return duel()}turn>=12?end():hand((turn+first)%2)};
+    const hand=w=>{const p=P[w],s=stage(),cards=[1,2,3].map(l=>pick(Q.filter(q=>q[0]===s&&q[1]===l&&!used.has(q))));
+      html(arena(w)+`<div class="card"><span class="tag">${s+1}단계 ${C[s]}</span><h2 style="margin-top:8px">${nm(w)} 차례! 카드를 고르세요</h2><div class="hand">${cards.map((q,i)=>`<button><span class="big">${[10,20,30][i]}</span><span>${['쉬움','보통','어려움'][i]}</span></button>`).join('')}</div>${p.skill?`<button id="sk" class="cold">기술 쓰기: ${p.c[2]} (${p.c[3]})</button>`:'<p class="small">기술을 이미 썼어요.</p>'}</div>`);
+      on('.hand button',(b,i)=>{used.add(cards[i]);quest(w,cards[i])});
+      if(p.skill)$('#sk').onclick=()=>{p.skill=0;p[['boost','again','guard','cut'][p.id]]=1;good();const t=document.createElement('div');t.innerHTML=arena(w);app.querySelector('.arena').replaceWith(t.querySelector('.arena'));$('#sk').outerHTML=`<p><b>${p.c[2]} 사용! ${p.c[3]}</b></p>`}};
+    const timed=(sec,go)=>{const e=Date.now()+sec*1000,h=every(()=>{const r=e-Date.now(),b=$('#tm');if(b)b.style.width=Math.max(0,r/sec/10)+'%';if(r<=0){clearInterval(h);go()}},100);return()=>clearInterval(h)};
+    const quest=(w,q0)=>{cur=q0;const q=[...q0],d=q[1]*10,p=P[w];
+      html(arena(w)+`<div class="card"><b>${nm(w)}의 ${d}점 문제</b><div class="bar" style="margin:8px 0 14px;height:14px"><i id="tm" style="width:100%"></i></div><div id="qb"></div><div id="fb"></div></div>`);
+      const cut=p.cut;p.cut=0;let off;const sec=q[1]===3?60:40;
+      const go=(o,t)=>{const give=ask($('#qb'),q,(ok,i,reveal)=>{off();
+        const full=p.again;if(ok){p.ok++;let x=d*(t===2&&!full?.5:1);if(p.boost)x=Math.round(x*1.5);p.boost=p.again=0;gain(w,x);return fin(`${nm(w)} 정답! ${x}점을 얻었어요.`,reveal)}
+        if(t===1&&i>0){go({ban:[i]},2);$('#fb').innerHTML=tip(f(q[6])+` <b>기회는 한 번 더! 맞히면 ${full?d:d/2}점</b>`);return}
+        p.again=0;steal(w,q,i,d)},o);off=timed(t===1?sec:25,give)};go({cut},1)};
+    const fin=(m,reveal)=>{reveal();$('#fb').innerHTML=`<p class="big" style="font-size:24px;margin-top:14px">${m}</p>${expl(cur)}`;nextBtn($('#fb'),next)};
+    const must=m=>mustPick($('#qb'),$('#fb'),m,cur,()=>fin('좋아요, 다음으로 가요!',()=>{}));
+    const steal=(w,q,i,d)=>{const o=1-w,why=i<0?'시간 초과!':'아쉬워요!';if(P[w].guard){P[w].guard=0;return must(why+` ${josa(CHARS[2][2],'이','가')} 반격을 막았어요.`)}
+      $('#fb').innerHTML=`<p class="big" style="font-size:24px;margin-top:14px">${why} ${nm(o)} 선수, 반격할까요?</p><div class="row" style="margin-top:10px"><button class="hot" id="st">반격하기 (${d/2}점)</button><button id="no">넘기기</button></div>`;
+      $('#no').onclick=()=>must('함께 확인해요.');
+      $('#st').onclick=()=>{$('#fb').innerHTML='';$('#f'+w).classList.remove('on');$('#f'+o).classList.add('on');let off;const give=ask($('#qb'),q,(ok,_,rev)=>{off();if(ok){gain(o,d/2);fin(`${nm(o)} 반격 성공! ${d/2}점을 얻었어요.`,rev)}else must('반격 실패!')},{ban:i>0?[i]:[]});off=timed(25,give)}};
+    const duel=()=>{const x=oxs.pop();
+      html(arena(-1)+`<div class="card mid"><h2>동시 대결 준비!</h2><p style="margin:8px 0 14px">문장이 맞으면 O, 틀리면 X. 먼저 맞히면 15점, 먼저 틀리면 상대가 15점을 얻어요.<br><span class="small">글쇠: ${nm(0)} A(O) S(X), ${nm(1)} K(O) L(X)</span></p><button class="hot" id="go">준비 완료</button></div>`);
+      $('#go').onclick=()=>{let n=3;const cd=()=>{if(!n)return open();html(arena(-1)+`<div class="card mid big pop" style="font-size:90px">${n}</div>`);beep([440,0]);n--;later(cd,700)};cd()};
+      const open=()=>{html(arena(-1)+`<div class="card"><p><span class="tag">${C[x[0]]}</span></p><p class="q" style="font-size:25px;text-align:center;margin:10px 0">${f(x[1])}</p></div><div class="two">${[0,1].map(w=>`<div class="card" style="text-align:center"><b>${nm(w)}</b><div class="two" style="margin-top:8px"><button class="cold" data-w="${w}" data-v="1">O</button><button class="hot" data-w="${w}" data-v="0">X</button></div></div>`).join('')}</div><div id="fb"></div>`);
+        let dn=0;const go=(w,v)=>{if(dn)return;dn=1;keyFn=null;app.querySelectorAll('.two button').forEach(b=>b.disabled=true);const ok=v===x[2],win=ok?w:1-w;ok?good():bad();gain(win,15);$('#fb').innerHTML=`<div class="card"><p class="big" style="font-size:24px">${nm(w)} ${ok?'정답':'오답'}! ${nm(win)} 선수가 15점을 얻었어요.</p>${(ok?t=>`<div class="ex">${t}</div>`:tip)(`<b>정답은 ${x[2]?'O':'X'}</b> ${f(x[3])} <span class="small">(교과서 ${x[4]}쪽)</span>`)}</div>`;nextBtn($('#fb'),step)};
+        on('.two .two button',b=>go(+b.dataset.w,+b.dataset.v));keyFn=e=>{const m={a:[0,1],s:[0,0],k:[1,1],l:[1,0],ㅁ:[0,1],ㄴ:[0,0],ㅏ:[1,1],ㅣ:[1,0]}[e.key.toLowerCase()];if(m)go(...m)}}};
+    const end=()=>{const s=el(),[a,b]=P.map(p=>p.pt),w=a>b?0:1;
+      cert({kind:'과학 배틀',people:who,head:a===b?'공동 우승':`우승 ${nm(w)}`,body:`위 학생들은 여섯 단계의 과학 배틀을 끝까지 겨루며 ‘${META.title}’ 단원을 훌륭하게 복습하였기에 이 상장을 드립니다.`,stats:[[nm(0),a+'점'],[nm(1),b+'점'],['걸린 시간',mmss(s)]]})};
+    step();
+  };
+};
+
+/* 실시간 점수판: 웹 호스팅의 /api/score 와 통신합니다. 학번과 이름은 보내지 않습니다. */
+const API='/api/score';
+const net=async(cls,body)=>{const r=await fetch(API+(body?'':`?u=${UNIT}&c=${encodeURIComponent(cls)}`),body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({u:UNIT,c:cls,...body})}:{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j.teams))throw 0;return rank(j.teams)};
+const rank=ts=>ts.map(t=>({id:String(t.id),n:String(t.n),s:+t.s||0,r:Math.min(6,+t.r||0),d:!!t.d})).sort((a,b)=>b.s-a.s||b.r-a.r||(a.n<b.n?-1:1));
+const lanes=(ts,mine)=>ts.map((t,i)=>`<li data-id="${esc(t.id)}" class="${t.id===mine?'me':''} ${i===0&&t.s?'top':''}"><span class="rk">${i+1}</span><div class="ln"><b>${esc(t.n)}</b><div class="track">${[1,2,3,4,5,6].map(k=>`<i class="${k<=t.r?'on':''}"></i>`).join('')}<span class="run" style="left:${t.r/6*100}%">${face(RUN[[...t.id].reduce((a,c)=>a+c.charCodeAt(0),0)%RUN.length])}</span></div></div><span class="pt">${t.s}</span><span class="st">${t.d?'탈출!':t.r+'/6'}</span></li>`).join('');
+// 순위가 바뀌면 줄이 미끄러지듯 움직입니다
+const paint=(ul,ts,mine)=>{const old={};[...ul.children].forEach(l=>old[l.dataset.id]=l.getBoundingClientRect().top);ul.innerHTML=lanes(ts,mine);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;[...ul.children].forEach(l=>{const o=old[l.dataset.id],d=o===undefined?0:o-l.getBoundingClientRect().top;if(d)l.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:700,easing:'ease-out'})})};
+const board=()=>{
+  html(`<div class="card"><h2>실시간 모둠 점수판</h2><p>교실 앞 화면에 띄워 두세요. 학생들이 게임에서 넣은 학급 번호와 같은 번호를 입력하세요.</p><div class="row" style="margin-top:14px"><input class="code" id="bc" maxlength="10" placeholder="예: 301" aria-label="학급 번호" value="${esc(ME.cls)}"><button class="hot" id="go">점수판 열기</button><button id="demo">예시로 보기</button></div><p id="er" class="err" role="alert"></p></div>`);
+  $('#go').onclick=()=>{const c=$('#bc').value.trim();if(!CLS.test(c))return $('#er').textContent='학급 번호는 숫자나 글자로 10자까지 쓸 수 있어요.';ME.cls=c;open(c)};$('#bc').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
+  $('#demo').onclick=()=>open(null);
+  const open=c=>{let prev={},lead='',n=0;html(`<div class="row" style="justify-content:space-between;margin-bottom:12px"><h1 style="font-size:38px">${c?esc(c)+' 학급 점수판':'점수판 예시'}</h1><button id="fs">크게 보기</button></div>${c?'':'<p style="margin-bottom:10px"><b>지어낸 모둠으로 움직이는 예시 화면이에요.</b></p>'}<div id="news" class="news" role="status">모둠을 기다리고 있어요</div><ol class="lanes" id="ls"></ol>`);
+    $('#fs').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch(()=>toast('이 화면에서는 크게 볼 수 없어요'))};
+    const show=ts=>{let m='';ts.forEach(t=>{const p=prev[t.id];if(!p)m=`${t.n} 모둠이 입장했어요!`;else if(t.d&&!p.d)m=`${t.n} 모둠이 탈출했어요!`;else if(t.r>p.r)m=`${t.n} 모둠이 ${t.r}번째 자물쇠를 열었어요!`});const l=ts[0];if(l&&l.s&&lead&&l.id!==lead){m=`역전! ${l.n} 모둠이 1위로 올라섰어요!`;fan()}else if(m)good();if(l&&l.s)lead=l.id;prev=Object.fromEntries(ts.map(t=>[t.id,t]));if(m){$('#news').textContent=m;$('#news').classList.remove('pop');void $('#news').offsetWidth;$('#news').classList.add('pop')}paint($('#ls'),ts)};
+    if(!c){const d=['탄탄대로','산소 같은 우리','질소 폭발','앙금 앙금','보존 법칙'].map((n,i)=>({id:'x'+i,n,s:0,r:0,d:false}));show(rank(d));every(()=>{const a=d.filter(t=>!t.d);if(!a.length)return;const t=pick(a);t.s+=ri(4,10)*10;t.r++;if(t.r===6){t.d=true;t.s+=ri(20,60)}show(rank(d))},1600);return}
+    const e=epoch,poll=async()=>{try{const ts=await net(c);if(e!==epoch)return;n=0;ts.length?show(ts):$('#news').textContent='모둠을 기다리고 있어요'}catch{if(e===epoch&&++n>1)$('#news').textContent='점수판 서버에 연결하지 못했어요. 웹 호스팅에 올린 주소에서 열어 주세요.'}};poll();every(poll,2500)}};
+
+/* ================= 6. 4인용: 협동 방탈출 ================= */
+const seeded=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const makeRooms=code=>{const keep=rnd;rnd=seeded(code*7919+13);const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,R=[];
+  roomsOf(R,ul);
+  rnd=keep;return R};
+const quad=()=>{
+  let mode,code=ri(1000,9999),mine=new Set;const NAMES=['1번','2번','3번','4번'];
+  const start=()=>{html(`<div class="card"><h2>기기를 몇 대 쓰나요?</h2><div class="opts"><button data-m="one"><b>1대를 돌려 쓰기</b><br>차례로 자기 단서를 보고 외운 뒤 함께 풀어요.</button><button data-m="four"><b>한 사람이 1대씩</b><br>방 번호를 똑같이 맞추고 자기 단서만 봐요.</button></div></div><div class="card"><h2>탈출 규칙</h2><ul><li>탐구원 네 명이 서로 <b>다른 단서</b>를 받아요.</li><li>단서 화면은 보여 주지 말고 <b>말로 설명</b>해요.</li><li>제한 시간은 15분. 틀리면 10초가 줄고, 민화쌤의 TIP을 보고 <b>한 번 더</b> 도전해요. 두 번 틀리면 정답을 확인하고 입력해야 해요. 시간이 끝나도 끝까지 풀 수 있어요.</li><li>자물쇠를 한 번에 열면 <b>100점</b>, 두 번째에 열면 60점, 정답을 보면 20점. TIP을 먼저 보면 30초와 30점이 줄고, 남은 시간 10초마다 1점을 더 받아요.</li><li>자물쇠 6개를 <b>모두</b> 열어야 탈출해요.</li></ul></div>`);on('.opts button',b=>{mode=b.dataset.m;lobby()})};
+  let who;const four=()=>mode==='four',lead=()=>!four()||mine.has(0);
+  const own=k=>{const p=who.filter(x=>x.name);return four()?p[0].name:(who[k].name||p[k%p.length].name)};
+  const lobby=()=>{html(`<div class="card"><h2>모둠 등록</h2><label class="field">모둠명<input id="tm" maxlength="12" autocomplete="off" placeholder="예: 탄탄대로" value="${esc(ME.team)}"></label><label class="field">학급 번호 <span class="small">(점수판과 같은 번호. 예: 301)</span><input id="cl" maxlength="10" autocomplete="off" value="${esc(ME.cls)}"></label>
+${rows(four()?['내 정보']:NAMES.map(n=>n+' 탐구원'),ME[mode])}${four()?'':'<p class="small" style="margin-top:8px">세 명이면 한 칸을 비워 두세요. 빈 역할은 다른 친구가 함께 맡아요.</p>'}
+${four()?`<label class="field">방 번호 <span class="small">(한 사람의 번호를 모둠 모두가 똑같이 입력)</span><input id="rc" inputmode="numeric" maxlength="4" value="${code}"></label><p class="field">내 역할 <span class="small">(세 명이면 한 명이 두 역할)</span></p><div class="roles" style="margin-top:8px">${NAMES.map((n,i)=>`<button aria-pressed="${mine.has(i)}">${n} 탐구원</button>`).join('')}</div><p class="small" style="margin-top:8px">1번 탐구원의 기기가 모둠 점수를 점수판에 보내요.</p>`:''}
+<p id="er" class="err" role="alert"></p><p class="small" style="margin-top:10px">점수판에는 모둠명과 점수만 보여요. 학번과 이름은 보내거나 저장하지 않아요.</p><button class="hot" id="go" style="margin-top:14px">${four()?'다 같이 "하나, 둘, 셋" 하고 시작':'탈출 시작'}</button></div>`);
+    on('.roles button',(b,i)=>{mine.has(i)?mine.delete(i):mine.add(i);b.setAttribute('aria-pressed',mine.has(i))});
+    $('#go').onclick=()=>{const er=m=>$('#er').textContent=m,t=$('#tm').value.trim(),c=$('#cl').value.trim();if(!t)return er('모둠명을 입력하세요.');if(!CLS.test(c))return er('학급 번호를 입력하세요. 숫자나 글자로 10자까지 쓸 수 있어요.');const v=readRows(four()?1:2);if(!Array.isArray(v))return er(v);
+      if(four()){const n=$('#rc').value.trim();if(!/^\d{4}$/.test(n))return er('방 번호는 숫자 네 자리예요.');if(!mine.size)return er('내 역할을 고르세요.');code=+n}
+      if(ME.team!==t||ME.cls!==c)ME.id=Math.random().toString(36).slice(2,10);ME.team=t;ME.cls=c;ME[mode]=who=v;play()}};
+  const play=()=>{const R=makeRooms(code),t0=Date.now();let i=0,pen=0,wrong=0,hints=0,pts=0,done=false,last=null;const left=()=>900-pen-(Date.now()-t0)/1000;let warned=0;
+    every(()=>{const l=left();$('#clock').textContent=mmss(l);if(l<=0&&!warned){warned=1;toast('제한 시간이 끝났어요! 끝까지 풀어 볼까요?')}},500);
+    // 점수판: 대표 기기는 점수를 보내고, 모든 기기는 순위를 받아 보여 줍니다
+    const ep=epoch,strip=()=>{const e=$('#live');if(!e)return;if(!last){e.innerHTML=`<span>${esc(ME.team)}${lead()?` ${pts}점`:''}</span><span class="small">점수판 연결을 기다리는 중</span>`;return}const p=last.findIndex(t=>t.id===ME.id||(!lead()&&t.n===ME.team));e.innerHTML=(p>=0?`<span>우리 모둠 ${p+1}위 / ${last.length}모둠 · ${last[p].s}점</span>`:'')+last.slice(0,3).map((t,k)=>`<span class="small">${k+1}위 ${esc(t.n)} ${t.s}</span>`).join('')};
+    const sync=async()=>{try{const ts=await net(ME.cls,lead()?{id:ME.id,n:ME.team,s:pts,r:i,d:done}:null);if(ep===epoch||(done&&$('#ls'))){last=ts;strip();const u=$('#ls');if(u)paint(u,ts,ME.id)}}catch{}};
+    const locks=()=>{later(strip,0);return `<div class="live" id="live"></div><div class="locks">${R.map((_,k)=>`<i class="${k<i?'done':k===i?'now':''}"></i>`).join('')}</div>`};
+    sync();every(sync,4000);
+    const clue=(r,k)=>`<div class="clue"><b>${NAMES[k]} 탐구원 ${esc(own(k))}의 단서</b><div>${r.cl[k]}</div></div>`;
+    const room=()=>{if(i>=6)return end();const r=R[i];if(mode==='four')return solve();let k=0;
+      const pass=()=>{if(k>3)return solve();html(locks()+`<div class="card mid"><h2>${i+1}번째 방: ${r.t}</h2><div style="width:120px;margin:14px auto">${face(CHARS[k][1],'bob')}</div><p class="q">${NAMES[k]} 탐구원 ${esc(own(k))}만 화면을 보세요</p><div id="cl" style="text-align:left"></div><button class="hot" id="see" style="margin-top:16px">단서 보기</button></div>`);
+        $('#see').onclick=()=>{$('#cl').innerHTML=clue(r,k);$('#see').innerHTML=k<3?`외웠어요. ${esc(own(k+1))}에게 넘기기`:'외웠어요. 함께 풀기';$('#see').onclick=()=>{k++;pass()}}};pass()};
+    const solve=()=>{const r=R[i];let v='',tries=0,hinted=0,shown=0;
+      html(locks()+`<div class="card"><span class="tag">${C[r.c]}</span><h2 style="font-size:30px;margin:8px 0">${i+1}번째 방: ${r.t}</h2><p>${r.g}</p>${mode==='four'?[...mine].sort().map(k=>clue(r,k)).join(''):`<p style="margin:14px 0 8px"><b>내 단서 다시 보기</b> <span class="small">(본인만 보세요)</span></p><div class="roles">${NAMES.map(n=>`<button class="cb">${n}</button>`).join('')}</div><div id="cl"></div>`}</div>
+<div class="card mid">${r.dir?`<div class="arrows" id="ar" aria-live="polite"></div><div class="row mid"><button id="u" class="hot" style="font-size:24px">↑ ${r.dir[0]}</button><button id="d" class="cold" style="font-size:24px">↓ ${r.dir[1]}</button><button id="bk">지우기</button></div>`:`<p style="margin-bottom:8px"><b>비밀번호</b></p><input class="code" id="cd" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="비밀번호">`}<div class="row mid" style="margin-top:14px"><button class="dark" id="op">자물쇠 열기</button><button id="hi">TIP 먼저 보기 (30초)</button></div><div id="fb"></div></div>`);
+      let openK=-1;on('.cb',(b,k)=>{openK=openK===k?-1:k;$('#cl').innerHTML=openK<0?'':clue(r,k)});
+      if(r.dir){const dr=()=>$('#ar').textContent=v.padEnd(8,'·');dr();$('#u').onclick=()=>{if(v.length<8)v+='↑';dr()};$('#d').onclick=()=>{if(v.length<8)v+='↓';dr()};$('#bk').onclick=()=>{v=v.slice(0,-1);dr()}}else $('#cd').onkeydown=e=>{if(e.key==='Enter')$('#op').click()};
+      $('#hi').onclick=()=>{if(!hinted){hinted=1;hints++;pen+=30}$('#hi').disabled=true;$('#fb').innerHTML=tip(r.h)};
+      $('#op').onclick=()=>{const x=r.dir?v:$('#cd').value.replace(/\D/g,'');if(!x)return toast('비밀번호를 입력하세요');
+        if(x===r.a){fan();const g=shown?20:100-40*Math.min(1,tries)-30*hinted;pts+=g;i++;sync();html(locks()+`<div class="card mid pop"><h2 style="font-size:34px">${r.t} 해제!</h2>${lead()?`<p class="big" style="font-size:28px;margin-top:8px">+${g}점</p>`:''}<div class="ex" style="text-align:left">${r.e} <span class="small">(교과서 ${r.p}쪽)</span></div><button class="hot" id="nx" style="margin-top:16px">${i<6?'다음 방으로':'탈출하기'}</button></div>`);$('#nx').onclick=room;return}
+        if(r.dir&&x.length<8)return toast('8개를 모두 눌러 주세요');
+        bad();if(shown)return toast('화면의 정답을 그대로 입력해 주세요');tries++;wrong++;pen+=10;$('#hi').disabled=true;
+        if(tries===1)$('#fb').innerHTML=tip((r.dir?`8개 중 ${[...x].filter((c,j)=>c===r.a[j]).length}개가 맞았어요. `:'')+r.h+' <b>기회는 한 번 더!</b>');
+        else{shown=1;$('#fb').innerHTML=`<div class="ex" style="text-align:left"><b>정답 ${r.a}</b> ${r.e}<br>정답을 직접 입력해야 문이 열려요.</div>`}}};
+    const end=()=>{const l=left();pts+=Math.floor(Math.max(0,l)/10);done=true;
+      cert({kind:'협동 방탈출',people:who,head:esc(ME.team)+' 모둠',body:'위 모둠은 서로의 단서를 나누고 힘을 모아 여섯 자물쇠를 모두 풀고 탈출하였기에 이 상장을 드립니다.',stats:[...(lead()?[['모둠 점수',pts+'점']]:[]),[l>0?'남은 시간':'제한 시간',l>0?mmss(l):'넘김'],['오답',wrong+'번'],['먼저 본 TIP',hints+'번']],more:`<div class="card"><h2 style="margin-bottom:12px">우리 학급 점수판</h2><div id="live" class="live"></div><ol class="lanes" id="ls"></ol></div><div class="card"><h2>마지막 임무: 한 문장씩 설명하기</h2><ul>${MISSION.map((m,k)=>`<li><b>${k+1}번</b> ${m}</li>`).join('')}</ul></div>`});
+      const e2=epoch;$('#clock').textContent=mmss(l);strip();sync();every(()=>{if(e2===epoch)sync()},4000)};
+    room();
+  };start();
+};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
